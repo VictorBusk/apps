@@ -1,0 +1,32 @@
+{
+  "updated": "2026-12-05",
+  "note": "Gældende regler pr. 5. december 2026 (Skatteministeriet). 2027 kan blive ændret af finansloven.",
+  "years": {
+    "2026": {
+      "amBidrag": 8.0, "personfradrag": 54100, "bundskat": 12.01,
+      "mellemskat": 7.5, "mellemskatGraense": 641200,
+      "topskat": 7.5, "topskatGraense": 777900,
+      "toptopskat": 5.0, "toptopskatGraense": 2592700,
+      "skatteloft": 44.57,
+      "beskaeftigelsesfradrag": 12.75, "beskaeftigelsesfradragMax": 63300,
+      "jobfradrag": 4.5, "jobfradragBund": 235200, "jobfradragMax": 3100,
+      "fagforeningMax": 7000, "atpMaaned": 99.0,
+      "aktieLav": 27.0, "aktieHoj": 42.0, "aktieGraense": 79400,
+      "ask": 17.0, "askLoft": 174200,
+      "final": true
+    },
+    "2027": {
+      "amBidrag": 8.0, "personfradrag": 55700, "bundskat": 12.01,
+      "mellemskat": 7.5, "mellemskatGraense": 659900,
+      "topskat": 7.5, "topskatGraense": 800500,
+      "toptopskat": 5.0, "toptopskatGraense": 2668200,
+      "skatteloft": 44.57,
+      "beskaeftigelsesfradrag": 12.75, "beskaeftigelsesfradragMax": 65200,
+      "jobfradrag": 4.5, "jobfradragBund": 242100, "jobfradragMax": 3200,
+      "fagforeningMax": 7000, "atpMaaned": 99.0,
+      "aktieLav": 27.0, "aktieHoj": 42.0, "aktieGraense": 89600,
+      "ask": 17.0, "askLoft": 179300,
+      "final": false
+    }
+  }
+}
