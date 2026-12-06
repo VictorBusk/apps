@@ -1,5 +1,48 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fribeløb – SU-beregner</title><style>body{font:16px/1.6 -apple-system,system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px;color:#1d1d1f;background:#fff}h1{font-size:28px}h2{font-size:19px;margin-top:26px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#a99bff}}</style></head><body>
-<h1>🎓 Fribeløb – hvor meget må du tjene på SU?</h1>
-<p>Se dit årsfribeløb for 2026 og 2027, hvor meget du stadig må tjene, og et skøn over tilbagebetaling, hvis du tjener for meget. Med Pro planlægger du måned for måned og får en påmindelse før fristen for fravalg af SU.</p>
-<p>Satser fra su.dk. Fribeløb er vejledende – SU's egen beregning er afgørende.</p>
-<h2>Support</h2><p><a href="mailto:victorbusk+apps@gmail.com">victorbusk+apps@gmail.com</a> · <a href="privacy.html">Privatlivspolitik</a></p></body></html>
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SU fribeløb 2027 – hvor meget må du tjene? | Fribeløb-beregner</title>
+<meta name="description" content="Gratis SU-fribeløbsberegner for 2026 og 2027: se hvor meget du må tjene ved siden af SU, og hvad du skal betale tilbage, hvis du tjener for meget. Satser fra su.dk.">
+<style>
+:root{--bg:#f5f4fb;--card:#fff;--text:#1b1830;--muted:#625e78;--accent:#6650e0;--grad:linear-gradient(135deg,#8062fa,#384ccc);--bad:linear-gradient(135deg,#f2734d,#c73359);--line:#e4e1f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0d1a;--card:#1a1728;--text:#eeecf8;--muted:#a19cbd;--line:#2a2640}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.big{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.big.over{background:var(--bad)}.big .n{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums}
+.pills span{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:150px;text-align:right}
+.app{display:flex;gap:14px;align-items:center}.app a{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>Hvor meget må du tjene på SU?</h1>
+<p class="lead">Gratis fribeløbsberegner for videregående uddannelser – med su.dk's satser for 2026 og 2027.</p>
+<div class="big" id="box"><div id="lbl">Du kan stadig tjene</div><div class="n" id="n">–</div><div id="sub">i løn før skat i år</div><div class="pills"><span id="fb"></span><span id="cnt"></span></div><div id="rep" style="font-weight:700;margin-top:6px"></div></div>
+<div class="card">
+<label>År <select id="year"></select></label>
+<label>Din SU pr. måned <input id="su" type="number" inputmode="numeric"></label>
+<label>Løn pr. måned før skat <input id="pay" type="number" inputmode="numeric" value="12000"></label>
+<label>Måneder med SU <input id="months" type="number" min="0" max="12" value="12" style="max-width:80px"></label>
+<label>Børn under 18 <input id="kids" type="number" min="0" max="8" value="0" style="max-width:80px"></label>
+<label>Anden indkomst i år <input id="other" type="number" value="0"></label>
+</div>
+<p class="muted"><small>Resten af året regnes som måneder med SU fravalgt. Fribeløbet er efter AM-bidrag (8 %), så beregneren omregner din løn. Ved for meget indkomst betaler du forskellen tilbage krone for krone (højst den SU, du har fået) plus et tillæg på 7 % – før evt. rabat. SU's egen beregning er afgørende.</small></p>
+<div class="card app"><div style="font-size:42px">🎓</div><div><b>Fribeløb til iPhone</b><br><span class="muted">Planlæg måned for måned med ferie og eksamen – og få en påmindelse før fristen for fravalg.</span><br><a href="https://apps.apple.com/dk/search?term=Fribel%C3%B8b">Hent i App Store</a></div></div>
+<h2>Satser</h2><p class="muted" id="rates"></p>
+<p class="muted"><small>Kilde: su.dk. Vejledende – ikke rådgivning. · <a href="info.html">Om appen</a> · <a href="privacy.html">Privatliv</a></small></p>
+</main>
+<script>
+const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.';const $=id=>document.getElementById(id);let S;
+function calc(y,su,pay,months,kids,other){const r=S.years[y];const fb=months*r.laveste+(12-months)*r.mellemste+kids*r.perBarn;
+const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende)rep*=1.07}
+return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep}}
+function update(){const y=$('year').value,m=Math.max(0,Math.min(12,+$('months').value||0));
+const x=calc(y,+$('su').value||0,+$('pay').value||0,m,+$('kids').value||0,+$('other').value||0);const over=x.room<0;
+$('box').className='big'+(over?' over':'');$('lbl').textContent=over?'Over dit fribeløb med':'Du kan stadig tjene';
+$('n').textContent=kr(Math.abs(x.roomPay));$('sub').textContent=over?'i løn før skat i år':'i løn før skat i år – uden at betale SU tilbage';
+$('fb').textContent='Fribeløb '+kr(x.fb);$('cnt').textContent='Tæller '+kr(x.inc);$('rep').textContent=over?`Du skal sandsynligvis betale ca. ${kr(x.rep)} af din SU tilbage (før evt. rabat).`:'';
+const r=S.years[y];$('rates').textContent=`${y}: fribeløb pr. måned med SU ${kr(r.laveste)}, med SU fravalgt ${kr(r.mellemste)}, uden ret til SU ${kr(r.hoejeste)}. Udeboende SU ${kr(r.udeboende)} pr. måned. Pr. barn under 18: +${kr(r.perBarn)} om året.`}
+fetch('su.json').then(r=>r.json()).then(s=>{S=s;const ys=Object.keys(s.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+const now=new Date();const want=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];
+$('su').value=s.years[$('year').value].udeboende;document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
+</script></body></html>
