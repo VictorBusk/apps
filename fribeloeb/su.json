@@ -1,0 +1,8 @@
+{
+  "updated": "2026-12-06",
+  "note": "Satser fra su.dk pr. 6. december 2026.",
+  "years": {
+    "2026": { "laveste": 20749, "mellemste": 23598, "hoejeste": 45420, "perBarn": 34129, "udeboende": 7426, "hjemmeGrund": 1154, "hjemmeMax": 3202, "amBidrag": 8.0 },
+    "2027": { "laveste": 21351, "mellemste": 24282, "hoejeste": 46737, "perBarn": 35119, "udeboende": 7608, "hjemmeGrund": 1182, "hjemmeMax": 3280, "amBidrag": 8.0 }
+  }
+}
