@@ -36,11 +36,14 @@ for path in glob.glob(f"{root}/**/*", recursive=True):
         changed += 1
         print(f"{text.count('victorbusk.github.io/apps'):3} × {os.path.relpath(path, root)}")
         if apply: open(path, "w", encoding="utf-8").write(text.replace(OLD, NEW).replace(BARE_OLD, BARE_NEW).replace("victorbusk.github.io/apps", "nyfjord.com"))
-pages = ["", "da/", "beregnere/", "nettoloen/", "feriepenge/", "fribeloeb/", "barsel/", "packed/", "packed/pakkeliste.html",
-         "packed/app.html", "trippilot/", "nettoloen/app.html", "barsel/info.html", "fribeloeb/info.html",
-         "guide/", "guide/barsel-2027/", "guide/loen-efter-skat-2027/", "guide/su-fribeloeb-2027/", "guide/feriepenge/", "press/"]
-sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-          "".join(f"<url><loc>{NEW}{p}</loc></url>\n" for p in pages) + "</urlset>\n"
+sys.path.insert(0, os.path.join(root, "scripts"))
+import build  # every page in both languages comes from build.PAIRS
+def entry(q):  # one URL with links to itself and its other-language version
+    other = build.COUNTER[q]
+    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{build.LANG_OF[x]}" href="{NEW}{build.url(x)}"/>' for x in (q, other))
+    return f"<url><loc>{NEW}{build.url(q)}</loc>{alts}</url>\n"
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + \
+          "".join(entry(q) for q in sorted(build.COUNTER)) + "</urlset>\n"
 if apply:
     open(f"{root}/sitemap.xml", "w").write(sitemap)
     open(f"{root}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {NEW}sitemap.xml\n")

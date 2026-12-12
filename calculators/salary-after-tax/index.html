@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danish salary after tax 2027 – free calculator | Nettoløn</title>
+<meta name="description" content="Calculate your Danish salary after tax for 2026 and 2027 with your municipality's tax rate, church tax, pension, ATP and deductions. Official rates from the Danish Ministry of Taxation and Statistics Denmark.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/calculators/salary-after-tax/">
+<meta property="og:title" content="Danish salary after tax 2027 – free calculator | Nettoløn">
+<meta property="og:description" content="Calculate your Danish salary after tax for 2026 and 2027 with your municipality's tax rate, church tax, pension, ATP and deductions. Official rates from the Danish Ministry of Taxation and Statistics Denmark.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/calculators/salary-after-tax/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Danish salary after tax 2027 – free calculator", "url": "https://victorbusk.github.io/apps/calculators/salary-after-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DKK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is salary after tax calculated in Denmark?", "acceptedAnswer": {"@type": "Answer", "text": "First the 8 % labour market contribution is deducted. On the rest you pay bottom tax (12.01 %) and municipal tax – and church tax if you're a member – on income above the personal allowance. The employment deduction lowers the municipal tax. High earners also pay middle and top tax."}}, {"@type": "Question", "name": "What is the personal allowance in 2026 and 2027?", "acceptedAnswer": {"@type": "Answer", "text": "DKK 54,100 in 2026 and DKK 55,700 in 2027."}}, {"@type": "Question", "name": "What is the middle tax?", "acceptedAnswer": {"@type": "Answer", "text": "7.5 % of personal income after the labour market contribution above DKK 641,200 in 2026 (DKK 659,900 in 2027)."}}]}</script>
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--text:#152321;--muted:#5d6d6a;--accent:#11896f;--grad:linear-gradient(135deg,#1a9e75,#0c5c7a);--line:#e2e9e7}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1413;--card:#16201e;--text:#e9f1ef;--muted:#93a6a2;--line:#24312e}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.net{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.net .big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.pills span{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:55%;text-align:right}
+input[type=checkbox]{width:22px;height:22px}
+.row{display:flex;justify-content:space-between;padding:6px 0;font-variant-numeric:tabular-nums}.bar{height:6px;border-radius:9px;margin-bottom:6px}
+.app{display:flex;gap:14px;align-items:center}.app a{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
+small,.muted{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>Salary after tax</h1>
+<p class="lead">Free Danish take-home pay calculator with the official 2026 and 2027 rates – your municipality, church tax, pension, ATP and deductions.</p>
+<div class="net"><div id="per">Paid out per month</div><div class="big" id="net">–</div><div class="pills"><span id="eff"></span><span id="marg"></span></div></div>
+<div class="card">
+<label>Year <select id="year"></select></label>
+<label>Salary before tax <span><input id="gross" type="number" inputmode="numeric" value="40000" style="max-width:130px"> <select id="period"><option value="m">per month</option><option value="y">per year</option></select></span></label>
+<label>Municipality <select id="kommune"></select></label>
+<label>Church tax <input id="church" type="checkbox"></label>
+<label>Your pension share (%) <input id="pension" type="number" step="0.5" value="4" style="max-width:90px"></label>
+<label>ATP <input id="atp" type="checkbox" checked></label>
+<label>Union fees per year <input id="union" type="number" value="0" style="max-width:130px"></label>
+<label>Other deductions per year <input id="other" type="number" value="0" style="max-width:130px"></label>
+</div>
+<div class="card" id="breakdown"></div>
+<div class="card app"><img src="../../assets/icons/nettoloen.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div><b>Nettoløn for iPhone</b><br><span class="muted">Share tax, share savings account (ASK), salary negotiation and your pay in all 98 municipalities.</span><br><a id="store" href="../../apps/nettoloen/">See the app</a></div></div>
+<h2>How it is calculated</h2>
+<p class="muted">Labour market contribution (AM-bidrag, 8 %) on pay after your own pension and ATP. The employment and job deductions are subtracted before municipal and church tax. Bottom tax on personal income above the personal allowance. Middle, top and top-top tax above each year's thresholds – middle tax is reduced by the tax ceiling (44.57 %) in high-tax municipalities. Rates: Danish Ministry of Taxation and Statistics Denmark (PSKAT). <span id="note"></span></p>
+<p class="muted"><small>A guide, not tax advice. Your preliminary income assessment (forskudsopgørelse) on skat.dk shows your own figures. · <a href="../../nettoloen/privacy.html">Privacy</a></small></p>
+<div data-partner="nettoloen.ask" hidden></div>
+<h2>Questions and answers</h2>
+<details class="card"><summary><b>How is salary after tax calculated in Denmark?</b></summary><p class="muted">First the 8 % labour market contribution is deducted. On the rest you pay bottom tax (12.01 %) and municipal tax – and church tax if you're a member – on income above the personal allowance. The employment deduction lowers the municipal tax. High earners also pay middle and top tax.</p></details>
+<details class="card"><summary><b>What is the personal allowance in 2026 and 2027?</b></summary><p class="muted">The personal allowance (personfradrag) is DKK 54,100 in 2026 and DKK 55,700 in 2027 (Ministry of Taxation).</p></details>
+<details class="card"><summary><b>What is the middle tax?</b></summary><p class="muted">Middle tax (mellemskat) is a new tax from 2026: 7.5 % of personal income after the labour market contribution above DKK 641,200 in 2026 (DKK 659,900 in 2027). Top tax of a further 7.5 % applies above DKK 777,900 (DKK 800,500 in 2027).</p></details>
+<details class="card"><summary><b>Why doesn't it match my payslip exactly?</b></summary><p class="muted">Your payslip is based on your preliminary income assessment with your own deductions, pension and ATP. The calculator uses your municipality's tax rate and typical deductions – it shows the level, not the exact krone.</p></details>
+<nav id="more-tools"></nav>
+</main>
+<script>
+const kr=v=>'DKK '+Math.round(v).toLocaleString('en-GB'), pct=v=>v.toLocaleString('en-GB',{maximumFractionDigits:2})+' %';
+let R,K;const $=id=>document.getElementById(id);
+function calc(G,i,r,k,y){const x={};x.gross=G;x.pension=G*i.pension/100;x.atp=i.atp?Math.min(r.atpMaaned*12,Math.max(0,G-x.pension)):0;
+const am=Math.max(0,G-x.pension-x.atp);x.am=am*r.amBidrag/100;const P=am-x.am;
+const emp=Math.min(G*r.beskaeftigelsesfradrag/100,r.beskaeftigelsesfradragMax),job=Math.min(Math.max(0,G-r.jobfradragBund)*r.jobfradrag/100,r.jobfradragMax);
+x.ded=emp+job+Math.min(i.union,r.fagforeningMax)+i.other;const T=Math.max(0,P-x.ded);const kom=k['kommune'+y],kir=k['kirke'+y];
+x.kom=Math.max(0,T-r.personfradrag)*kom/100;x.kirke=i.church?Math.max(0,T-r.personfradrag)*kir/100:0;x.bund=Math.max(0,P-r.personfradrag)*r.bundskat/100;
+const mr=Math.max(0,Math.min(r.mellemskat,r.skatteloft-kom-r.bundskat));x.mellem=Math.max(0,P-r.mellemskatGraense)*mr/100;
+x.top=Math.max(0,P-r.topskatGraense)*r.topskat/100;x.toptop=Math.max(0,P-r.toptopskatGraense)*r.toptopskat/100;
+x.tax=x.am+x.kom+x.kirke+x.bund+x.mellem+x.top+x.toptop;x.net=G-x.pension-x.atp-x.tax;return x}
+function update(){const y=$('year').value,r=R.years[y],k=K.find(k=>k.name===$('kommune').value),m=$('period').value==='m',per=m?12:1;
+const i={pension:+$('pension').value||0,atp:$('atp').checked,church:$('church').checked,union:+$('union').value||0,other:+$('other').value||0};
+const G=(+$('gross').value||0)*per,x=calc(G,i,r,k,y),n=calc(G+100,i,r,k,y);
+$('per').textContent=m?'Paid out per month':'Paid out per year';$('net').textContent=kr(x.net/per);
+$('eff').textContent='Tax '+pct(G?x.tax/G*100:0);$('marg').textContent='Next DKK 100: '+pct(100-((n.net+n.pension)-(x.net+x.pension)));
+const rows=[['Paid out',x.net,'#11896f'],['Municipal tax',x.kom,'#f39c12'],['Labour market contribution',x.am,'#e74c3c'],['Bottom tax',x.bund,'#e84393'],['Middle tax',x.mellem,'#8e44ad'],['Top tax',x.top,'#5352ed'],['Top-top tax',x.toptop,'#3742fa'],['Church tax',x.kirke,'#a0522d'],['Pension',x.pension,'#16a085'],['ATP',x.atp,'#7f8c8d']];
+$('breakdown').innerHTML='<b>Where the money goes</b>'+rows.filter(r=>r[1]>0).map(r=>`<div class="row"><span>${r[0]}</span><b>${kr(r[1]/per)}</b></div><div class="bar" style="width:${Math.max(1,r[1]/Math.max(G,1)*100)}%;background:${r[2]}"></div>`).join('');
+$('note').textContent=r.final?'':`The ${y} rules can still change with the Finance Act.`;
+try{localStorage.setItem('nl',JSON.stringify({g:$('gross').value,k:$('kommune').value,c:i.church,p:i.pension}))}catch(e){}}
+Promise.all([fetch('../../nettoloen/rates.json').then(r=>r.json()),fetch('../../nettoloen/kommuner.json').then(r=>r.json())]).then(([r,k])=>{R=r;K=k;
+const ys=Object.keys(r.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+const now=new Date();$('year').value=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());if(!$('year').value)$('year').value=ys[ys.length-1];
+$('kommune').innerHTML=k.map(k=>`<option>${k.name}</option>`).join('');$('kommune').value='København';
+try{const s=JSON.parse(localStorage.getItem('nl')||'null');if(s){$('gross').value=s.g;$('kommune').value=s.k;$('church').checked=s.c;$('pension').value=s.p}}catch(e){}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
+</script><script src="../../assets/site.js" defer></script>
+</body></html>

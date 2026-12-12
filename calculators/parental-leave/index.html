@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danish parental leave calculator 2027 – split the weeks and see the dates | Barselsplan</title>
+<meta name="description" content="Free Danish parental leave (barsel) calculator: split the 2 × 24 weeks between mother and father/co-mother, see the earmarked weeks, deadlines for telling your employer and parental benefit (max DKK 5,195 a week in 2027). Rules from borger.dk.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/calculators/parental-leave/">
+<meta property="og:title" content="Danish parental leave calculator 2027 – split the weeks and see the dates | Barselsplan">
+<meta property="og:description" content="Split Danish parental leave between you, see the earmarked weeks, deadlines and parental benefit – rules from borger.dk.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/calculators/parental-leave/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Danish parental leave calculator","url":"https://victorbusk.github.io/apps/calculators/parental-leave/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much parental leave do you get in Denmark?","acceptedAnswer":{"@type":"Answer","text":"For children born from 2 August 2022, each parent has 24 weeks of leave with parental benefit after the birth. The mother also has 4 weeks before the due date."}},
+{"@type":"Question","name":"What is earmarked leave?","acceptedAnswer":{"@type":"Answer","text":"11 of each parent's weeks can't be transferred: 2 weeks around the birth and 9 weeks that must be taken before the child's first birthday. The rest – up to 13 weeks – can be given to the other parent."}},
+{"@type":"Question","name":"How much is Danish parental benefit?","acceptedAnswer":{"@type":"Answer","text":"At most DKK 5,085 a week before tax in 2026 and DKK 5,195 in 2027. You get the maximum at 37 hours a week and a monthly salary above DKK 22,041 (2026) or DKK 22,512 (2027)."}},
+{"@type":"Question","name":"When must I tell my employer?","acceptedAnswer":{"@type":"Answer","text":"The mother must tell her employer at least 3 months before the due date, the father or co-mother at least 4 weeks before. Both must say how the rest of the leave will be taken within 6 weeks of the birth."}}
+]}</script>
+<style>
+:root{--bg:#fbf4f5;--card:#fff;--text:#2a1820;--muted:#76606a;--accent:#d95c7a;--grad:linear-gradient(135deg,#ff8c7a,#b84d9e);--mor:#ec5c78;--far:#6666dc;--line:#efe0e4}
+@media (prefers-color-scheme:dark){:root{--bg:#140d11;--card:#21171c;--text:#f6ecef;--muted:#b8a2ab;--line:#3a2a31}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.big{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.big .n{font-size:42px;font-weight:800}
+.tl{margin-top:14px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row b{width:92px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;flex:1;height:22px}.bar{position:absolute;top:0;height:22px;border-radius:6px;background:#fff;color:var(--mor);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bar.light{opacity:.55}.row.far .bar{color:var(--far)}.yr{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed rgba(255,255,255,.7)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:170px;text-align:right}
+.dates div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.dates div:last-child{border:0}.dates span{min-width:96px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.warn{background:#fff3e6;color:#8a4b00;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}@media (prefers-color-scheme:dark){.warn{background:#3a2a12;color:#ffcf8a}}
+.app{display:flex;gap:14px;align-items:center}.app a{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>Parental leave calculator</h1>
+<p class="lead">Split your Danish parental leave (barsel), see the earmarked weeks and get every deadline – under borger.dk's rules for employees with children born from 2 August 2022.</p>
+<div class="big"><div class="n" id="n">–</div><div>at home with a parent before you're both back at work</div><div class="tl" id="tl"></div></div>
+<div id="warn"></div>
+<div class="card">
+<label>Due date <input id="due" type="date"></label>
+<label>Leave before the birth (weeks) <input id="before" type="number" min="0" max="4" value="4" style="max-width:80px"></label>
+<label>Father/co-mother gives mother (weeks, minus = the other way) <input id="move" type="number" min="-13" max="13" value="0" style="max-width:80px"></label>
+<label>Father/co-mother starts (week after the birth, empty = when mother goes back) <input id="start" type="number" min="2" max="70" placeholder="auto" style="max-width:90px"></label>
+<label>Mother's monthly salary before tax <input id="payM" type="number" inputmode="numeric" value="36000"></label>
+<label>Father/co-mother's monthly salary before tax <input id="payF" type="number" inputmode="numeric" value="40000"></label>
+</div>
+<div class="card"><b>Parental benefit per week before tax</b><div id="benefit" class="muted"></div></div>
+<h2>Key dates</h2><div class="card dates" id="dates"></div>
+<div class="card app"><img src="../../assets/icons/barsel.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div><b>Barselsplan for iPhone</b><br><span class="muted">See what the leave costs after tax month by month, save weeks for later and put the whole plan in your calendar.</span><br><a href="../../apps/barsel/">See the app</a></div></div>
+<h2>How the rules work</h2>
+<p class="muted">Each parent has 24 weeks of leave with parental benefit after the birth, and the mother also has 4 weeks before the due date. 11 weeks are your own (2 around the birth + 9 earmarked); the rest – up to 13 weeks – can be transferred to the other parent. The 9 earmarked weeks must be taken before the child's first birthday. Up to 5 weeks can be saved for later without the employer's agreement and used until the child turns 9. Single parents can apply for 22 extra weeks.</p>
+<p class="muted"><small>Source: borger.dk. A guide – not advice; Udbetaling Danmark decides your leave and benefit. · <a href="../../apps/barsel/">About the app</a> · <a href="../../barsel/privacy.html">Privacy</a></small></p>
+<div data-partner="barsel.family" hidden></div>
+<h2>Questions and answers</h2>
+<details class="card"><summary><b>How much parental leave do you get?</b></summary><p class="muted">For children born from 2 August 2022, each parent has 24 weeks of leave with parental benefit after the birth. The mother also has 4 weeks before the due date.</p></details>
+<details class="card"><summary><b>What is earmarked leave?</b></summary><p class="muted">11 of each parent's weeks can't be transferred: 2 weeks around the birth and 9 weeks that must be taken before the child's first birthday. The rest – up to 13 weeks – can be given to the other parent.</p></details>
+<details class="card"><summary><b>How much is parental benefit (barselsdagpenge)?</b></summary><p class="muted">At most DKK 5,085 a week before tax in 2026 and DKK 5,195 in 2027. You get the maximum at 37 hours a week and a monthly salary above DKK 22,041 (2026) or DKK 22,512 (2027).</p></details>
+<details class="card"><summary><b>Can you save leave for later?</b></summary><p class="muted">Yes. Up to 5 weeks can be saved without the employer's agreement and taken in one go until the child turns 9. With an agreement you can save more weeks.</p></details>
+<details class="card"><summary><b>When must the employer be told?</b></summary><p class="muted">The mother must give notice at least 3 months before the due date, the father or co-mother at least 4 weeks before. Both must say how the rest of the leave will be taken within 6 weeks of the birth.</p></details>
+<nav id="more-tools"></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);const kr=v=>'DKK '+Math.round(v).toLocaleString('en-GB');let R;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function benefit(pay,y){const r=R.years[y]||R.years[Object.keys(R.years).sort().pop()];return Math.min(37*Math.min(pay*12/52/37,r.maxHour),r.maxWeek)}
+function update(){
+  const due=new Date($('due').value||Date.now());const before=Math.max(0,Math.min(4,+$('before').value||0));const move=Math.max(-13,Math.min(13,+$('move').value||0));
+  const mor=24+move, far=24-move;const farMain=far-2;const start=$('start').value?Math.max(2,+$('start').value):mor;
+  const last=Math.max(mor,start+farMain);$('n').textContent=last+' weeks';
+  const lo=-before,hi=Math.max(last,52)+2,pct=w=>((w-lo)/(hi-lo)*100)+'%',wid=n=>(n/(hi-lo)*100)+'%';
+  const bar=(s,n,light)=>`<div class="bar${light?' light':''}" style="left:${pct(s)};width:${wid(n)}">${n>=5?n:''}</div>`;
+  $('tl').innerHTML=`<div class="row"><b>Mother</b><div class="track">${before?bar(-before,before,1):''}${bar(0,mor)}<div class="yr" style="left:${pct(52)}"></div></div></div>
+  <div class="row far"><b>Father/co-mother</b><div class="track">${bar(0,2,1)}${bar(start,farMain)}<div class="yr" style="left:${pct(52)}"></div></div></div>`;
+  let w=[];if(start+9>52)w.push(`The father/co-mother loses ${Math.min(9,start+9-52)} earmarked weeks – the 9 own weeks must be taken before the first birthday.`);
+  if(start>mor)w.push(`${start-mor} weeks with neither of you at home.`);if(start<mor)w.push(`You're both at home at the same time for ${Math.min(mor,start+farMain)-start} weeks – that uses weeks from both of you.`);
+  if(mor>52)w.push("The mother's leave runs past the first birthday – that needs an agreement with the employer.");
+  $('warn').innerHTML=w.map(x=>`<div class="warn">${x}</div>`).join('');
+  const y=String(due.getFullYear());$('benefit').textContent=`Mother ${kr(benefit(+$('payM').value||0,y))} · Father/co-mother ${kr(benefit(+$('payF').value||0,y))} (max ${kr((R.years[y]||{}).maxWeek||R.years[Object.keys(R.years).sort().pop()].maxWeek)} in ${y})`;
+  const m3=new Date(due);m3.setMonth(m3.getMonth()-3);const wk=n=>addDays(due,n*7);
+  const d=[[m3,'Mother tells work about the due date and leave before the birth'],[addDays(due,-28),'Father/co-mother tells work about leave in the first 10 weeks']];
+  if(before)d.push([addDays(due,-7*before),`Mother's leave starts (${before} weeks before the due date)`]);
+  d.push([due,"Due date – both parents' first 2 weeks"],[wk(6),'Deadline: tell work about the rest of the leave'],[wk(mor),'Mother back at work'],[wk(start),`Father/co-mother's leave starts (${farMain} weeks)`],[wk(start+farMain),'Father/co-mother back at work'],[wk(52),'First birthday – the 9 earmarked weeks must be taken']);
+  d.sort((a,b)=>a[0]-b[0]);$('dates').innerHTML=d.map(([t,x])=>`<div><span>${fmt(t)}</span>${x}</div>`).join('');
+}
+fetch('../../barsel/barsel.json').then(r=>r.json()).then(r=>{R=r;const d=new Date();d.setDate(d.getDate()+120);$('due').value=d.toISOString().slice(0,10);
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));update()});
+</script><script src="../../assets/site.js" defer></script>
+</body></html>

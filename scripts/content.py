@@ -1,0 +1,515 @@
+"""Text for the generated pages, in English and Danish. scripts/build.py turns it into HTML.
+Facts and figures must match the calculators' data files (nettoloen/rates.json, fribeloeb/su.json, barsel/barsel.json)."""
+
+# --- Apps: shared facts, then text per language ---
+APPS = {
+    "packed": dict(name="Packed", grad="g-packed", store="https://apps.apple.com/app/id6843771725", live=True, category="TravelApplication",
+        shots={"en": ["packed-1home", "packed-2detail", "packed-3new", "packed-4dark"], "da": ["packed-da-1home", "packed-da-2detail", "packed-da-3new", "packed-da-4dark"]},
+        web={"en": "packed/", "da": "packed/pakkeliste.html"}),
+    "trippilot": dict(name="TripPilot", grad="g-trip", store=None, live=False, category="TravelApplication",
+        shots={"en": ["trippilot-1trips", "trippilot-2plan", "trippilot-3book", "trippilot-4map", "trippilot-5money", "trippilot-6pack"],
+               "da": ["trippilot-da-1trips", "trippilot-da-2plan", "trippilot-da-3book", "trippilot-da-4map", "trippilot-da-5money", "trippilot-da-6pack"]},
+        web=None),
+    "nettoloen": dict(name="Nettoløn", grad="g-netto", store=None, live=False, category="FinanceApplication",
+        shots={"en": ["nettoloen-1salary", "nettoloen-2shares", "nettoloen-3compare"], "da": ["nettoloen-da-1salary", "nettoloen-da-2shares", "nettoloen-da-3compare"]},
+        web={"en": "calculators/salary-after-tax/", "da": "nettoloen/"}),
+    "barsel": dict(name="Barselsplan", grad="g-barsel", store=None, live=False, category="LifestyleApplication",
+        shots={"en": ["barsel-1plan", "barsel-2split", "barsel-3dates", "barsel-4money"], "da": ["barsel-da-1plan", "barsel-da-2split", "barsel-da-3dates", "barsel-da-4money"]},
+        web={"en": "calculators/parental-leave/", "da": "barsel/"}),
+    "fribeloeb": dict(name="Fribeløb", grad="g-fri", store=None, live=False, category="EducationalApplication",
+        shots={"en": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"],
+               "da": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"]},
+        web={"en": "calculators/su-income-limit/", "da": "fribeloeb/"}),
+}
+ORDER = ["packed", "trippilot", "nettoloen", "barsel", "fribeloeb"]
+
+TEXT = {
+"packed": {
+  "en": dict(tag="Smart packing lists", short="Smart packing lists · iPhone",
+    lead="Tell Packed where you're going, for how long and what the weather is like – and get a complete packing list in seconds. Tick things off as you pack and get a reminder the evening before you leave.",
+    desc="Tell it where you're going, for how long and what the weather is like – and get a complete packing list in seconds.",
+    bullets=["Lists tailored to city, beach, ski, hiking, festival or work trips", "Tick off as you pack, with a reminder the evening before you leave", "Home Screen widget, your own templates, 7 languages"],
+    web_label="Try the free web version", langs="7 languages", price_free="0 kr. – forever", price_pro="Packed Pro · 39 kr. once",
+    features=[("list", "Lists that fit the trip", "City, beach, ski, hiking, camping, festival or work – with nights, weather and kids taken into account."),
+              ("check", "Tick off as you pack", "Packed items sink to the bottom, so you always see what's left."),
+              ("bell", "Evening-before reminder", "A gentle nudge the night before you leave, plus a before-you-go checklist."),
+              ("widget", "Widgets", "Your next trip and what's still to pack on the Home Screen and Lock Screen."),
+              ("book", "Your own templates", "Save a list you love and reuse it for the next trip."),
+              ("globe", "7 languages", "English, Danish, German, Spanish, French, Portuguese and Italian.")],
+    free=["Unlimited lists", "Six ready-made lists", "Two smart lists, tailored to your trip", "Reminders and widgets"],
+    pro=["Unlimited smart lists", "Save your own templates", "Family Sharing"],
+    faq=[("How do I restore Pro on a new phone?", "Open Settings (the gear icon) → Unlock Packed Pro → Restore purchase."),
+         ("Where are my lists stored?", "Only on your phone. Packed has no account and no server."),
+         ("Is there an Android version?", "Yes – it's in testing and coming to Google Play.")]),
+  "da": dict(tag="Smarte pakkelister", short="Smarte pakkelister · iPhone",
+    lead="Fortæl Packed, hvor du skal hen, hvor længe og hvordan vejret bliver – og få en komplet pakkeliste på sekunder. Sæt flueben, mens du pakker, og få en påmindelse aftenen før afrejse.",
+    desc="Fortæl hvor du skal hen, hvor længe og hvordan vejret er – og få en komplet pakkeliste på sekunder.",
+    bullets=["Lister til storby, strand, ski, vandring, festival eller arbejde", "Sæt flueben, mens du pakker – med påmindelse aftenen før", "Widget, egne skabeloner og 7 sprog"],
+    web_label="Prøv den gratis webversion", langs="7 sprog", price_free="0 kr. – for altid", price_pro="Packed Pro · 39 kr. én gang",
+    features=[("list", "Lister der passer til turen", "Storby, strand, ski, vandring, camping, festival eller arbejde – med nætter, vejr og børn regnet med."),
+              ("check", "Sæt flueben, mens du pakker", "Pakkede ting ryger nederst, så du altid kan se, hvad der mangler."),
+              ("bell", "Påmindelse aftenen før", "Et lille skub aftenen før afrejse – og en tjekliste, før du går ud ad døren."),
+              ("widget", "Widgets", "Din næste tur og det, du mangler at pakke, på hjemme- og låseskærmen."),
+              ("book", "Dine egne skabeloner", "Gem en liste, du er glad for, og brug den igen næste gang."),
+              ("globe", "7 sprog", "Dansk, engelsk, tysk, spansk, fransk, portugisisk og italiensk.")],
+    free=["Ubegrænsede lister", "Seks færdige lister", "To smarte lister, der passer til turen", "Påmindelser og widgets"],
+    pro=["Ubegrænsede smarte lister", "Gem dine egne skabeloner", "Familiedeling"],
+    faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger (tandhjulet) → Lås Packed Pro op → Gendan køb."),
+         ("Hvor gemmes mine lister?", "Kun på din telefon. Packed har ingen konto og ingen server."),
+         ("Findes der en Android-version?", "Ja – den er i test og kommer snart på Google Play.")]),
+},
+"trippilot": {
+  "en": dict(tag="Travel planner", short="Travel planner · iPhone",
+    lead="Your whole trip in one place: the route and day plan on a map, every booking with its deadline, shared costs and the packing list – and your photos afterwards.",
+    desc="Your whole trip in one place – from the first idea to the photos afterwards.",
+    bullets=["Route and day-by-day plan on a map, with weather", "Every booking with \"book by\" deadlines, so nothing sells out", "Shared costs in any currency and who owes whom"],
+    web_label=None, langs="7 languages", price_free="0 kr. – forever", price_pro="Pro · 149 kr./year (1 week free) or 349 kr. once",
+    features=[("map", "Route and day plan", "Stops on a map with a day-by-day plan and the weather for your dates."),
+              ("calendar", "Bookings with deadlines", "Flights, stays, trains and activities – with \"book by\" dates so nothing sells out."),
+              ("users", "Shared costs", "Expenses in any currency, receipt scanning and who owes whom."),
+              ("pack", "Packing and checklists", "A packing list and to-dos for every trip."),
+              ("photo", "Photos by day", "Your camera roll by day and place, with a shareable recap."),
+              ("spark", "Free AI ideas", "Ideas, packing lists and itineraries with Apple Intelligence on your iPhone – no key, no cost.")],
+    free=["Two trips", "Route, day plan and map", "Bookings and deadlines", "Packing and checklists"],
+    pro=["Unlimited trips", "Money & split costs", "Photos and recap", "AI ideas and itineraries"],
+    faq=[("Where is my data?", "Only on your iPhone. Use Profile → Settings → Back up to save a copy to iCloud Drive or Files."),
+         ("How do I restore Pro on a new phone?", "Profile → Get TripPilot Pro → Restore purchases."),
+         ("How do I cancel the yearly plan?", "iPhone Settings → your name → Subscriptions → TripPilot."),
+         ("Do I need an AI subscription?", "No. The AI features use free Apple Intelligence on your iPhone where available. Optionally you can add your own Claude API key, paid directly to Anthropic.")]),
+  "da": dict(tag="Rejseplanlægger", short="Rejseplanlægger · iPhone",
+    lead="Hele rejsen ét sted: rute og dagsplan på et kort, alle bookinger med frister, fælles udgifter og pakkelisten – og dine billeder bagefter.",
+    desc="Hele rejsen ét sted – fra den første idé til billederne bagefter.",
+    bullets=["Rute og dag-for-dag-plan på et kort med vejret", "Alle bookinger med \"book senest\"-frister", "Fælles udgifter i alle valutaer – og hvem skylder hvem"],
+    web_label=None, langs="7 sprog", price_free="0 kr. – for altid", price_pro="Pro · 149 kr./år (1 uge gratis) eller 349 kr. én gang",
+    features=[("map", "Rute og dagsplan", "Stop på et kort med en plan for hver dag og vejret på jeres datoer."),
+              ("calendar", "Bookinger med frister", "Fly, hoteller, tog og oplevelser – med \"book senest\"-datoer, så intet bliver udsolgt."),
+              ("users", "Fælles udgifter", "Udgifter i alle valutaer, scanning af kvitteringer og hvem skylder hvem."),
+              ("pack", "Pakkeliste og tjeklister", "En pakkeliste og huskeliste til hver rejse."),
+              ("photo", "Billeder dag for dag", "Kamerarullen sorteret efter dag og sted – med et overblik, du kan dele."),
+              ("spark", "Gratis AI-idéer", "Idéer, pakkelister og rejseplaner med Apple Intelligence på din iPhone – uden nøgle og uden udgift.")],
+    free=["To rejser", "Rute, dagsplan og kort", "Bookinger og frister", "Pakkeliste og tjeklister"],
+    pro=["Ubegrænsede rejser", "Penge og fælles udgifter", "Billeder og overblik", "AI-idéer og rejseplaner"],
+    faq=[("Hvor er mine data?", "Kun på din iPhone. Brug Profil → Indstillinger → Sikkerhedskopi for at gemme en kopi i iCloud Drive eller Filer."),
+         ("Hvordan gendanner jeg Pro på en ny telefon?", "Profil → Hent TripPilot Pro → Gendan køb."),
+         ("Hvordan opsiger jeg årsabonnementet?", "iPhone-indstillinger → dit navn → Abonnementer → TripPilot."),
+         ("Skal jeg have et AI-abonnement?", "Nej. AI-funktionerne bruger gratis Apple Intelligence på din iPhone, hvor det findes. Du kan også tilføje din egen Claude-nøgle, som du betaler direkte til Anthropic.")]),
+},
+"nettoloen": {
+  "en": dict(tag="Danish salary after tax", short="Danish salary after tax · iPhone",
+    lead="See what you'll actually be paid in Denmark – with your own municipality's tax and the 2026 and 2027 rules. And see what a raise, shares or your share savings account mean after tax.",
+    desc="See what you'll actually be paid – with your own municipality's tax and the 2026 and 2027 rules.",
+    bullets=["Take-home pay and where every krone goes", "Share tax and share savings account (ASK) tax", "Compare all 98 municipalities and find the raise you need"],
+    web_label="Try the free calculator", langs="Danish and English", price_free="0 kr. – forever", price_pro="Nettoløn Pro · 29 kr. once",
+    features=[("salary", "Salary after tax", "Take-home pay and where every krone goes – labour market contribution, bottom, municipal and middle tax."),
+              ("compare", "All 98 municipalities", "Compare your take-home pay across every municipality at once."),
+              ("chart", "Shares and ASK", "Tax on share income and the annual tax on a share savings account."),
+              ("arrow", "Salary negotiation", "Find the gross salary that gives exactly the take-home pay you want."),
+              ("calendar", "2026 and 2027", "The new rules with middle tax – and the 2027 rates as soon as they're known."),
+              ("ruler", "Official rates", "From the Danish Ministry of Taxation and Statistics Denmark, updated automatically.")],
+    free=["Salary after tax with your municipality", "2026 and 2027", "Previews of every Pro feature"],
+    pro=["Share tax and share savings account", "Compare all 98 municipalities", "Exact salary negotiation", "Family Sharing"],
+    faq=[("How do I restore Pro on a new phone?", "Open Settings in the app → Nettoløn Pro → Restore purchase."),
+         ("Is it tax advice?", "No. Nettoløn is a guide. Your preliminary income assessment (forskudsopgørelse) on skat.dk shows your own figures."),
+         ("Is there an Android version?", "Yes – it's in testing and coming to Google Play.")]),
+  "da": dict(tag="Løn efter skat", short="Løn efter skat · iPhone",
+    lead="Se hvad du reelt får udbetalt – med din egen kommunes skat og reglerne for 2026 og 2027. Og se hvad en lønstigning, aktier eller din aktiesparekonto betyder efter skat.",
+    desc="Se hvad du reelt får udbetalt – med din kommunes skat og reglerne for 2026 og 2027.",
+    bullets=["Udbetalt løn og hvor hver krone går hen", "Aktieskat og aktiesparekonto", "Sammenlign alle 98 kommuner og find lønstigningen"],
+    web_label="Prøv den gratis beregner", langs="Dansk og engelsk", price_free="0 kr. – for altid", price_pro="Nettoløn Pro · 29 kr. én gang",
+    features=[("salary", "Løn efter skat", "Udbetalt løn og hvor hver krone går hen – AM-bidrag, bundskat, kommuneskat og mellemskat."),
+              ("compare", "Alle 98 kommuner", "Sammenlign din udbetaling i alle kommuner med det samme."),
+              ("chart", "Aktier og ASK", "Skat af aktieindkomst og lagerbeskatning på aktiesparekontoen."),
+              ("arrow", "Lønforhandling", "Find den bruttoløn, der giver præcis det beløb, du vil have udbetalt."),
+              ("calendar", "2026 og 2027", "De nye regler med mellemskat – og 2027-satserne, så snart de kendes."),
+              ("ruler", "Officielle satser", "Fra Skatteministeriet og Danmarks Statistik, opdateret automatisk.")],
+    free=["Løn efter skat med din kommune", "2026 og 2027", "Forhåndsvisning af alle Pro-funktioner"],
+    pro=["Aktieskat og aktiesparekonto", "Sammenlign alle 98 kommuner", "Præcis lønforhandling", "Familiedeling"],
+    faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Nettoløn Pro → Gendan køb."),
+         ("Er det skatterådgivning?", "Nej. Nettoløn er en vejledende beregning. Din forskudsopgørelse på skat.dk viser dine egne tal."),
+         ("Findes der en Android-version?", "Ja – den er i test og kommer snart på Google Play.")]),
+},
+"barsel": {
+  "en": dict(tag="Plan your Danish parental leave", short="Danish parental leave · iPhone",
+    lead="See who takes which weeks, when to tell work and apply for parental benefit – and what the leave costs you after tax, month by month.",
+    desc="Plan your leave together: who takes which weeks, every deadline – and what the leave will cost.",
+    bullets=["Both parents on one timeline, with the earmarked weeks handled", "All key dates: telling work, applying for benefit, the first birthday", "Household income after tax, month by month"],
+    web_label="Try the free calculator", langs="Danish and English", price_free="0 kr. – forever", price_pro="Barselsplan Pro · 39 kr. once",
+    features=[("users", "Both parents on one timeline", "The 4 weeks before the due date and 2 × 24 weeks after – with the earmarked weeks handled."),
+              ("arrow", "Move weeks between you", "The app keeps track of the 11 weeks that are each parent's own."),
+              ("bell", "Warnings", "If earmarked weeks would be lost, or there's a gap with nobody at home."),
+              ("calendar", "Every deadline", "Telling your employer, applying for parental benefit and the first birthday."),
+              ("chart", "What the leave costs", "Household income after tax, month by month (Pro)."),
+              ("share", "In your calendar", "The whole plan in your calendar and a summary for your employer (Pro).")],
+    free=["The whole plan and timeline", "Move weeks between you", "Every key date and warning", "Single parents with 22 extra weeks"],
+    pro=["What the leave costs, month by month", "Save weeks for later", "The plan in your calendar", "Family Sharing – one purchase for both of you"],
+    faq=[("How do I restore Pro on a new phone?", "Open Settings in the app → Unlock Barselsplan Pro → Restore purchase."),
+         ("Which rules does the app use?", "borger.dk's rules for employees with children born from 2 August 2022. Self-employed, unemployed, students, adoption and multiple births have other rules."),
+         ("Is this Udbetaling Danmark's decision?", "No. Barselsplan is a guide – Udbetaling Danmark decides your leave and benefit.")]),
+  "da": dict(tag="Planlæg jeres barsel", short="Barsel · iPhone",
+    lead="Se hvem der holder hvilke uger, hvornår I skal give arbejdet besked og søge barselsdagpenge – og hvad barslen koster jer efter skat, måned for måned.",
+    desc="Planlæg barslen sammen: hvem tager hvilke uger, alle frister – og hvad det koster.",
+    bullets=["Begge forældre på én tidslinje med de øremærkede uger", "Alle frister: besked til arbejdet, barselsdagpenge, 1-årsdagen", "Husstandens indkomst efter skat, måned for måned"],
+    web_label="Prøv den gratis beregner", langs="Dansk og engelsk", price_free="0 kr. – for altid", price_pro="Barselsplan Pro · 39 kr. én gang",
+    features=[("users", "Begge forældre på én tidslinje", "De 4 uger før termin og 2 × 24 uger efter – med de øremærkede uger styr på."),
+              ("arrow", "Flyt uger mellem jer", "Appen holder øje med de 11 uger, der er jeres egne."),
+              ("bell", "Advarsler", "Hvis øremærkede uger går tabt, eller der opstår et hul uden pasning."),
+              ("calendar", "Alle frister", "Besked til arbejdsgiveren, ansøgning om barselsdagpenge og 1-årsdagen."),
+              ("chart", "Hvad barslen koster", "Husstandens indkomst efter skat måned for måned (Pro)."),
+              ("share", "I kalenderen", "Hele planen i kalenderen og et overblik til arbejdsgiveren (Pro).")],
+    free=["Hele planen og tidslinjen", "Flyt uger mellem jer", "Alle vigtige datoer og advarsler", "Soloforælder med 22 ekstra uger"],
+    pro=["Hvad barslen koster, måned for måned", "Gem uger til senere", "Planen i kalenderen", "Familiedeling – ét køb til jer begge"],
+    faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Lås Barselsplan Pro op → Gendan køb."),
+         ("Hvilke regler bruger appen?", "borger.dk's regler for lønmodtagere med børn født fra 2. august 2022. Selvstændige, ledige, studerende, adoption og flerfødsler har andre regler."),
+         ("Er det Udbetaling Danmarks afgørelse?", "Nej. Barselsplan er vejledende – Udbetaling Danmark afgør jeres orlov og dagpenge.")]),
+},
+"fribeloeb": {
+  "en": dict(tag="How much can you earn on SU?", short="SU income limit · iPhone",
+    lead="For students in Denmark: see your yearly income limit (fribeløb) for 2026 and 2027, how much more you can earn – and an estimate of what you'd pay back if you earn too much.",
+    desc="For Danish students: how much more you can earn next to your SU before you have to pay any back.",
+    bullets=["Your yearly limit from the official SU rates", "Plan month by month, including pausing SU", "A reminder before the deadline"],
+    web_label="Try the free calculator", langs="Danish", price_free="0 kr. – forever", price_pro="Fribeløb Pro · 19 kr. once",
+    features=[("su", "Your income limit", "Your yearly limit from SU's official rates – including children."),
+              ("chart", "How much you can earn", "What's left before you have to pay SU back."),
+              ("calendar", "Month by month", "Plan summer jobs, exams and opting out of SU (Pro)."),
+              ("bell", "Reminder", "A nudge before the deadline for opting out of SU (Pro)."),
+              ("ruler", "Official rates", "From su.dk – updated automatically."),
+              ("lock", "No account", "Your numbers stay on your phone.")],
+    free=["Your limit and what you can earn", "2026 and 2027", "Estimated repayment"],
+    pro=["Plan month by month", "Simulate opting out of SU", "Reminder before the deadline", "Family Sharing"],
+    faq=[("How do I restore Pro on a new phone?", "Open Settings in the app → Fribeløb Pro → Restore purchase."),
+         ("Is this SU's own calculation?", "No. Fribeløb is a guide – SU's calculation after the year decides."),
+         ("Is the app in English?", "The app is in Danish, since SU is for students in Denmark. The free web calculator is available in English.")]),
+  "da": dict(tag="Hvor meget må du tjene på SU?", short="SU-fribeløb · iPhone",
+    lead="Se dit årsfribeløb for 2026 og 2027, hvor meget du stadig må tjene – og et skøn over tilbagebetaling, hvis du tjener for meget.",
+    desc="For studerende: hvor meget du må tjene ved siden af SU, før du skal betale tilbage.",
+    bullets=["Dit årsfribeløb fra de officielle SU-satser", "Planlæg måned for måned – også med fravalg af SU", "Påmindelse før fristen"],
+    web_label="Prøv den gratis beregner", langs="Dansk", price_free="0 kr. – for altid", price_pro="Fribeløb Pro · 19 kr. én gang",
+    features=[("su", "Dit fribeløb", "Årsfribeløbet ud fra SU's officielle satser – også med børn."),
+              ("chart", "Hvor meget du må tjene", "Hvad der er tilbage, før du skal betale SU tilbage."),
+              ("calendar", "Måned for måned", "Planlæg sommerjob, eksamen og fravalg af SU (Pro)."),
+              ("bell", "Påmindelse", "Besked før fristen for at fravælge SU (Pro)."),
+              ("ruler", "Officielle satser", "Fra su.dk – opdateret automatisk."),
+              ("lock", "Ingen konto", "Dine tal bliver på din telefon.")],
+    free=["Dit fribeløb og hvad du må tjene", "2026 og 2027", "Skøn over tilbagebetaling"],
+    pro=["Planlæg måned for måned", "Simulér fravalg af SU", "Påmindelse før fristen", "Familiedeling"],
+    faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Fribeløb Pro → Gendan køb."),
+         ("Er det SU's egen beregning?", "Nej. Fribeløb er vejledende – SU's beregning efter året er afgørende."),
+         ("Findes der en Android-version?", "Ja – den er i test og kommer snart på Google Play.")]),
+},
+}
+
+# --- Calculators (the hand-written pages) ---
+TOOLS = {
+    "en": [("calculators/salary-after-tax/", "g-netto", "salary", "Salary after tax", "Danish take-home pay 2026 and 2027"),
+           ("calculators/holiday-pay/", "g-holiday", "holiday", "Holiday pay", "Holiday days, holiday pay and supplement"),
+           ("calculators/su-income-limit/", "g-fri", "su", "SU income limit", "How much can you earn next to SU?"),
+           ("calculators/parental-leave/", "g-barsel", "baby", "Parental leave", "Split the weeks and see every deadline"),
+           ("packed/", "g-packed", "pack", "Packing list", "A complete packing list in seconds")],
+    "da": [("nettoloen/", "g-netto", "salary", "Løn efter skat", "Nettoløn 2026 og 2027 med din kommune"),
+           ("feriepenge/", "g-holiday", "holiday", "Feriepenge", "Feriedage, feriepenge og ferietillæg"),
+           ("fribeloeb/", "g-fri", "su", "SU-fribeløb", "Hvad må du tjene ved siden af SU?"),
+           ("barsel/", "g-barsel", "baby", "Barselsberegner", "Fordel barslen og se alle frister"),
+           ("packed/pakkeliste.html", "g-packed", "pack", "Pakkeliste", "En komplet pakkeliste på sekunder")],
+}
+
+# --- Guides: one entry per topic, each with an English and a Danish version ---
+GUIDES = ["barsel", "loen", "su", "ferie"]
+GUIDE_META = {
+    "barsel": dict(grad="g-barsel", icon="baby", app="barsel",
+        slug={"en": "parental-leave-2027", "da": "barsel-2027"},
+        card={"en": ("Parental leave in Denmark 2027", "24 weeks each, 11 earmarked, parental benefit and deadlines – explained simply."),
+              "da": ("Barsel 2027: sådan fungerer reglerne", "24 uger hver, 11 øremærkede, barselsdagpenge og frister – forklaret enkelt.")}),
+    "loen": dict(grad="g-netto", icon="salary", app="nettoloen",
+        slug={"en": "salary-after-tax-2027", "da": "loen-efter-skat-2027"},
+        card={"en": ("Salary after tax in Denmark 2027", "Personal allowance, middle tax and top tax – and what you take home."),
+              "da": ("Løn efter skat 2027", "Personfradrag, mellemskat og topskat – og hvad du får udbetalt.")}),
+    "su": dict(grad="g-fri", icon="su", app="fribeloeb",
+        slug={"en": "su-income-limit-2027", "da": "su-fribeloeb-2027"},
+        card={"en": ("SU income limit 2027 explained", "How much students can earn next to SU, and what happens if you earn too much."),
+              "da": ("SU-fribeløb 2027 forklaret", "Hvor meget du må tjene, og hvad der sker, hvis du tjener for meget.")}),
+    "ferie": dict(grad="g-holiday", icon="holiday", app=None,
+        slug={"en": "holiday-pay", "da": "feriepenge"},
+        card={"en": ("Holiday pay in Denmark", "How many holiday days you earn, holiday pay vs. supplement, and when to take it."),
+              "da": ("Feriepenge og ferietillæg", "Hvor mange feriedage du optjener, og hvornår ferien skal holdes.")}),
+}
+
+GUIDE_TEXT = {
+"barsel": {
+  "da": dict(title="Barsel 2027: sådan fungerer reglerne",
+    desc="Barsel 2027 forklaret: 24 ugers barsel til hver forælder, 11 øremærkede uger, barselsdagpenge på op til 5.195 kr. om ugen og alle fristerne.",
+    lead="Har I barn på vej i 2027? Her er reglerne for barsel forklaret enkelt – hvor mange uger I får, hvilke der er øremærkede, hvad barselsdagpenge giver, og hvornår arbejdet skal have besked.",
+    callout=("Prøv barselsberegneren", "Fordel ugerne mellem jer og se alle jeres frister – gratis og uden login.", "Beregn barsel"),
+    body="""<h2>Hvor mange uger får I?</h2>
+<p>For børn født fra 2. august 2022 har <b>hver forælder 24 ugers barsel</b> med barselsdagpenge efter fødslen. Mor har desuden <b>4 uger før termin</b>. I alt kan I altså være hjemme i op til 52 uger – og længere, hvis I gemmer uger eller aftaler mere med arbejdsgiveren.</p>
+<table><tr><th></th><th class="n">Mor</th><th class="n">Far/medmor</th></tr>
+<tr><td>Før termin</td><td class="n">4 uger</td><td class="n">–</td></tr>
+<tr><td>Omkring fødslen</td><td class="n">2 uger</td><td class="n">2 uger</td></tr>
+<tr><td>Øremærket (inden 1-årsdagen)</td><td class="n">9 uger</td><td class="n">9 uger</td></tr>
+<tr><td>Kan overdrages til den anden</td><td class="n">op til 13 uger</td><td class="n">op til 13 uger</td></tr>
+<tr><td><b>I alt efter fødslen</b></td><td class="n"><b>24 uger</b></td><td class="n"><b>24 uger</b></td></tr></table>
+<h2>Hvad er øremærket barsel?</h2>
+<p><b>11 af hver forælders uger kan ikke overdrages</b>: 2 uger omkring fødslen og 9 uger, der skal holdes, inden barnet fylder 1 år. Holder man dem ikke, går de tabt. Resten – op til 13 uger – kan I frit give til hinanden.</p>
+<p>Mor skal desuden holde de første 2 uger efter fødslen. Far eller medmor holder typisk sine 2 uger inden for de første 10 uger.</p>
+<h2>Hvor meget er barselsdagpenge i 2027?</h2>
+<p>Barselsdagpenge er højst <b>5.195 kr. om ugen før skat</b> i 2027 (5.085 kr. i 2026). Du får det fulde beløb, hvis du arbejder 37 timer om ugen og tjener mere end ca. <b>22.512 kr. om måneden</b>. Tjener du mindre, får du et lavere beløb ud fra din timeløn.</p>
+<p>Mange overenskomster giver <b>fuld løn</b> i en del af barslen – så betaler arbejdsgiveren løn i stedet for dagpenge. Se din kontrakt eller overenskomst.</p>
+{callout}
+<h2>Kan man gemme barsel til senere?</h2>
+<p>Ja. Op til <b>5 uger kan gemmes</b> uden aftale med arbejdsgiveren og holdes samlet, indtil barnet fylder 9 år – fx til skolestart. Med en aftale kan I gemme flere.</p>
+<h2>Hvornår skal arbejdsgiveren have besked?</h2>
+<ul><li><b>Mor:</b> senest 3 måneder før termin – om terminen og orlov før fødslen.</li>
+<li><b>Far/medmor:</b> senest 4 uger før termin – om orlov i de første 10 uger.</li>
+<li><b>Begge:</b> senest 6 uger efter fødslen – om hvordan resten af orloven holdes.</li></ul>
+<p>Barselsdagpenge søges på borger.dk (Min barsel) senest 8 uger efter, at lønnen stopper.</p>
+<h2>Soloforælder?</h2>
+<p>Soloforældre kan søge <b>22 ekstra uger</b>, inden barnet fylder 1 år.</p>""",
+    faq=[("Hvor mange ugers barsel får man i 2027?", "Hver forælder har 24 uger efter fødslen, og mor har desuden 4 uger før termin."),
+         ("Hvor meget er barselsdagpenge i 2027?", "Højst 5.195 kr. om ugen før skat ved 37 timer om ugen og en månedsløn over ca. 22.512 kr."),
+         ("Kan far overdrage barsel til mor?", "Ja, op til 13 uger. 11 uger er øremærket og kan ikke overdrages."),
+         ("Hvad sker der med øremærkede uger, man ikke holder?", "De går tabt. De 9 øremærkede uger skal holdes, inden barnet fylder 1 år.")]),
+  "en": dict(title="Parental leave in Denmark 2027: how the rules work",
+    desc="Danish parental leave (barsel) 2027 explained: 24 weeks for each parent, 11 earmarked weeks, parental benefit of up to DKK 5,195 a week and all the deadlines.",
+    lead="Expecting a baby in Denmark in 2027? Here are the parental leave rules explained simply – how many weeks you get, which are earmarked, what parental benefit pays, and when to tell your employer.",
+    callout=("Try the parental leave calculator", "Split the weeks between you and see every deadline – free and without login.", "Calculate leave"),
+    body="""<h2>How many weeks do you get?</h2>
+<p>For children born from 2 August 2022, <b>each parent has 24 weeks of leave</b> with parental benefit after the birth. The mother also has <b>4 weeks before the due date</b>. In total you can be at home for up to 52 weeks – and longer if you save weeks or agree more with your employer.</p>
+<table><tr><th></th><th class="n">Mother</th><th class="n">Father/co-mother</th></tr>
+<tr><td>Before the due date</td><td class="n">4 weeks</td><td class="n">–</td></tr>
+<tr><td>Around the birth</td><td class="n">2 weeks</td><td class="n">2 weeks</td></tr>
+<tr><td>Earmarked (before the 1st birthday)</td><td class="n">9 weeks</td><td class="n">9 weeks</td></tr>
+<tr><td>Can be transferred to the other parent</td><td class="n">up to 13 weeks</td><td class="n">up to 13 weeks</td></tr>
+<tr><td><b>Total after the birth</b></td><td class="n"><b>24 weeks</b></td><td class="n"><b>24 weeks</b></td></tr></table>
+<h2>What is earmarked leave?</h2>
+<p><b>11 of each parent's weeks can't be transferred</b>: 2 weeks around the birth and 9 weeks that must be taken before the child turns 1. If you don't take them, they're lost. The rest – up to 13 weeks – you can freely give to each other.</p>
+<p>The mother must also take the first 2 weeks after the birth. The father or co-mother usually takes their 2 weeks within the first 10 weeks.</p>
+<h2>How much is parental benefit in 2027?</h2>
+<p>Parental benefit (barselsdagpenge) is at most <b>DKK 5,195 a week before tax</b> in 2027 (DKK 5,085 in 2026). You get the full amount if you work 37 hours a week and earn more than about <b>DKK 22,512 a month</b>. If you earn less, you get a lower amount based on your hourly pay.</p>
+<p>Many collective agreements give <b>full pay</b> for part of the leave – then your employer pays salary instead of benefit. Check your contract or collective agreement.</p>
+{callout}
+<h2>Can you save leave for later?</h2>
+<p>Yes. Up to <b>5 weeks can be saved</b> without the employer's agreement and taken in one go until the child turns 9 – for example for the school start. With an agreement you can save more.</p>
+<h2>When must your employer be told?</h2>
+<ul><li><b>Mother:</b> at least 3 months before the due date – about the due date and leave before the birth.</li>
+<li><b>Father/co-mother:</b> at least 4 weeks before the due date – about leave in the first 10 weeks.</li>
+<li><b>Both:</b> within 6 weeks of the birth – about how the rest of the leave will be taken.</li></ul>
+<p>Parental benefit is applied for on borger.dk (Min barsel) no later than 8 weeks after your pay stops.</p>
+<h2>Single parent?</h2>
+<p>Single parents can apply for <b>22 extra weeks</b> before the child turns 1.</p>""",
+    faq=[("How much parental leave do you get in Denmark in 2027?", "Each parent has 24 weeks after the birth, and the mother also has 4 weeks before the due date."),
+         ("How much is Danish parental benefit in 2027?", "At most DKK 5,195 a week before tax at 37 hours a week and a monthly salary above about DKK 22,512."),
+         ("Can the father transfer leave to the mother?", "Yes, up to 13 weeks. 11 weeks are earmarked and can't be transferred."),
+         ("What happens to earmarked weeks you don't take?", "They're lost. The 9 earmarked weeks must be taken before the child turns 1.")]),
+},
+"loen": {
+  "da": dict(title="Løn efter skat 2027: sådan regnes det",
+    desc="Løn efter skat 2027: AM-bidrag, personfradrag på 55.700 kr., bundskat, mellemskat og topskat – forklaret med eksempler.",
+    lead="Hvad får du reelt udbetalt i 2027? Her er skatterne og fradragene, der afgør din løn efter skat – og hvordan du regner det ud for din egen kommune.",
+    callout=("Beregn din løn efter skat", "Med din egen kommune, pension og fradrag – for 2026 og 2027.", "Beregn løn"),
+    body="""<h2>Sådan regnes din løn efter skat</h2>
+<ol><li><b>AM-bidrag på 8 %</b> trækkes af din løn (efter din egen pension og ATP).</li>
+<li><b>Personfradraget</b> er skattefrit – <b>55.700 kr.</b> i 2027 (54.100 kr. i 2026).</li>
+<li><b>Bundskat på 12,01 %</b> og <b>kommuneskat</b> (og evt. kirkeskat) betales af resten.</li>
+<li><b>Beskæftigelsesfradraget</b> (12,75 %, højst 65.200 kr. i 2027) og jobfradraget sænker kommuneskatten.</li>
+<li>Tjener du meget, kommer <b>mellemskat</b> og <b>topskat</b> oveni.</li></ol>
+<h2>Satserne for 2026 og 2027</h2>
+<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>AM-bidrag</td><td class="n">8 %</td><td class="n">8 %</td></tr>
+<tr><td>Personfradrag</td><td class="n">54.100 kr.</td><td class="n">55.700 kr.</td></tr>
+<tr><td>Bundskat</td><td class="n">12,01 %</td><td class="n">12,01 %</td></tr>
+<tr><td>Mellemskat (7,5 %) over</td><td class="n">641.200 kr.</td><td class="n">659.900 kr.</td></tr>
+<tr><td>Topskat (7,5 %) over</td><td class="n">777.900 kr.</td><td class="n">800.500 kr.</td></tr>
+<tr><td>Toptopskat (5 %) over</td><td class="n">2.592.700 kr.</td><td class="n">2.668.200 kr.</td></tr>
+<tr><td>Beskæftigelsesfradrag, maks.</td><td class="n">63.300 kr.</td><td class="n">65.200 kr.</td></tr></table>
+<p>Grænserne gælder den personlige indkomst efter AM-bidrag pr. år. 2027-satserne kan stadig ændres med finansloven.</p>
+<h2>Hvad er mellemskat?</h2>
+<p>Mellemskat er en ny skat fra 2026 på <b>7,5 %</b> af indkomsten over <b>659.900 kr.</b> i 2027. Topskatten på yderligere 7,5 % gælder over <b>800.500 kr.</b> I kommuner med høj skat nedsættes mellemskatten af skatteloftet på 44,57 %.</p>
+<h2>Eksempel</h2>
+<p>Med <b>40.000 kr. om måneden</b> før skat, 4 % egen pension og ATP i Københavns Kommune giver Nettoløn-beregneren ca. <b>25.661 kr. udbetalt om måneden</b> i 2027. Din kommune, kirkeskat og fradrag ændrer tallet – prøv selv nedenfor.</p>
+{callout}
+<h2>Hvorfor passer det ikke helt med lønsedlen?</h2>
+<p>Lønsedlen bygger på din forskudsopgørelse med dine egne fradrag, fx befordring, renter og fagforening. En beregner viser niveauet – din forskudsopgørelse på skat.dk viser dine egne tal.</p>""",
+    faq=[("Hvad er personfradraget i 2027?", "55.700 kr. (54.100 kr. i 2026)."),
+         ("Hvornår betaler man mellemskat i 2027?", "Af indkomst efter AM-bidrag over 659.900 kr. om året. Satsen er 7,5 %."),
+         ("Hvornår betaler man topskat i 2027?", "Af indkomst over 800.500 kr. om året – 7,5 % oveni mellemskatten."),
+         ("Hvor meget er AM-bidraget?", "8 % af lønnen, trukket før alle andre skatter.")]),
+  "en": dict(title="Salary after tax in Denmark 2027: how it's calculated",
+    desc="Danish salary after tax 2027: labour market contribution, a personal allowance of DKK 55,700, bottom tax, middle tax and top tax – explained with an example.",
+    lead="What will you actually be paid in Denmark in 2027? Here are the taxes and deductions that decide your take-home pay – and how to work it out for your own municipality.",
+    callout=("Calculate your salary after tax", "With your own municipality, pension and deductions – for 2026 and 2027.", "Calculate"),
+    body="""<h2>How your salary after tax is calculated</h2>
+<ol><li>The <b>labour market contribution (AM-bidrag) of 8 %</b> is deducted from your pay (after your own pension and ATP).</li>
+<li>The <b>personal allowance</b> is tax-free – <b>DKK 55,700</b> in 2027 (DKK 54,100 in 2026).</li>
+<li><b>Bottom tax of 12.01 %</b> and <b>municipal tax</b> (and church tax if you're a member) are paid on the rest.</li>
+<li>The <b>employment deduction</b> (12.75 %, at most DKK 65,200 in 2027) and the job deduction lower the municipal tax.</li>
+<li>High earners also pay <b>middle tax</b> and <b>top tax</b>.</li></ol>
+<h2>The rates for 2026 and 2027</h2>
+<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Labour market contribution</td><td class="n">8 %</td><td class="n">8 %</td></tr>
+<tr><td>Personal allowance</td><td class="n">DKK 54,100</td><td class="n">DKK 55,700</td></tr>
+<tr><td>Bottom tax</td><td class="n">12.01 %</td><td class="n">12.01 %</td></tr>
+<tr><td>Middle tax (7.5 %) above</td><td class="n">DKK 641,200</td><td class="n">DKK 659,900</td></tr>
+<tr><td>Top tax (7.5 %) above</td><td class="n">DKK 777,900</td><td class="n">DKK 800,500</td></tr>
+<tr><td>Top-top tax (5 %) above</td><td class="n">DKK 2,592,700</td><td class="n">DKK 2,668,200</td></tr>
+<tr><td>Employment deduction, max.</td><td class="n">DKK 63,300</td><td class="n">DKK 65,200</td></tr></table>
+<p>The thresholds apply to personal income after the labour market contribution per year. The 2027 rates can still change with the Finance Act.</p>
+<h2>What is the middle tax?</h2>
+<p>Middle tax (mellemskat) is a new tax from 2026 of <b>7.5 %</b> on income above <b>DKK 659,900</b> in 2027. Top tax of a further 7.5 % applies above <b>DKK 800,500</b>. In high-tax municipalities the middle tax is reduced by the tax ceiling of 44.57 %.</p>
+<h2>Example</h2>
+<p>With <b>DKK 40,000 a month</b> before tax, 4 % own pension and ATP in Copenhagen Municipality, the Nettoløn calculator gives about <b>DKK 25,661 paid out per month</b> in 2027. Your municipality, church tax and deductions change the figure – try it yourself below.</p>
+{callout}
+<h2>Why doesn't it match my payslip exactly?</h2>
+<p>Your payslip is based on your preliminary income assessment (forskudsopgørelse) with your own deductions, such as commuting, interest and union fees. A calculator shows the level – your assessment on skat.dk shows your own figures.</p>""",
+    faq=[("What is the personal allowance in Denmark in 2027?", "DKK 55,700 (DKK 54,100 in 2026)."),
+         ("When do you pay middle tax in 2027?", "On income after the labour market contribution above DKK 659,900 a year. The rate is 7.5 %."),
+         ("When do you pay top tax in 2027?", "On income above DKK 800,500 a year – 7.5 % on top of the middle tax."),
+         ("How much is the labour market contribution?", "8 % of your pay, deducted before all other taxes.")]),
+},
+"su": {
+  "da": dict(title="SU-fribeløb 2027 forklaret",
+    desc="SU-fribeløb 2027: 21.351 kr. om måneden med SU, 24.282 kr. ved fravalg – og hvad der sker, hvis du tjener for meget.",
+    lead="Hvor meget må du tjene ved siden af SU i 2027? Her er fribeløbene, hvordan de regnes, og hvad du kan gøre, hvis du er ved at tjene for meget.",
+    callout=("Beregn dit fribeløb", "Se hvor meget du stadig må tjene i 2026 og 2027 – gratis og uden login.", "Beregn fribeløb"),
+    body="""<h2>Fribeløbene i 2027</h2>
+<p>Dit fribeløb afhænger af, hvilke måneder du får SU. Det regnes af din indkomst <b>efter AM-bidrag, men før skat</b>.</p>
+<table><tr><th>Måned</th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Måned med SU</td><td class="n">20.749 kr.</td><td class="n">21.351 kr.</td></tr>
+<tr><td>Måned hvor SU er fravalgt</td><td class="n">23.598 kr.</td><td class="n">24.282 kr.</td></tr>
+<tr><td>Måned uden ret til SU</td><td class="n">45.420 kr.</td><td class="n">46.737 kr.</td></tr>
+<tr><td>Tillæg pr. barn under 18 (pr. år)</td><td class="n">34.129 kr.</td><td class="n">35.119 kr.</td></tr></table>
+<p>Med SU alle 12 måneder i 2027 er dit årsfribeløb altså <b>256.212 kr.</b> efter AM-bidrag.</p>
+<h2>Hvad sker der, hvis du tjener for meget?</h2>
+<p>Du skal betale SU tilbage <b>krone for krone</b> for det, du har tjent over fribeløbet – dog højst den SU, du har fået i året – plus et <b>tillæg på 7 %</b>. SU regner det ud efter året ud fra dine skatteoplysninger.</p>
+{callout}
+<h2>Fravælg SU og tjen mere</h2>
+<p>Fravælger du SU i en måned i minSU, regnes måneden med det højere fribeløb (24.282 kr. i 2027), og du gemmer månedens klip til senere. Det kan betale sig i måneder med sommerjob eller meget arbejde. Fravalget skal ske i tide – tjek fristerne på su.dk.</p>
+<h2>Gode råd</h2>
+<ul><li>Hold øje med din indkomst hen over året – ikke kun måned for måned.</li>
+<li>Har du børn, hæves fribeløbet med 35.119 kr. pr. barn i 2027.</li>
+<li>Er du i tvivl, så tjek din indkomst og dine muligheder på su.dk og i minSU.</li></ul>""",
+    faq=[("Hvor meget må man tjene på SU i 2027?", "21.351 kr. om måneden efter AM-bidrag med SU – 256.212 kr. for et helt år med SU."),
+         ("Er fribeløbet før eller efter skat?", "Det regnes af indkomsten efter AM-bidrag, men før skat."),
+         ("Hvad koster det at tjene for meget?", "Du betaler SU tilbage krone for krone for beløbet over fribeløbet, højst den SU du har fået, plus 7 % i tillæg."),
+         ("Kan man fravælge SU for at tjene mere?", "Ja. En måned med fravalgt SU har et fribeløb på 24.282 kr. i 2027, og du gemmer klippet.")]),
+  "en": dict(title="SU income limit 2027 explained",
+    desc="The SU income limit (fribeløb) 2027: DKK 21,351 a month with SU, DKK 24,282 when opted out – and what happens if you earn too much.",
+    lead="How much can you earn next to the Danish student grant (SU) in 2027? Here are the income limits, how they're counted, and what you can do if you're about to earn too much.",
+    callout=("Calculate your income limit", "See how much more you can earn in 2026 and 2027 – free and without login.", "Calculate"),
+    body="""<h2>The income limits in 2027</h2>
+<p>Your income limit (fribeløb) depends on which months you receive SU. It's counted on your income <b>after the labour market contribution, but before tax</b>.</p>
+<table><tr><th>Month</th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Month with SU</td><td class="n">DKK 20,749</td><td class="n">DKK 21,351</td></tr>
+<tr><td>Month with SU opted out</td><td class="n">DKK 23,598</td><td class="n">DKK 24,282</td></tr>
+<tr><td>Month without SU entitlement</td><td class="n">DKK 45,420</td><td class="n">DKK 46,737</td></tr>
+<tr><td>Extra per child under 18 (per year)</td><td class="n">DKK 34,129</td><td class="n">DKK 35,119</td></tr></table>
+<p>With SU all 12 months in 2027, your yearly limit is therefore <b>DKK 256,212</b> after the labour market contribution.</p>
+<h2>What happens if you earn too much?</h2>
+<p>You pay SU back <b>krone for krone</b> for what you earned above the limit – at most the SU you received that year – plus a <b>7 % surcharge</b>. SU works this out after the year from your tax information.</p>
+{callout}
+<h2>Opt out of SU and earn more</h2>
+<p>If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later. That can pay off in months with a summer job or a lot of work. Opt out in time – check the deadlines on su.dk.</p>
+<h2>Good advice</h2>
+<ul><li>Keep an eye on your income across the year – not just month by month.</li>
+<li>If you have children, the limit rises by DKK 35,119 per child in 2027.</li>
+<li>If in doubt, check your income and options on su.dk and in minSU.</li></ul>""",
+    faq=[("How much can you earn on SU in 2027?", "DKK 21,351 a month after the labour market contribution with SU – DKK 256,212 for a full year with SU."),
+         ("Is the income limit before or after tax?", "It's counted on income after the labour market contribution, but before tax."),
+         ("What does it cost to earn too much?", "You pay SU back krone for krone for the amount above the limit, at most the SU you received, plus a 7 % surcharge."),
+         ("Can you opt out of SU to earn more?", "Yes. A month with SU opted out has a limit of DKK 24,282 in 2027, and you save the month's grant.")]),
+},
+"ferie": {
+  "da": dict(title="Feriepenge og ferietillæg: sådan virker det",
+    desc="Feriepenge forklaret: 2,08 feriedage om måneden, 12,5 % i feriepenge eller 1 % i ferietillæg, og hvornår ferien skal holdes.",
+    lead="Hvor mange feriedage optjener du, hvad får du i feriepenge – og hvornår skal ferien holdes? Her er ferieloven forklaret enkelt.",
+    callout=("Beregn dine feriepenge", "Feriedage, feriepenge og ferietillæg – gratis og uden login.", "Beregn ferie"),
+    body="""<h2>Hvor mange feriedage optjener man?</h2>
+<p>Du optjener <b>2,08 feriedage pr. måned</b> – <b>25 dage (5 uger)</b> på et helt år – uanset om du arbejder fuld tid eller deltid. Ferien optjenes og holdes samtidig (samtidighedsferie).</p>
+<h2>Feriepenge eller løn under ferie?</h2>
+<table><tr><th></th><th>Hvem</th><th class="n">Beløb</th></tr>
+<tr><td><b>Løn under ferie</b> + ferietillæg</td><td>Typisk funktionærer og månedslønnede</td><td class="n">1 % af årslønnen</td></tr>
+<tr><td><b>Feriepenge</b></td><td>Typisk timelønnede</td><td class="n">12,5 % af lønnen</td></tr></table>
+<p>Feriepenge på 12,5 % regnes af din løn før AM-bidrag og skat – inklusive faste tillæg, overarbejde og dit eget pensionsbidrag. Ferietillægget på 1 % udbetales typisk i maj og august. Din overenskomst kan give mere, fx 1,5 % eller en 6. ferieuge.</p>
+{callout}
+<h2>Hvornår skal ferien holdes?</h2>
+<p>Ferie optjent fra <b>1. september til 31. august</b> skal holdes fra 1. september til <b>31. december året efter</b>. Hovedferien – 3 uger i træk – kan holdes fra 1. maj til 30. september.</p>
+<p>Op til 1 uge ud over 4 uger kan overføres til næste periode, hvis I aftaler det skriftligt inden 31. december.</p>
+<h2>Når du skifter job</h2>
+<p>Feriepenge fra en tidligere arbejdsplads bestiller du i "Se og bestil feriepenge" på borger.dk, når du holder ferien.</p>""",
+    faq=[("Hvor mange feriedage optjener man om måneden?", "2,08 dage – 25 dage på et helt år."),
+         ("Hvor meget er feriepenge?", "12,5 % af lønnen før AM-bidrag og skat, hvis du ikke har løn under ferie."),
+         ("Hvad er ferietillæg?", "1 % af årslønnen til dig, der har løn under ferie. Overenskomsten kan give mere."),
+         ("Hvornår skal ferien holdes?", "Ferie optjent 1. september – 31. august skal holdes inden 31. december året efter.")]),
+  "en": dict(title="Holiday pay in Denmark: how it works",
+    desc="Danish holiday pay explained: 2.08 holiday days a month, 12.5 % holiday pay or a 1 % holiday supplement, and when the holiday must be taken.",
+    lead="How many holiday days do you earn in Denmark, what do you get in holiday pay – and when must the holiday be taken? Here's the Danish Holiday Act explained simply.",
+    callout=("Calculate your holiday pay", "Holiday days, holiday pay and supplement – free and without login.", "Calculate"),
+    body="""<h2>How many holiday days do you earn?</h2>
+<p>You earn <b>2.08 holiday days per month</b> – <b>25 days (5 weeks)</b> in a full year – whether you work full time or part time. Holiday is earned and taken in the same period (concurrent holiday).</p>
+<h2>Holiday pay or paid holiday?</h2>
+<table><tr><th></th><th>Who</th><th class="n">Amount</th></tr>
+<tr><td><b>Paid holiday</b> + holiday supplement</td><td>Typically salaried employees</td><td class="n">1 % of yearly pay</td></tr>
+<tr><td><b>Holiday pay</b> (feriepenge)</td><td>Typically hourly workers</td><td class="n">12.5 % of pay</td></tr></table>
+<p>Holiday pay of 12.5 % is calculated on your pay before the labour market contribution and tax – including fixed supplements, overtime and your own pension contribution. The 1 % holiday supplement is usually paid in May and August. Your collective agreement may give more, e.g. 1.5 % or a 6th holiday week.</p>
+{callout}
+<h2>When must the holiday be taken?</h2>
+<p>Holiday earned from <b>1 September to 31 August</b> must be taken from 1 September to <b>31 December the following year</b>. The main holiday – 3 weeks in a row – can be taken from 1 May to 30 September.</p>
+<p>Up to 1 week beyond 4 weeks can be carried over to the next period if you agree in writing before 31 December.</p>
+<h2>When you change jobs</h2>
+<p>You request holiday pay from a previous employer in "Se og bestil feriepenge" on borger.dk when you take the holiday.</p>""",
+    faq=[("How many holiday days do you earn per month in Denmark?", "2.08 days – 25 days in a full year."),
+         ("How much is holiday pay?", "12.5 % of your pay before the labour market contribution and tax, if you're not paid during holidays."),
+         ("What is the holiday supplement?", "1 % of your yearly pay if you're paid during holidays. Your collective agreement may give more."),
+         ("When must the holiday be taken?", "Holiday earned 1 September – 31 August must be taken by 31 December the following year.")]),
+},
+}
+
+# --- Privacy policies ---
+PRIVACY = {
+"packed": {
+  "en": dict(updated="5 December 2026", body="""<p>Packed is a packing-list app made by Nyfjord, Denmark. <strong>Packed collects no data at all.</strong> Your lists are stored only on your phone. There is no account, no server, no analytics and no tracking. The app only downloads a public settings file for partner links (victorbusk.github.io/apps/affiliates.json) and talks to Apple or Google Play for purchases – nothing about you is sent.</p>
+<h2>Partner links</h2><p>Some items can be bought on Amazon through a partner link marked "Ad". If you buy, we may earn a commission at no extra cost to you. Amazon's own privacy policy applies on their site.</p>
+<h2>Notifications</h2><p>If you turn on reminders, Packed schedules local notifications on your phone. Nothing is sent anywhere.</p>
+<h2>Purchases</h2><p>Packed Pro is sold through Apple's App Store and Google Play. They handle payment; the app only receives confirmation that the purchase is active.</p>"""),
+  "da": dict(updated="5. december 2026", body="""<p>Packed er en pakkeliste-app lavet af Nyfjord, Danmark. <strong>Packed indsamler ingen data.</strong> Dine lister gemmes kun på din telefon. Der er ingen konto, ingen server, ingen statistik og ingen sporing. Appen henter kun en offentlig indstillingsfil til partnerlinks (victorbusk.github.io/apps/affiliates.json) og taler med Apple eller Google Play ved køb – intet om dig bliver sendt.</p>
+<h2>Partnerlinks</h2><p>Nogle ting kan købes hos Amazon via et partnerlink markeret "Reklame". Køber du, kan vi få provision uden ekstra udgift for dig. Amazons egen privatlivspolitik gælder på deres side.</p>
+<h2>Notifikationer</h2><p>Slår du påmindelser til, planlægger Packed lokale notifikationer på din telefon. Intet sendes nogen steder hen.</p>
+<h2>Køb</h2><p>Packed Pro sælges via Apples App Store og Google Play. De håndterer betalingen; appen får kun besked om, at købet er aktivt.</p>"""),
+},
+"trippilot": {
+  "en": dict(updated="5 December 2026", body="""<p>TripPilot is a travel planner made by Nyfjord, Denmark. In short: <strong>your trips stay on your iPhone. We don't collect, sell or see your data, and there are no ads, analytics or tracking.</strong></p>
+<h2>Data stored on your device</h2><p>Trips, plans, bookings, expenses, packing lists, notes, documents and your traveller profile are stored only on your iPhone (and in backups you choose to make, e.g. to iCloud Drive). We have no server and no account system.</p>
+<h2>Services the app contacts</h2><p>To show certain information, the app sends the minimum needed directly from your phone to these services. None of them receive your name or contact details from TripPilot:</p>
+<ul><li><strong>Apple Maps (MapKit)</strong> – place search, maps and satellite images.</li>
+<li><strong>Open-Meteo</strong> – weather for your stops (place coordinates and dates).</li>
+<li><strong>Frankfurter (ECB exchange rates)</strong> – currency conversion (currency codes only).</li>
+<li><strong>Wikipedia</strong> – destination photos (place names).</li>
+<li><strong>Booking and travel sites</strong> (e.g. Google Flights, Booking.com, Skyscanner) – only when you tap a link; the site opens in your browser with your search filled in. Some links may contain an affiliate ID, marked "Ad"; the app downloads a public settings file for these links (no data about you is sent).</li>
+<li><strong>Anthropic (Claude), optional</strong> – only if you add your own Claude API key and tap an AI button. The request (your trip details and profile text) goes from your phone directly to Anthropic under your own Anthropic account and their privacy policy. TripPilot never sees your key or the requests.</li></ul>
+<h2>Permissions</h2><p>Photos (show photos from your trips – read on the device only), Camera (scan receipts), Calendar (add your plan – write only), Location (show what's near you), Face ID (lock your documents), Notifications (trip reminders). Each is optional and asked for only when you use the feature.</p>
+<h2>Purchases</h2><p>TripPilot Pro is sold through Apple's App Store. Apple handles payment; we only receive anonymous confirmation that a purchase is active.</p>
+<h2>Children</h2><p>TripPilot is not directed at children under 13 and collects no data from anyone.</p>"""),
+  "da": dict(updated="5. december 2026", body="""<p>TripPilot er en rejseplanlægger lavet af Nyfjord, Danmark. Kort sagt: <strong>dine rejser bliver på din iPhone. Vi indsamler, sælger eller ser ikke dine data, og der er ingen reklamer, statistik eller sporing.</strong></p>
+<h2>Data gemt på din enhed</h2><p>Rejser, planer, bookinger, udgifter, pakkelister, noter, dokumenter og din rejseprofil gemmes kun på din iPhone (og i sikkerhedskopier, du selv vælger at lave, fx i iCloud Drive). Vi har ingen server og intet kontosystem.</p>
+<h2>Tjenester appen kontakter</h2><p>For at vise visse oplysninger sender appen det mindst mulige direkte fra din telefon til disse tjenester. Ingen af dem får dit navn eller dine kontaktoplysninger fra TripPilot:</p>
+<ul><li><strong>Apple Kort (MapKit)</strong> – stedsøgning, kort og satellitbilleder.</li>
+<li><strong>Open-Meteo</strong> – vejret for dine stop (koordinater og datoer).</li>
+<li><strong>Frankfurter (ECB-valutakurser)</strong> – omregning af valuta (kun valutakoder).</li>
+<li><strong>Wikipedia</strong> – billeder af destinationer (stednavne).</li>
+<li><strong>Booking- og rejsesider</strong> (fx Google Flights, Booking.com, Skyscanner) – kun når du trykker på et link; siden åbner i din browser med din søgning udfyldt. Nogle links kan indeholde et partner-id, markeret "Reklame"; appen henter en offentlig indstillingsfil til disse links (der sendes ingen data om dig).</li>
+<li><strong>Anthropic (Claude), valgfrit</strong> – kun hvis du tilføjer din egen Claude-nøgle og trykker på en AI-knap. Forespørgslen (dine rejsedetaljer og profiltekst) går direkte fra din telefon til Anthropic under din egen Anthropic-konto og deres privatlivspolitik. TripPilot ser aldrig din nøgle eller forespørgslerne.</li></ul>
+<h2>Tilladelser</h2><p>Billeder (vis billeder fra dine rejser – læses kun på enheden), Kamera (scan kvitteringer), Kalender (tilføj din plan – kun skrivning), Lokalitet (vis hvad der er i nærheden), Face ID (lås dine dokumenter), Notifikationer (påmindelser om rejsen). Alle er valgfrie og spørges kun om, når du bruger funktionen.</p>
+<h2>Køb</h2><p>TripPilot Pro sælges via Apples App Store. Apple håndterer betalingen; vi får kun en anonym besked om, at et køb er aktivt.</p>
+<h2>Børn</h2><p>TripPilot er ikke rettet mod børn under 13 år og indsamler ingen data fra nogen.</p>"""),
+},
+"nettoloen": {
+  "en": dict(updated="5 December 2026", body="""<p>Nettoløn is a salary-after-tax app made by Nyfjord, Denmark. <strong>Nettoløn collects no data.</strong> What you enter (salary, municipality etc.) is stored only on your phone. There is no account, no ads, no analytics and no tracking. The app only downloads public files with tax rates and partner links (victorbusk.github.io/apps) – without sending anything about you. Partner links are marked "Ad". Purchases are handled by Apple or Google Play.</p>"""),
+  "da": dict(updated="5. december 2026", body="""<p>Nettoløn er en app til løn efter skat lavet af Nyfjord, Danmark. <strong>Nettoløn indsamler ingen data.</strong> Det, du skriver (løn, kommune m.m.), gemmes kun på din telefon. Der er ingen konto, ingen reklamer, ingen statistik og ingen sporing. Appen henter kun offentlige filer med skattesatser og partnerlinks (victorbusk.github.io/apps) – uden at sende noget om dig. Partnerlinks er markeret "Reklame". Køb håndteres af Apple eller Google Play.</p>"""),
+},
+"barsel": {
+  "en": dict(updated="12 December 2026", body="""<p>Barselsplan is a parental-leave planner made by Nyfjord, Denmark. <strong>Barselsplan collects no data.</strong> Due date, names, salary and plan are stored only on your phone. No account, no analytics, no tracking. The app only downloads public files with rates and partner links (victorbusk.github.io/apps) – without sending anything about you. When you share the plan or add it to a calendar, you choose where it goes. Partner links are marked "Ad". Purchases are handled by Apple or Google Play.</p>"""),
+  "da": dict(updated="12. december 2026", body="""<p>Barselsplan er en barselsplanlægger lavet af Nyfjord, Danmark. <strong>Barselsplan indsamler ingen data.</strong> Termin, navne, løn og plan gemmes kun på din telefon. Ingen konto, ingen statistik, ingen sporing. Appen henter kun offentlige filer med satser og partnerlinks (victorbusk.github.io/apps) – uden at sende noget om dig. Når du deler planen eller lægger den i kalenderen, vælger du selv, hvor den sendes hen. Partnerlinks er markeret "Reklame". Køb håndteres af Apple eller Google Play.</p>"""),
+},
+"fribeloeb": {
+  "en": dict(updated="6 December 2026", body="""<p>Fribeløb is an SU income-limit app made by Nyfjord, Denmark. <strong>Fribeløb collects no data.</strong> Your SU, pay and plan are stored only on your phone. No account, no analytics, no tracking. The app only downloads public files with SU rates and partner links (victorbusk.github.io/apps) – without sending anything about you. Partner links are marked "Ad". Reminders are local notifications. Purchases are handled by Apple or Google Play.</p>"""),
+  "da": dict(updated="6. december 2026", body="""<p>Fribeløb er en app til SU-fribeløb lavet af Nyfjord, Danmark. <strong>Fribeløb indsamler ingen data.</strong> Din SU, løn og plan gemmes kun på din telefon. Ingen konto, ingen statistik, ingen sporing. Appen henter kun offentlige filer med SU-satser og partnerlinks (victorbusk.github.io/apps) – uden at sende noget om dig. Partnerlinks er markeret "Reklame". Påmindelser er lokale notifikationer. Køb håndteres af Apple eller Google Play.</p>"""),
+},
+}

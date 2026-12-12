@@ -1,17 +1,40 @@
-"""Builds the Nyfjord pages from one set of building blocks, so English and Danish never drift apart:
-the homepage (index.html, da/index.html), one page per app, the Danish guides (guide/) and the press page (press/).
-The calculators, privacy pages and beregnere/ are hand-written and get their header/footer from assets/site.js.
-Company details (CVR, email) live in COMPANY below – change them there and rebuild.
+"""Builds every generated Nyfjord page in English and Danish from scripts/content.py, so the two languages never drift apart.
+English pages live at the top level, Danish under da/ – except the Danish calculators, which keep their original addresses
+(nettoloen/, feriepenge/, fribeloeb/, barsel/, packed/pakkeliste.html). PAIRS links every page to its counterpart; the
+language switch (here and in assets/site.js for the hand-written calculators) always leads to the same page in the other language.
+Generated: homepage, app pages, guides, press, calculator overviews, privacy policies and redirects from old support addresses.
+Hand-written: the calculators themselves (they load assets/site.js for header, footer and switch).
+Company details (CVR, email) live in COMPANY – or use scripts/switch_domain.py --cvr/--email.
 Usage: python3 scripts/build.py"""
-import html, json, os
+import html, json, os, re, shutil
+from content import APPS, ORDER, TEXT, TOOLS, GUIDES, GUIDE_META, GUIDE_TEXT, PRIVACY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nyfjord.com/"
 COMPANY = {"email": "contact.nyfjord@gmail.com", "cvr": None}  # set "cvr": "12345678" when it arrives
 YEAR = 2026
 e = html.escape
+LANGS = ("en", "da")
 
-# --- Icons (one sprite, used with <svg class="i"><use href="#name"/></svg>) ---
+# --- Where each page lives ---
+def p_home(l): return "index.html" if l == "en" else "da/index.html"
+def p_app(k, l): return f"apps/{k}/index.html" if l == "en" else f"da/apps/{k}/index.html"
+def p_guide(g, l): return ("guide/" if l == "en" else "da/guide/") + GUIDE_META[g]["slug"][l] + "/index.html"
+def p_guides(l): return "guide/index.html" if l == "en" else "da/guide/index.html"
+def p_press(l): return "press/index.html" if l == "en" else "da/press/index.html"
+def p_calcs(l): return "calculators/index.html" if l == "en" else "beregnere/index.html"
+def p_privacy(k, l): return f"{k}/privacy.html" if l == "en" else f"da/{k}/privacy.html"
+def url(path): return path[:-len("index.html")] if path.endswith("index.html") else path
+
+PAIRS = [(p_home("en"), p_home("da")), (p_guides("en"), p_guides("da")), (p_press("en"), p_press("da")), (p_calcs("en"), p_calcs("da"))]
+PAIRS += [(p_app(k, "en"), p_app(k, "da")) for k in ORDER] + [(p_privacy(k, "en"), p_privacy(k, "da")) for k in ORDER]
+PAIRS += [(p_guide(g, "en"), p_guide(g, "da")) for g in GUIDES]
+PAIRS += [("calculators/salary-after-tax/index.html", "nettoloen/index.html"), ("calculators/holiday-pay/index.html", "feriepenge/index.html"),
+          ("calculators/su-income-limit/index.html", "fribeloeb/index.html"), ("calculators/parental-leave/index.html", "barsel/index.html"),
+          ("packed/index.html", "packed/pakkeliste.html")]
+COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
+LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
+
 ICONS = {
     "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -47,135 +70,44 @@ def ic(name, size=None):
     st = f' style="width:{size}px;height:{size}px"' if size else ""
     return f'<svg class="i"{st}><use href="#{name}"/></svg>'
 
-# --- Apps ---
-APPS = {
-    "packed": dict(name="Packed", lang="en", page="packed/app.html", grad="g-packed", store="https://apps.apple.com/app/id6843771725", live=True,
-        tag="Smart packing lists", web=("packed/", "Try the free web version"), privacy="packed/privacy.html",
-        lead="Tell Packed where you're going, for how long and what the weather is like – and get a complete packing list in seconds. Tick things off as you pack and get a reminder the evening before you leave.",
-        shots=["packed-1home", "packed-2detail", "packed-3new", "packed-4dark"], category="TravelApplication",
-        langs="7 languages", price_free="0 kr. – forever", price_pro="Packed Pro · 39 kr. once",
-        features=[("list", "Lists that fit the trip", "City, beach, ski, hiking, camping, festival or work – with nights, weather and kids taken into account."),
-                  ("check", "Tick off as you pack", "Packed items sink to the bottom, so you always see what's left."),
-                  ("bell", "Evening-before reminder", "A gentle nudge the night before you leave, plus a before-you-go checklist."),
-                  ("widget", "Widgets", "Your next trip and what's still to pack on the Home Screen and Lock Screen."),
-                  ("book", "Your own templates", "Save a list you love and reuse it for the next trip."),
-                  ("globe", "7 languages", "English, Danish, German, Spanish, French, Portuguese and Italian.")],
-        free=["Unlimited lists", "Six ready-made lists", "Two smart lists, tailored to your trip", "Reminders and widgets"],
-        pro=["Unlimited smart lists", "Save your own templates", "Family Sharing"],
-        faq=[("How do I restore Pro on a new phone?", "Open Settings (the gear icon) → Unlock Packed Pro → Restore purchase."),
-             ("Where are my lists stored?", "Only on your phone. Packed has no account and no server."),
-             ("Is there an Android version?", "Yes – it's in testing and coming to Google Play.")]),
-    "trippilot": dict(name="TripPilot", lang="en", page="trippilot/index.html", grad="g-trip", store=None, live=False,
-        tag="Travel planner", web=None, privacy="trippilot/privacy.html",
-        lead="Your whole trip in one place: the route and day plan on a map, every booking with its deadline, shared costs and the packing list – and your photos afterwards.",
-        shots=["trippilot-1trips", "trippilot-2plan", "trippilot-3book", "trippilot-4map", "trippilot-5money", "trippilot-6pack"], category="TravelApplication",
-        langs="7 languages", price_free="0 kr. – forever", price_pro="Pro · 149 kr./year (1 week free) or 349 kr. once",
-        features=[("map", "Route and day plan", "Stops on a map with a day-by-day plan and the weather for your dates."),
-                  ("calendar", "Bookings with deadlines", "Flights, stays, trains and activities – with \"book by\" dates so nothing sells out."),
-                  ("users", "Shared costs", "Expenses in any currency, receipt scanning and who owes whom."),
-                  ("pack", "Packing and checklists", "A packing list and to-dos for every trip."),
-                  ("photo", "Photos by day", "Your camera roll by day and place, with a shareable recap."),
-                  ("spark", "Free AI ideas", "Ideas, packing lists and itineraries with Apple Intelligence on your iPhone – no key, no cost.")],
-        free=["Two trips", "Route, day plan and map", "Bookings and deadlines", "Packing and checklists"],
-        pro=["Unlimited trips", "Money & split costs", "Photos and recap", "AI ideas and itineraries"],
-        faq=[("Where is my data?", "Only on your iPhone. Use Profile → Settings → Back up to save a copy to iCloud Drive or Files."),
-             ("How do I restore Pro on a new phone?", "Profile → Get TripPilot Pro → Restore purchases."),
-             ("How do I cancel the yearly plan?", "iPhone Settings → your name → Subscriptions → TripPilot."),
-             ("Do I need an AI subscription?", "No. The AI features use free Apple Intelligence on your iPhone where available. Optionally you can add your own Claude API key, paid directly to Anthropic.")]),
-    "nettoloen": dict(name="Nettoløn", lang="da", page="nettoloen/app.html", grad="g-netto", store=None, live=False,
-        tag="Løn efter skat", web=("nettoloen/", "Prøv den gratis beregner"), privacy="nettoloen/privacy.html",
-        lead="Se hvad du reelt får udbetalt – med din egen kommunes skat og reglerne for 2026 og 2027. Og se hvad en lønstigning, aktier eller din aktiesparekonto betyder efter skat.",
-        shots=["nettoloen-da-1salary", "nettoloen-da-2shares", "nettoloen-da-3compare"], category="FinanceApplication",
-        langs="Dansk og engelsk", price_free="0 kr. – for altid", price_pro="Nettoløn Pro · 29 kr. én gang",
-        features=[("salary", "Løn efter skat", "Udbetalt løn og hvor hver krone går hen – AM-bidrag, bundskat, kommuneskat og mellemskat."),
-                  ("compare", "Alle 98 kommuner", "Sammenlign din udbetaling i alle kommuner med det samme."),
-                  ("chart", "Aktier og ASK", "Skat af aktieindkomst og lagerbeskatning på aktiesparekontoen."),
-                  ("arrow", "Lønforhandling", "Find den bruttoløn, der giver præcis det beløb, du vil have udbetalt."),
-                  ("calendar", "2026 og 2027", "De nye regler med mellemskat – og 2027-satserne, så snart de kendes."),
-                  ("ruler", "Officielle satser", "Fra Skatteministeriet og Danmarks Statistik, opdateret automatisk.")],
-        free=["Løn efter skat med din kommune", "2026 og 2027", "Forhåndsvisning af alle Pro-funktioner"],
-        pro=["Aktieskat og aktiesparekonto", "Sammenlign alle 98 kommuner", "Præcis lønforhandling", "Familiedeling"],
-        faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Nettoløn Pro → Gendan køb."),
-             ("Er det skatterådgivning?", "Nej. Nettoløn er en vejledende beregning. Din forskudsopgørelse på skat.dk viser dine egne tal."),
-             ("Findes der en Android-version?", "Ja – den er i test og kommer snart på Google Play.")]),
-    "barsel": dict(name="Barselsplan", lang="da", page="barsel/info.html", grad="g-barsel", store=None, live=False,
-        tag="Planlæg jeres barsel", web=("barsel/", "Prøv den gratis beregner"), privacy="barsel/privacy.html",
-        lead="Se hvem der holder hvilke uger, hvornår I skal give arbejdet besked og søge barselsdagpenge – og hvad barslen koster jer efter skat, måned for måned.",
-        shots=["barsel-da-1plan", "barsel-da-2split", "barsel-da-3dates", "barsel-da-4money"], category="LifestyleApplication",
-        langs="Dansk og engelsk", price_free="0 kr. – for altid", price_pro="Barselsplan Pro · 39 kr. én gang",
-        features=[("users", "Begge forældre på én tidslinje", "De 4 uger før termin og 2 × 24 uger efter – med de øremærkede uger styr på."),
-                  ("arrow", "Flyt uger mellem jer", "Appen holder øje med de 11 uger, der er jeres egne."),
-                  ("bell", "Advarsler", "Hvis øremærkede uger går tabt, eller der opstår et hul uden pasning."),
-                  ("calendar", "Alle frister", "Besked til arbejdsgiveren, ansøgning om barselsdagpenge og 1-årsdagen."),
-                  ("chart", "Hvad barslen koster", "Husstandens indkomst efter skat måned for måned (Pro)."),
-                  ("share", "I kalenderen", "Hele planen i kalenderen og et overblik til arbejdsgiveren (Pro).")],
-        free=["Hele planen og tidslinjen", "Flyt uger mellem jer", "Alle vigtige datoer og advarsler", "Soloforælder med 22 ekstra uger"],
-        pro=["Hvad barslen koster, måned for måned", "Gem uger til senere", "Planen i kalenderen", "Familiedeling – ét køb til jer begge"],
-        faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Lås Barselsplan Pro op → Gendan køb."),
-             ("Hvilke regler bruger appen?", "borger.dk's regler for lønmodtagere med børn født fra 2. august 2022. Selvstændige, ledige, studerende, adoption og flerfødsler har andre regler."),
-             ("Er det Udbetaling Danmarks afgørelse?", "Nej. Barselsplan er vejledende – Udbetaling Danmark afgør jeres orlov og dagpenge.")]),
-    "fribeloeb": dict(name="Fribeløb", lang="da", page="fribeloeb/info.html", grad="g-fri", store=None, live=False,
-        tag="Hvor meget må du tjene på SU?", web=("fribeloeb/", "Prøv den gratis beregner"), privacy="fribeloeb/privacy.html",
-        lead="Se dit årsfribeløb for 2026 og 2027, hvor meget du stadig må tjene – og et skøn over tilbagebetaling, hvis du tjener for meget.",
-        shots=["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"], category="EducationalApplication",
-        langs="Dansk", price_free="0 kr. – for altid", price_pro="Fribeløb Pro · 19 kr. én gang",
-        features=[("su", "Dit fribeløb", "Årsfribeløbet ud fra SU's officielle satser – også med børn."),
-                  ("chart", "Hvor meget du må tjene", "Hvad der er tilbage, før du skal betale SU tilbage."),
-                  ("calendar", "Måned for måned", "Planlæg sommerjob, eksamen og fravalg af SU (Pro)."),
-                  ("bell", "Påmindelse", "Besked før fristen for at fravælge SU (Pro)."),
-                  ("ruler", "Officielle satser", "Fra su.dk – opdateret automatisk."),
-                  ("lock", "Ingen konto", "Dine tal bliver på din telefon.")],
-        free=["Dit fribeløb og hvad du må tjene", "2026 og 2027", "Skøn over tilbagebetaling"],
-        pro=["Planlæg måned for måned", "Simulér fravalg af SU", "Påmindelse før fristen", "Familiedeling"],
-        faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Fribeløb Pro → Gendan køb."),
-             ("Er det SU's egen beregning?", "Nej. Fribeløb er vejledende – SU's beregning efter året er afgørende."),
-             ("Findes der en Android-version?", "Ja – den er i test og kommer snart på Google Play.")]),
-}
-ORDER = ["packed", "trippilot", "nettoloen", "barsel", "fribeloeb"]
-
-TOOLS = [("nettoloen/", "g-netto", "salary", "Løn efter skat", "Nettoløn 2026 og 2027 med din kommune"),
-         ("feriepenge/", "g-holiday", "holiday", "Feriepenge", "Feriedage, feriepenge og ferietillæg"),
-         ("fribeloeb/", "g-fri", "su", "SU-fribeløb", "Hvad må du tjene ved siden af SU?"),
-         ("barsel/", "g-barsel", "baby", "Barselsberegner", "Fordel barslen og se alle frister"),
-         ("packed/pakkeliste.html", "g-packed", "pack", "Pakkeliste", "En komplet pakkeliste på sekunder")]
-
 T = {  # interface text
     "en": dict(apps="Apps", guides="Guides", calcs="Calculators", how="How we work", contact="Contact", press="Press", privacy="Privacy",
                soon="Coming soon to the App Store", get="Get it on the App Store", tagline="Small, honest apps and free calculators from Denmark.",
-               nocookies="No cookies. No tracking.", denmark="Denmark", skip="Skip to content", faq="FAQ", support="Support",
-               free="Free", pro="Pro", popular="Pay once"),
+               nocookies="No cookies. No tracking.", denmark="Denmark", skip="Skip to content", faq="Questions and answers", support="Support",
+               free="Free", popular="Pay once", more="Read more", read="Read the guide", go="Calculate", privacy_title="Privacy Policy",
+               updated="Last updated", contact_line="Questions or requests"),
     "da": dict(apps="Apps", guides="Guider", calcs="Beregnere", how="Sådan arbejder vi", contact="Kontakt", press="Presse", privacy="Privatliv",
                soon="Kommer snart i App Store", get="Hent i App Store", tagline="Små, ærlige apps og gratis beregnere fra Danmark.",
                nocookies="Ingen cookies. Ingen sporing.", denmark="Danmark", skip="Gå til indhold", faq="Spørgsmål og svar", support="Support",
-               free="Gratis", pro="Pro", popular="Betal én gang"),
+               free="Gratis", popular="Betal én gang", more="Læs mere", read="Læs guiden", go="Beregn", privacy_title="Privatlivspolitik",
+               updated="Senest opdateret", contact_line="Spørgsmål eller henvendelser"),
 }
 
 # --- Page shell ---
-def shell(path, lang, title, desc, body, alt=None, jsonld=None, image="assets/og.jpg", home_anchor=""):
+def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
+    lang = LANG_OF[path]; t = T[lang]
     r = "../" * path.count("/")
-    t = T[lang]
-    url = SITE + path.replace("index.html", "")
-    alt = alt or {}
-    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + p.replace("index.html", "")}">' for l, p in alt.items())
-    if alt: hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE + alt.get("en", path).replace("index.html", "")}">'
-    switch = ""
-    if alt:
-        switch = '<span class="lang">' + "".join(
-            f'<a href="{r}{p.replace("index.html", "")}" class="{"on" if l == lang else ""}" lang="{l}">{l.upper()}</a>' for l, p in sorted(alt.items(), key=lambda x: x[0] != "en")) + "</span>"
-    home = r + ("da/" if lang == "da" else "")
+    other = COUNTER[path]
+    alt = {lang: path, ("da" if lang == "en" else "en"): other}
+    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + url(p)}">' for l, p in alt.items())
+    hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE + url(alt["en"])}">'
+    switch = '<span class="lang">' + "".join(
+        f'<a href="{r}{url(alt[l])}" class="{"on" if l == lang else ""}" lang="{l}" hreflang="{l}">{l.upper()}</a>' for l in LANGS) + "</span>"
+    home = r + url(p_home(lang))
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
     cvr = f' · CVR {COMPANY["cvr"]}' if COMPANY["cvr"] else ""
-    apps_col = "".join(f'<a href="{r}{APPS[k]["page"].replace("index.html", "")}">{APPS[k]["name"]}</a>' for k in ORDER)
-    tools_col = "".join(f'<a href="{r}{p}">{n}</a>' for p, _, _, n, _ in TOOLS)
+    apps_col = "".join(f'<a href="{r}{url(p_app(k, lang))}">{APPS[k]["name"]}</a>' for k in ORDER)
+    tools_col = "".join(f'<a href="{r}{p}">{n}</a>' for p, _, _, n, _ in TOOLS[lang])
+    guides_col = "".join(f'<a href="{r}{url(p_guide(g, lang))}">{GUIDE_META[g]["card"][lang][0]}</a>' for g in GUIDES)
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">{hreflang}
+<link rel="canonical" href="{SITE + url(path)}">{hreflang}
 <link rel="icon" href="{r}assets/nyfjord-mark.svg" type="image/svg+xml"><link rel="icon" href="{r}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png"><link rel="manifest" href="{r}manifest.webmanifest">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070d15" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE + url(path)}"><meta property="og:type" content="website">
 <meta property="og:image" content="{SITE}{image}"><meta property="og:site_name" content="Nyfjord"><meta property="og:locale" content="{'da_DK' if lang == 'da' else 'en_GB'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{r}assets/nyfjord.css">{ld}
 </head><body>
@@ -183,7 +115,7 @@ def shell(path, lang, title, desc, body, alt=None, jsonld=None, image="assets/og
 {SPRITE}
 <header class="top"><div class="wrap nav">
   <a class="brand" href="{home}"><img src="{r}assets/nyfjord-mark.svg" alt="" width="30" height="30"><span><span class="ny">ny</span>fjord</span></a>
-  <nav><a href="{home}#apps">{t['apps']}</a><a href="{r}guide/" class="hide">{t['guides']}</a><a href="{r}beregnere/" class="hide">{t['calcs']}</a>{switch}<a href="{home}#contact" class="pill">{t['contact']}</a></nav>
+  <nav><a href="{home}#apps">{t['apps']}</a><a href="{r}{url(p_guides(lang))}" class="hide">{t['guides']}</a><a href="{r}{url(p_calcs(lang))}" class="hide">{t['calcs']}</a>{switch}<a href="{home}#contact" class="pill hide">{t['contact']}</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -193,15 +125,16 @@ def shell(path, lang, title, desc, body, alt=None, jsonld=None, image="assets/og
     <div><a class="brand" href="{home}" style="font-size:18px"><img src="{r}assets/nyfjord-mark.svg" alt="" width="26" height="26"><span><span class="ny">ny</span>fjord</span></a><p>{t['tagline']}</p></div>
     <div><h4>{t['apps']}</h4>{apps_col}</div>
     <div><h4>{t['calcs']}</h4>{tools_col}</div>
-    <div><h4>{t['guides']}</h4><a href="{r}guide/barsel-2027/">Barsel 2027</a><a href="{r}guide/loen-efter-skat-2027/">Løn efter skat 2027</a><a href="{r}guide/su-fribeloeb-2027/">SU-fribeløb 2027</a><a href="{r}guide/feriepenge/">Feriepenge</a></div>
-    <div><h4>Nyfjord</h4><a href="{home}#how">{t['how']}</a><a href="{r}press/">{t['press']}</a><a href="mailto:{COMPANY['email']}">{t['contact']}</a></div>
+    <div><h4>{t['guides']}</h4>{guides_col}</div>
+    <div><h4>Nyfjord</h4><a href="{home}#how">{t['how']}</a><a href="{r}{url(p_press(lang))}">{t['press']}</a><a href="mailto:{COMPANY['email']}">{t['contact']}</a></div>
   </div>
   <div class="legal"><span class="footer-company">© {YEAR} Nyfjord · {t['denmark']}{cvr}</span><span>{t['nocookies']}</span></div>
 </div></footer>
 <script>
+try {{ localStorage.setItem('nf-lang', '{lang}'); }} catch (e) {{}}
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
   const io = new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ x.target.classList.add('in'); io.unobserve(x.target); }} }}), {{ rootMargin: '0px 0px -8% 0px' }});
-  document.querySelectorAll('.head, .show, .tool, .value, .faq, .contact, .stat, .guide, .plan, .fgrid .value').forEach(el => {{ el.classList.add('reveal'); io.observe(el); }});
+  document.querySelectorAll('.head, .show, .tool, .value, .faq, .contact, .stat, .guide, .plan').forEach(el => {{ el.classList.add('reveal'); io.observe(el); }});
 }}
 </script>
 </body></html>
@@ -212,9 +145,9 @@ def faq_html(items):
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a.replace("<b>", "").replace("</b>", ""))}} for q, a in items]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in items]}
 
-def store_button(a, lang, r):
+def store_button(a, lang):
     t = T[lang]
     if a["live"]: return f'<a class="store" href="{a["store"]}">{ic("phone")}{t["get"]}</a>'
     return f'<span class="store off">{ic("phone")}{t["soon"]}</span>'
@@ -223,7 +156,14 @@ def phone(src, r, alt="", lazy=True, cls=""):
     extra = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     return f'<div class="phone {cls}"><img src="{r}assets/shots/{src}.webp" alt="{e(alt)}" width="560" height="1217"{extra}></div>'
 
-# --- Homepage ---
+def tool_cards(lang, r):
+    return "".join(f'<a class="tool" href="{r}{p}"><span class="ic {g}">{ic(i)}</span><b>{n}</b><span>{d}</span><em>{T[lang]["go"]} {ic("arrow", 16)}</em></a>' for p, g, i, n, d in TOOLS[lang])
+
+def guide_cards(lang, r):
+    return "".join(f'<a class="guide" href="{r}{url(p_guide(g, lang))}"><span class="ic {GUIDE_META[g]["grad"]}">{ic(GUIDE_META[g]["icon"])}</span>'
+                   f'<b>{e(GUIDE_META[g]["card"][lang][0])}</b><span>{e(GUIDE_META[g]["card"][lang][1])}</span><em>{T[lang]["read"]} →</em></a>' for g in GUIDES)
+
+# --- Homepage text ---
 HOME = {
     "en": dict(title="Nyfjord – small, useful apps from Denmark",
                desc="Nyfjord makes small, honest apps and free calculators: Danish salary after tax, SU, parental leave, packing lists and trip planning. No account, no tracking, pay once.",
@@ -270,60 +210,27 @@ HOME = {
                hello="Sig hej", hello_p="Idéer, en fejl eller noget, der var svært at forstå? Vi læser alle beskeder og bruger dem til at gøre apps'ene bedre.",
                shots=["nettoloen-da-1salary", "packed-da-1home", "trippilot-2plan"]),
 }
-SHOW_DA = {  # Danish one-liners and feature bullets for the homepage showcase
-    "packed": ("Smarte pakkelister · iPhone", "Fortæl hvor du skal hen, hvor længe og hvordan vejret er – og få en komplet pakkeliste på sekunder.",
-               ["Lister til storby, strand, ski, vandring, festival eller arbejde", "Sæt flueben, mens du pakker – med påmindelse aftenen før", "Widget, egne skabeloner og 7 sprog"]),
-    "trippilot": ("Rejseplanlægger · iPhone", "Hele rejsen ét sted – fra den første idé til billederne bagefter.",
-                  ["Rute og dag-for-dag-plan på et kort med vejret", "Alle bookinger med \"book senest\"-frister", "Fælles udgifter i alle valutaer – og hvem skylder hvem"]),
-    "nettoloen": ("Løn efter skat · iPhone", "Se hvad du reelt får udbetalt – med din kommunes skat og reglerne for 2026 og 2027.",
-                  ["Udbetalt løn og hvor hver krone går hen", "Aktieskat og aktiesparekonto", "Sammenlign alle 98 kommuner og find lønstigningen"]),
-    "barsel": ("Barsel · iPhone", "Planlæg barslen sammen: hvem tager hvilke uger, alle frister – og hvad det koster.",
-               ["Begge forældre på én tidslinje med de øremærkede uger", "Alle frister: besked til arbejdet, barselsdagpenge, 1-årsdagen", "Husstandens indkomst efter skat, måned for måned"]),
-    "fribeloeb": ("SU-fribeløb · iPhone", "For studerende: hvor meget du må tjene ved siden af SU, før du skal betale tilbage.",
-                  ["Dit årsfribeløb fra de officielle SU-satser", "Planlæg måned for måned – også med fravalg af SU", "Påmindelse før fristen"]),
-}
-SHOW_EN = {
-    "packed": ("Smart packing lists · iPhone", "Tell it where you're going, for how long and what the weather is like – and get a complete packing list in seconds.",
-               ["Lists tailored to city, beach, ski, hiking, festival or work trips", "Tick off as you pack, with a reminder the evening before you leave", "Home Screen widget, your own templates, 7 languages"]),
-    "trippilot": ("Travel planner · iPhone", "Your whole trip in one place – from the first idea to the photos afterwards.",
-                  ["Route and day-by-day plan on a map, with weather", "Every booking with \"book by\" deadlines, so nothing sells out", "Shared costs in any currency and who owes whom"]),
-    "nettoloen": ("Danish salary after tax · iPhone", "See what you'll actually be paid – with your own municipality's tax and the 2026 and 2027 rules.",
-                  ["Take-home pay and where every krone goes", "Share tax and share savings account (ASK) tax", "Compare all 98 municipalities and find the raise you need"]),
-    "barsel": ("Danish parental leave · iPhone", "Plan your leave together: who takes which weeks, every deadline – and what the leave will cost.",
-               ["Both parents on one timeline, with the earmarked weeks handled", "All key dates: telling work, applying for benefit, the first birthday", "Household income after tax, month by month"]),
-    "fribeloeb": ("SU income limit · iPhone", "For Danish students: how much more you can earn next to your SU before you have to pay any back.",
-                  ["Your yearly limit from the official SU rates", "Plan month by month, including pausing SU", "A reminder before the deadline"]),
-}
-GUIDES = [("barsel-2027", "g-barsel", "baby", "Barsel 2027: sådan fungerer reglerne", "24 uger hver, 11 øremærkede, barselsdagpenge og frister – forklaret enkelt."),
-          ("loen-efter-skat-2027", "g-netto", "salary", "Løn efter skat 2027", "Personfradrag, mellemskat og topskat – og hvad du får udbetalt."),
-          ("su-fribeloeb-2027", "g-fri", "su", "SU-fribeløb 2027 forklaret", "Hvor meget du må tjene, og hvad der sker, hvis du tjener for meget."),
-          ("feriepenge", "g-holiday", "holiday", "Feriepenge og ferietillæg", "Hvor mange feriedage du optjener, og hvornår ferien skal holdes.")]
-
+# --- Homepage ---
 def home(lang):
-    h = HOME[lang]; t = T[lang]; r = "../" if lang == "da" else ""
-    show = SHOW_DA if lang == "da" else SHOW_EN
+    h = HOME[lang]; t = T[lang]; path = p_home(lang); r = "../" * path.count("/")
     stats = "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in h["stats"])
     rows = ""
     for k in ORDER:
-        a = APPS[k]; tag, desc, feats = show[k]
-        shot = {"packed": "packed-1home", "trippilot": "trippilot-1trips", "nettoloen": "nettoloen-1salary", "barsel": "barsel-1plan", "fribeloeb": "fribeloeb-1quick"}[k]
-        if lang == "da" and k in ("nettoloen", "barsel"): shot = {"nettoloen": "nettoloen-da-1salary", "barsel": "barsel-da-1plan"}[k]
-        if lang == "da" and k == "packed": shot = "packed-da-1home"
-        lis = "".join(f"<li>{ic('check')}{e(f)}</li>" for f in feats)
+        a = APPS[k]; x = TEXT[k][lang]
+        lis = "".join(f"<li>{ic('check')}{e(f)}</li>" for f in x["bullets"])
         rows += f"""
   <div class="show">
-    <div class="shot {a['grad']}">{phone(shot, r, a['name'])}</div>
+    <div class="shot {a['grad']}">{phone(a['shots'][lang][0], r, a['name'])}</div>
     <div class="info">
-      <div class="title"><img src="{r}assets/icons/{k}.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>{a['name']}</h3><div class="tag">{tag}</div></div></div>
-      <p class="desc">{e(desc)}</p>
+      <div class="title"><img src="{r}assets/icons/{k}.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>{a['name']}</h3><div class="tag">{x['short']}</div></div></div>
+      <p class="desc">{e(x['desc'])}</p>
       <ul class="feat">{lis}</ul>
-      <div class="badges">{store_button(a, lang, r)}<a class="soft" href="{r}{a['page'].replace('index.html', '')}">{h['more']} {ic('arrow', 16)}</a></div>
+      <div class="badges">{store_button(a, lang)}<a class="soft" href="{r}{url(p_app(k, lang))}">{t['more']} {ic('arrow', 16)}</a></div>
     </div>
   </div>"""
-    tools = "".join(f'<a class="tool" href="{r}{p}"><span class="ic {g}">{ic(i)}</span><b>{n}</b><span>{d}</span><em>{h["go"]} {ic("arrow", 16)}</em></a>' for p, g, i, n, d in TOOLS)
-    guides = "".join(f'<a class="guide" href="{r}guide/{s}/"><span class="ic {g}">{ic(i)}</span><b>{e(n)}</b><span>{e(d)}</span><em>Læs guiden →</em></a>' for s, g, i, n, d in GUIDES)
     values = "".join(f'<div class="value"><div class="ic">{ic(i)}</div><h3>{a}</h3><p>{b}</p></div>' for i, a, b in h["values"])
     s1, s2, s3 = h["shots"]
+    tools_p = h["tools_p"].replace(" (In Danish.)", "")
     body = f"""<div class="hero">
   <div class="wrap grid">
     <div>
@@ -346,19 +253,19 @@ def home(lang):
   <div class="head"><div class="kicker">{h['apps_k']}</div><h2>{h['apps_h']}</h2><p>{h['apps_p']}</p></div>{rows}
 </div></section>
 <section id="tools" class="alt"><div class="wrap">
-  <div class="head"><div class="kicker">{h['tools_k']}</div><h2>{h['tools_h']}</h2><p>{h['tools_p']}</p></div>
-  <div class="tools">{tools}</div>
+  <div class="head"><div class="kicker">{h['tools_k']}</div><h2>{h['tools_h']}</h2><p>{tools_p}</p></div>
+  <div class="tools">{tool_cards(lang, r)}</div>
 </div></section>
 <section id="guides"><div class="wrap">
   <div class="head"><div class="kicker">{h['guides_k']}</div><h2>{h['guides_h']}</h2><p>{h['guides_p']}</p></div>
-  <div class="guides">{guides}</div>
+  <div class="guides">{guide_cards(lang, r)}</div>
 </div></section>
 <section id="how" class="alt"><div class="wrap">
   <div class="head"><div class="kicker">{h['how_k']}</div><h2>{h['how_h']}</h2><p>{h['how_p']}</p></div>
   <div class="values">{values}</div>
 </div></section>
 <section id="faq"><div class="wrap">
-  <div class="head"><div class="kicker">{t['faq'] if lang == 'en' else 'FAQ'}</div><h2>{h['faq_h']}</h2></div>
+  <div class="head"><div class="kicker">FAQ</div><h2>{h['faq_h']}</h2></div>
   {faq_html(h['faq'])}
 </div></section>
 <section id="contact" style="padding-top:0"><div class="wrap">
@@ -371,32 +278,31 @@ def home(lang):
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "Nyfjord", "url": SITE, "logo": SITE + "assets/icon-512.png",
            "email": COMPANY["email"], "address": {"@type": "PostalAddress", "addressCountry": "DK"}}
     if COMPANY["cvr"]: org["vatID"] = "DK" + COMPANY["cvr"]
-    path = "da/index.html" if lang == "da" else "index.html"
-    return path, shell(path, lang, h["title"], h["desc"], body, alt={"en": "index.html", "da": "da/index.html"}, jsonld=[org, faq_ld(h["faq"])])
+    return path, shell(path, h["title"], h["desc"], body, jsonld=[org, faq_ld(h["faq"])])
 
 # --- App pages ---
-def app_page(k):
-    a = APPS[k]; lang = a["lang"]; t = T[lang]; path = a["page"]; r = "../" * path.count("/")
-    gallery = "".join(phone(s, r, f"{a['name']} screenshot") for s in a["shots"])
-    feats = "".join(f'<div class="value"><div class="ic">{ic(i)}</div><h3>{e(n)}</h3><p>{e(d)}</p></div>' for i, n, d in a["features"])
-    free = "".join(f"<li>{ic('check')}{e(x)}</li>" for x in a["free"])
-    pro = "".join(f"<li>{ic('check')}{e(x)}</li>" for x in a["pro"])
-    web = f'<a class="btn ghost" href="{r}{a["web"][0]}">{a["web"][1]}</a>' if a["web"] else ""
-    crumb_home = r + ("da/" if lang == "da" else "")
-    da = lang == "da"
-    faq = a["faq"] + [(("Hvordan får jeg hjælp?" if da else "How do I get help?"),
-                       (f'Skriv til <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a> – vi svarer inden for et par dage. Se også <a href="{r}{a["privacy"]}">privatlivspolitikken</a>.' if da else
-                        f'Email <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a> – we reply within a few days. See also the <a href="{r}{a["privacy"]}">privacy policy</a>.'))]
-    body = f"""<div class="wrap"><p class="crumb"><a href="{crumb_home}">Nyfjord</a> › <a href="{crumb_home}#apps">Apps</a> › {a['name']}</p></div>
+def app_page(k, lang):
+    a = APPS[k]; x = TEXT[k][lang]; t = T[lang]; path = p_app(k, lang); r = "../" * path.count("/"); da = lang == "da"
+    gallery = "".join(phone(s, r, f"{a['name']} screenshot") for s in a["shots"][lang])
+    feats = "".join(f'<div class="value"><div class="ic">{ic(i)}</div><h3>{e(n)}</h3><p>{e(d)}</p></div>' for i, n, d in x["features"])
+    free = "".join(f"<li>{ic('check')}{e(v)}</li>" for v in x["free"])
+    pro = "".join(f"<li>{ic('check')}{e(v)}</li>" for v in x["pro"])
+    web = f'<a class="btn ghost" href="{r}{a["web"][lang]}">{x["web_label"]}</a>' if a["web"] else ""
+    home = r + url(p_home(lang))
+    privacy = r + p_privacy(k, lang)
+    faq = x["faq"] + [(("Hvordan får jeg hjælp?" if da else "How do I get help?"),
+                       (f'Skriv til <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a> – vi svarer inden for et par dage. Se også <a href="{privacy}">privatlivspolitikken</a>.' if da else
+                        f'Email <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a> – we reply within a few days. See also the <a href="{privacy}">privacy policy</a>.'))]
+    body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{home}#apps">Apps</a> › {a['name']}</p></div>
 <div class="phero"><div class="wrap grid">
   <div>
     <img class="appicon" src="{r}assets/icons/{k}.png" alt="{a['name']} app icon" width="96" height="96">
     <h1>{a['name']}</h1>
-    <p class="lead"><b>{e(a['tag'])}.</b> {e(a['lead'])}</p>
-    <div class="cta">{store_button(a, lang, r)}{web}</div>
-    <div class="meta"><span>{ic('phone', 16)}iPhone</span><span>{ic('globe', 16)}{a['langs']}</span><span>{ic('lock', 16)}{"Ingen konto · ingen sporing" if da else "No account · no tracking"}</span></div>
+    <p class="lead"><b>{e(x['tag'])}.</b> {e(x['lead'])}</p>
+    <div class="cta">{store_button(a, lang)}{web}</div>
+    <div class="meta"><span>{ic('phone', 16)}iPhone</span><span>{ic('globe', 16)}{x['langs']}</span><span>{ic('lock', 16)}{"Ingen konto · ingen sporing" if da else "No account · no tracking"}</span></div>
   </div>
-  <div class="shot {a['grad']}" style="height:460px">{phone(a['shots'][0], r, a['name'], lazy=False)}</div>
+  <div class="shot {a['grad']}" style="height:460px">{phone(a['shots'][lang][0], r, a['name'], lazy=False)}</div>
 </div></div>
 <section style="padding-top:40px"><div class="wrap">
   <div class="head"><div class="kicker">{"Skærmbilleder" if da else "Screenshots"}</div><h2>{"Se appen" if da else "Take a look"}</h2></div>
@@ -409,192 +315,168 @@ def app_page(k):
 <section><div class="wrap">
   <div class="head"><div class="kicker">{"Pris" if da else "Pricing"}</div><h2>{"Gratis at bruge – Pro når du vil have mere" if da else "Free to use – Pro when you want more"}</h2><p>{"Prøv alle Pro-funktioner med dine egne tal, før du køber." if da else "Preview every Pro feature with your own numbers before you buy."}</p></div>
   <div class="plans">
-    <div class="plan"><h3>{t['free']}</h3><p class="price">{a['price_free']}</p><ul class="feat">{free}</ul></div>
-    <div class="plan pro"><span class="badge">{t['popular']}</span><h3>Pro</h3><p class="price">{e(a['price_pro'])}</p><ul class="feat">{pro}</ul></div>
+    <div class="plan"><h3>{t['free']}</h3><p class="price">{x['price_free']}</p><ul class="feat">{free}</ul></div>
+    <div class="plan pro"><span class="badge">{t['popular']}</span><h3>Pro</h3><p class="price">{e(x['price_pro'])}</p><ul class="feat">{pro}</ul></div>
   </div>
 </div></section>
 <section class="alt" id="support"><div class="wrap">
   <div class="head"><div class="kicker">{t['support']}</div><h2>{t['faq']}</h2></div>
   {faq_html(faq)}
 </div></section>"""
-    title = f"{a['name']} – {a['tag']} | Nyfjord"
-    desc = f"{a['tag']}. {a['lead']}"[:300]
     app_ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": a["name"], "operatingSystem": "iOS",
-              "applicationCategory": a["category"], "description": a["lead"], "url": SITE + path.replace("index.html", ""),
-              "image": SITE + f"assets/icons/{k}.png", "inLanguage": "da" if da else "en",
-              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DKK"}, "publisher": {"@type": "Organization", "name": "Nyfjord"}}
+              "applicationCategory": a["category"], "description": x["lead"], "url": SITE + url(path), "image": SITE + f"assets/icons/{k}.png",
+              "inLanguage": lang, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DKK"}, "publisher": {"@type": "Organization", "name": "Nyfjord"}}
     if a["live"]: app_ld["downloadUrl"] = a["store"]
-    return path, shell(path, lang, title, desc, body, jsonld=[app_ld, faq_ld(faq)], image="assets/og.jpg")
+    return path, shell(path, f"{a['name']} – {x['tag']} | Nyfjord", f"{x['tag']}. {x['lead']}"[:300], body, jsonld=[app_ld, faq_ld(faq)])
 
-# --- Guides (Danish) ---
-def callout(k, r, text):
-    a = APPS[k]
-    target = a["web"][0] if a["web"] else a["page"]
-    return f'<div class="callout"><img src="{r}assets/icons/{k}.webp" alt="" width="56" height="56"><div><b>{text[0]}</b><p>{text[1]}</p></div><a class="btn primary" href="{r}{target}">{text[2]}</a></div>'
+# --- Guides ---
+def callout(g, lang, r):
+    m = GUIDE_META[g]; c = GUIDE_TEXT[g][lang]["callout"]
+    target = APPS[m["app"]]["web"][lang] if m["app"] else ("calculators/holiday-pay/" if lang == "en" else "feriepenge/")
+    if m["app"]: icon = f'<img src="{r}assets/icons/{m["app"]}.webp" alt="" width="56" height="56">'
+    else: icon = f'<span class="ic {m["grad"]}" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none">{ic(m["icon"])}</span>'
+    return f'<div class="callout">{icon}<div><b>{c[0]}</b><p>{c[1]}</p></div><a class="btn primary" href="{r}{target}">{c[2]}</a></div>'
 
-def guide_page(slug, title, desc, lead, content, faq, updated="12. december 2026"):
-    path = f"guide/{slug}/index.html"; r = "../../"
+def guide_page(g, lang):
+    x = GUIDE_TEXT[g][lang]; path = p_guide(g, lang); r = "../" * path.count("/"); t = T[lang]
+    home = r + url(p_home(lang))
+    byline = "Opdateret 12. december 2026 · Kilder: de officielle danske myndigheder" if lang == "da" else "Updated 12 December 2026 · Sources: the official Danish authorities"
+    note = (f'Guiden er vejledende og ikke rådgivning. Myndighedernes egen afgørelse og beregning gælder altid. Fandt du en fejl? Skriv til <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.' if lang == "da" else
+            f'This guide is for information, not advice. The authorities\' own decision and calculation always apply. Found a mistake? Email <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.')
     body = f"""<div class="wrap"><article class="article">
-<p class="crumb"><a href="{r}da/">Nyfjord</a> › <a href="{r}guide/">Guider</a></p>
-<h1>{e(title)}</h1>
-<p class="lead">{lead}</p>
-<p class="byline">Opdateret {updated} · Kilder: de officielle danske myndigheder</p>
-{content.replace('{r}', r)}
-<h2>Spørgsmål og svar</h2>
-{faq_html(faq)}
-<p class="note">Guiden er vejledende og ikke rådgivning. Myndighedernes egen afgørelse og beregning gælder altid. Fandt du en fejl? Skriv til <a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a>.</p>
+<p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_guides(lang))}">{t['guides']}</a></p>
+<h1>{e(x['title'])}</h1>
+<p class="lead">{x['lead']}</p>
+<p class="byline">{byline}</p>
+{x['body'].replace('{callout}', callout(g, lang, r))}
+<h2>{t['faq']}</h2>
+{faq_html(x['faq'])}
+<p class="note">{note}</p>
 </article></div>"""
-    art = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": "da",
-           "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Nyfjord"}, "publisher": {"@type": "Organization", "name": "Nyfjord", "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}},
-           "mainEntityOfPage": SITE + path.replace("index.html", "")}
-    return path, shell(path, "da", title + " | Nyfjord", desc, body, jsonld=[art, faq_ld(faq)])
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": x["title"], "description": x["desc"], "inLanguage": lang,
+           "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Nyfjord"},
+           "publisher": {"@type": "Organization", "name": "Nyfjord", "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}},
+           "mainEntityOfPage": SITE + url(path)}
+    return path, shell(path, x["title"] + " | Nyfjord", x["desc"], body, jsonld=[art, faq_ld(x["faq"])])
 
-def guides():
-    out = []
-    out.append(guide_page("barsel-2027", "Barsel 2027: sådan fungerer reglerne",
-        "Barsel 2027 forklaret: 24 ugers barsel til hver forælder, 11 øremærkede uger, barselsdagpenge på op til 5.195 kr. om ugen og alle fristerne.",
-        "Har I barn på vej i 2027? Her er reglerne for barsel forklaret enkelt – hvor mange uger I får, hvilke der er øremærkede, hvad barselsdagpenge giver, og hvornår arbejdet skal have besked.",
-        """<h2>Hvor mange uger får I?</h2>
-<p>For børn født fra 2. august 2022 har <b>hver forælder 24 ugers barsel</b> med barselsdagpenge efter fødslen. Mor har desuden <b>4 uger før termin</b>. I alt kan I altså være hjemme i op til 52 uger – og længere, hvis I gemmer uger eller aftaler mere med arbejdsgiveren.</p>
-<table><tr><th></th><th class="n">Mor</th><th class="n">Far/medmor</th></tr>
-<tr><td>Før termin</td><td class="n">4 uger</td><td class="n">–</td></tr>
-<tr><td>Omkring fødslen</td><td class="n">2 uger</td><td class="n">2 uger</td></tr>
-<tr><td>Øremærket (inden 1-årsdagen)</td><td class="n">9 uger</td><td class="n">9 uger</td></tr>
-<tr><td>Kan overdrages til den anden</td><td class="n">op til 13 uger</td><td class="n">op til 13 uger</td></tr>
-<tr><td><b>I alt efter fødslen</b></td><td class="n"><b>24 uger</b></td><td class="n"><b>24 uger</b></td></tr></table>
-<h2>Hvad er øremærket barsel?</h2>
-<p><b>11 af hver forælders uger kan ikke overdrages</b>: 2 uger omkring fødslen og 9 uger, der skal holdes, inden barnet fylder 1 år. Holder man dem ikke, går de tabt. Resten – op til 13 uger – kan I frit give til hinanden.</p>
-<p>Mor skal desuden holde de første 2 uger efter fødslen. Far eller medmor holder typisk sine 2 uger inden for de første 10 uger.</p>
-<h2>Hvor meget er barselsdagpenge i 2027?</h2>
-<p>Barselsdagpenge er højst <b>5.195 kr. om ugen før skat</b> i 2027 (5.085 kr. i 2026). Du får det fulde beløb, hvis du arbejder 37 timer om ugen og tjener mere end ca. <b>22.512 kr. om måneden</b>. Tjener du mindre, får du et lavere beløb ud fra din timeløn.</p>
-<p>Mange overenskomster giver <b>fuld løn</b> i en del af barslen – så betaler arbejdsgiveren løn i stedet for dagpenge. Se din kontrakt eller overenskomst.</p>
-{callout}
-<h2>Kan man gemme barsel til senere?</h2>
-<p>Ja. Op til <b>5 uger kan gemmes</b> uden aftale med arbejdsgiveren og holdes samlet, indtil barnet fylder 9 år – fx til skolestart. Med en aftale kan I gemme flere.</p>
-<h2>Hvornår skal arbejdsgiveren have besked?</h2>
-<ul><li><b>Mor:</b> senest 3 måneder før termin – om terminen og orlov før fødslen.</li>
-<li><b>Far/medmor:</b> senest 4 uger før termin – om orlov i de første 10 uger.</li>
-<li><b>Begge:</b> senest 6 uger efter fødslen – om hvordan resten af orloven holdes.</li></ul>
-<p>Barselsdagpenge søges på borger.dk (Min barsel) senest 8 uger efter, at lønnen stopper.</p>
-<h2>Soloforælder?</h2>
-<p>Soloforældre kan søge <b>22 ekstra uger</b>, inden barnet fylder 1 år.</p>""".replace("{callout}", callout("barsel", "{r}", ("Prøv barselsberegneren", "Fordel ugerne mellem jer og se alle jeres frister – gratis og uden login.", "Beregn barsel"))),
-        [("Hvor mange ugers barsel får man i 2027?", "Hver forælder har 24 uger efter fødslen, og mor har desuden 4 uger før termin."),
-         ("Hvor meget er barselsdagpenge i 2027?", "Højst 5.195 kr. om ugen før skat ved 37 timer om ugen og en månedsløn over ca. 22.512 kr."),
-         ("Kan far overdrage barsel til mor?", "Ja, op til 13 uger. 11 uger er øremærket og kan ikke overdrages."),
-         ("Hvad sker der med øremærkede uger, man ikke holder?", "De går tabt. De 9 øremærkede uger skal holdes, inden barnet fylder 1 år.")]))
-    out.append(guide_page("loen-efter-skat-2027", "Løn efter skat 2027: sådan regnes det",
-        "Løn efter skat 2027: AM-bidrag, personfradrag på 55.700 kr., bundskat, mellemskat og topskat – forklaret med eksempler.",
-        "Hvad får du reelt udbetalt i 2027? Her er skatterne og fradragene, der afgør din løn efter skat – og hvordan du regner det ud for din egen kommune.",
-        """<h2>Sådan regnes din løn efter skat</h2>
-<ol><li><b>AM-bidrag på 8 %</b> trækkes af din løn (efter din egen pension og ATP).</li>
-<li><b>Personfradraget</b> er skattefrit – <b>55.700 kr.</b> i 2027 (54.100 kr. i 2026).</li>
-<li><b>Bundskat på 12,01 %</b> og <b>kommuneskat</b> (og evt. kirkeskat) betales af resten.</li>
-<li><b>Beskæftigelsesfradraget</b> (12,75 %, højst 65.200 kr. i 2027) og jobfradraget sænker kommuneskatten.</li>
-<li>Tjener du meget, kommer <b>mellemskat</b> og <b>topskat</b> oveni.</li></ol>
-<h2>Satserne for 2026 og 2027</h2>
-<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
-<tr><td>AM-bidrag</td><td class="n">8 %</td><td class="n">8 %</td></tr>
-<tr><td>Personfradrag</td><td class="n">54.100 kr.</td><td class="n">55.700 kr.</td></tr>
-<tr><td>Bundskat</td><td class="n">12,01 %</td><td class="n">12,01 %</td></tr>
-<tr><td>Mellemskat (7,5 %) over</td><td class="n">641.200 kr.</td><td class="n">659.900 kr.</td></tr>
-<tr><td>Topskat (7,5 %) over</td><td class="n">777.900 kr.</td><td class="n">800.500 kr.</td></tr>
-<tr><td>Toptopskat (5 %) over</td><td class="n">2.592.700 kr.</td><td class="n">2.668.200 kr.</td></tr>
-<tr><td>Beskæftigelsesfradrag, maks.</td><td class="n">63.300 kr.</td><td class="n">65.200 kr.</td></tr></table>
-<p>Grænserne gælder den personlige indkomst efter AM-bidrag pr. år. 2027-satserne kan stadig ændres med finansloven.</p>
-<h2>Hvad er mellemskat?</h2>
-<p>Mellemskat er en ny skat fra 2026 på <b>7,5 %</b> af indkomsten over <b>659.900 kr.</b> i 2027. Topskatten på yderligere 7,5 % gælder over <b>800.500 kr.</b> I kommuner med høj skat nedsættes mellemskatten af skatteloftet på 44,57 %.</p>
-<h2>Eksempel</h2>
-<p>Med <b>40.000 kr. om måneden</b> før skat, 4 % egen pension og ATP i Københavns Kommune giver Nettoløn-beregneren ca. <b>25.661 kr. udbetalt om måneden</b> i 2027. Din kommune, kirkeskat og fradrag ændrer tallet – prøv selv nedenfor.</p>
-{callout}
-<h2>Hvorfor passer det ikke helt med lønsedlen?</h2>
-<p>Lønsedlen bygger på din forskudsopgørelse med dine egne fradrag, fx befordring, renter og fagforening. En beregner viser niveauet – din forskudsopgørelse på skat.dk viser dine egne tal.</p>""".replace("{callout}", callout("nettoloen", "{r}", ("Beregn din løn efter skat", "Med din egen kommune, pension og fradrag – for 2026 og 2027.", "Beregn løn"))),
-        [("Hvad er personfradraget i 2027?", "55.700 kr. (54.100 kr. i 2026)."),
-         ("Hvornår betaler man mellemskat i 2027?", "Af indkomst efter AM-bidrag over 659.900 kr. om året. Satsen er 7,5 %."),
-         ("Hvornår betaler man topskat i 2027?", "Af indkomst over 800.500 kr. om året – 7,5 % oveni mellemskatten."),
-         ("Hvor meget er AM-bidraget?", "8 % af lønnen, trukket før alle andre skatter.")]))
-    out.append(guide_page("su-fribeloeb-2027", "SU-fribeløb 2027 forklaret",
-        "SU-fribeløb 2027: 21.351 kr. om måneden med SU, 24.282 kr. ved fravalg – og hvad der sker, hvis du tjener for meget.",
-        "Hvor meget må du tjene ved siden af SU i 2027? Her er fribeløbene, hvordan de regnes, og hvad du kan gøre, hvis du er ved at tjene for meget.",
-        """<h2>Fribeløbene i 2027</h2>
-<p>Dit fribeløb afhænger af, hvilke måneder du får SU. Det regnes af din indkomst <b>efter AM-bidrag, men før skat</b>.</p>
-<table><tr><th>Måned</th><th class="n">2026</th><th class="n">2027</th></tr>
-<tr><td>Måned med SU</td><td class="n">20.749 kr.</td><td class="n">21.351 kr.</td></tr>
-<tr><td>Måned hvor SU er fravalgt</td><td class="n">23.598 kr.</td><td class="n">24.282 kr.</td></tr>
-<tr><td>Måned uden ret til SU</td><td class="n">45.420 kr.</td><td class="n">46.737 kr.</td></tr>
-<tr><td>Tillæg pr. barn under 18 (pr. år)</td><td class="n">34.129 kr.</td><td class="n">35.119 kr.</td></tr></table>
-<p>Med SU alle 12 måneder i 2027 er dit årsfribeløb altså <b>256.212 kr.</b> efter AM-bidrag.</p>
-<h2>Hvad sker der, hvis du tjener for meget?</h2>
-<p>Du skal betale SU tilbage <b>krone for krone</b> for det, du har tjent over fribeløbet – dog højst den SU, du har fået i året – plus et <b>tillæg på 7 %</b>. SU regner det ud efter året ud fra dine skatteoplysninger.</p>
-{callout}
-<h2>Fravælg SU og tjen mere</h2>
-<p>Fravælger du SU i en måned i minSU, regnes måneden med det højere fribeløb (24.282 kr. i 2027), og du gemmer månedens klip til senere. Det kan betale sig i måneder med sommerjob eller meget arbejde. Fravalget skal ske i tide – tjek fristerne på su.dk.</p>
-<h2>Gode råd</h2>
-<ul><li>Hold øje med din indkomst hen over året – ikke kun måned for måned.</li>
-<li>Har du børn, hæves fribeløbet med 35.119 kr. pr. barn i 2027.</li>
-<li>Er du i tvivl, så tjek din indkomst og dine muligheder på su.dk og i minSU.</li></ul>""".replace("{callout}", callout("fribeloeb", "{r}", ("Beregn dit fribeløb", "Se hvor meget du stadig må tjene i 2026 og 2027 – gratis og uden login.", "Beregn fribeløb"))),
-        [("Hvor meget må man tjene på SU i 2027?", "21.351 kr. om måneden efter AM-bidrag med SU – 256.212 kr. for et helt år med SU."),
-         ("Er fribeløbet før eller efter skat?", "Det regnes af indkomsten efter AM-bidrag, men før skat."),
-         ("Hvad koster det at tjene for meget?", "Du betaler SU tilbage krone for krone for beløbet over fribeløbet, højst den SU du har fået, plus 7 % i tillæg."),
-         ("Kan man fravælge SU for at tjene mere?", "Ja. En måned med fravalgt SU har et fribeløb på 24.282 kr. i 2027, og du gemmer klippet.")]))
-    out.append(guide_page("feriepenge", "Feriepenge og ferietillæg: sådan virker det",
-        "Feriepenge forklaret: 2,08 feriedage om måneden, 12,5 % i feriepenge eller 1 % i ferietillæg, og hvornår ferien skal holdes.",
-        "Hvor mange feriedage optjener du, hvad får du i feriepenge – og hvornår skal ferien holdes? Her er ferieloven forklaret enkelt.",
-        """<h2>Hvor mange feriedage optjener man?</h2>
-<p>Du optjener <b>2,08 feriedage pr. måned</b> – <b>25 dage (5 uger)</b> på et helt år – uanset om du arbejder fuld tid eller deltid. Ferien optjenes og holdes samtidig (samtidighedsferie).</p>
-<h2>Feriepenge eller løn under ferie?</h2>
-<table><tr><th></th><th>Hvem</th><th class="n">Beløb</th></tr>
-<tr><td><b>Løn under ferie</b> + ferietillæg</td><td>Typisk funktionærer og månedslønnede</td><td class="n">1 % af årslønnen</td></tr>
-<tr><td><b>Feriepenge</b></td><td>Typisk timelønnede</td><td class="n">12,5 % af lønnen</td></tr></table>
-<p>Feriepenge på 12,5 % regnes af din løn før AM-bidrag og skat – inklusive faste tillæg, overarbejde og dit eget pensionsbidrag. Ferietillægget på 1 % udbetales typisk i maj og august. Din overenskomst kan give mere, fx 1,5 % eller en 6. ferieuge.</p>
-{callout}
-<h2>Hvornår skal ferien holdes?</h2>
-<p>Ferie optjent fra <b>1. september til 31. august</b> skal holdes fra 1. september til <b>31. december året efter</b>. Hovedferien – 3 uger i træk – kan holdes fra 1. maj til 30. september.</p>
-<p>Op til 1 uge ud over 4 uger kan overføres til næste periode, hvis I aftaler det skriftligt inden 31. december.</p>
-<h2>Når du skifter job</h2>
-<p>Feriepenge fra en tidligere arbejdsplads bestiller du i "Se og bestil feriepenge" på borger.dk, når du holder ferien.</p>""".replace("{callout}", '<div class="callout"><span class="ic" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ffb347,#f0634a);flex:none">' + ic("holiday") + '</span><div><b>Beregn dine feriepenge</b><p>Feriedage, feriepenge og ferietillæg – gratis og uden login.</p></div><a class="btn primary" href="{r}feriepenge/">Beregn ferie</a></div>'),
-        [("Hvor mange feriedage optjener man om måneden?", "2,08 dage – 25 dage på et helt år."),
-         ("Hvor meget er feriepenge?", "12,5 % af lønnen før AM-bidrag og skat, hvis du ikke har løn under ferie."),
-         ("Hvad er ferietillæg?", "1 % af årslønnen til dig, der har løn under ferie. Overenskomsten kan give mere."),
-         ("Hvornår skal ferien holdes?", "Ferie optjent 1. september – 31. august skal holdes inden 31. december året efter.")]))
-    cards = "".join(f'<a class="guide" href="{s}/"><span class="ic {g}">{ic(i)}</span><b>{e(n)}</b><span>{e(d)}</span><em>Læs guiden →</em></a>' for s, g, i, n, d in GUIDES)
-    body = f"""<div class="wrap"><p class="crumb"><a href="../da/">Nyfjord</a> › Guider</p></div>
+def guide_index(lang):
+    path = p_guides(lang); r = "../" * path.count("/"); t = T[lang]; home = r + url(p_home(lang))
+    h, p = (("Reglerne forklaret enkelt", "Korte guider med de officielle tal for 2026 og 2027 – og en gratis beregner til hver.") if lang == "da" else
+            ("The Danish rules, explained simply", "Short guides with the official figures for 2026 and 2027 – and a free calculator for each."))
+    body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['guides']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
-  <div class="head"><div class="kicker">Guider</div><h2>Reglerne forklaret enkelt</h2><p>Korte guider med de officielle tal for 2026 og 2027 – og en gratis beregner til hver.</p></div>
-  <div class="guides">{cards}</div>
+  <div class="head"><div class="kicker">{t['guides']}</div><h2>{h}</h2><p>{p}</p></div>
+  <div class="guides">{guide_cards(lang, r)}</div>
 </div></section>"""
-    out.append(("guide/index.html", shell("guide/index.html", "da", "Guider – barsel, løn efter skat, SU og feriepenge | Nyfjord",
-        "Korte danske guider til barsel 2027, løn efter skat, SU-fribeløb og feriepenge – med officielle tal og gratis beregnere.", body)))
-    return out
+    title = "Guider – barsel, løn efter skat, SU og feriepenge | Nyfjord" if lang == "da" else "Guides – Danish parental leave, salary after tax, SU and holiday pay | Nyfjord"
+    desc = "Korte danske guider til barsel 2027, løn efter skat, SU-fribeløb og feriepenge – med officielle tal og gratis beregnere." if lang == "da" else \
+           "Short guides to Danish parental leave, salary after tax, the SU income limit and holiday pay in 2027 – with official figures and free calculators."
+    return path, shell(path, title, desc, body)
+
+# --- Calculator overviews ---
+def calc_hub(lang):
+    path = p_calcs(lang); r = "../" * path.count("/"); t = T[lang]; home = r + url(p_home(lang))
+    h, p = (("Gratis beregnere", "Små, hurtige værktøjer med officielle satser. Ingen login, ingen sporing – det hele regnes ud i din browser.") if lang == "da" else
+            ("Free calculators", "Small, fast tools with the official Danish rates. No login, no tracking – everything is calculated in your browser."))
+    body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['calcs']}</p></div>
+<section style="padding-top:30px"><div class="wrap">
+  <div class="head"><div class="kicker">{t['calcs']}</div><h2>{h}</h2><p>{p}</p></div>
+  <div class="tools">{tool_cards(lang, r)}</div>
+</div></section>
+<section class="alt"><div class="wrap">
+  <div class="head"><div class="kicker">{t['guides']}</div><h2>{"Forstå reglerne" if lang == "da" else "Understand the rules"}</h2></div>
+  <div class="guides">{guide_cards(lang, r)}</div>
+</div></section>"""
+    title = "Gratis beregnere: løn efter skat, feriepenge, SU, barsel og pakkeliste | Nyfjord" if lang == "da" else \
+            "Free Danish calculators: salary after tax, holiday pay, SU, parental leave | Nyfjord"
+    desc = "Gratis danske beregnere uden login: løn efter skat 2027, feriepenge, SU-fribeløb, barselsplan og pakkeliste. Officielle satser, ingen sporing." if lang == "da" else \
+           "Free Danish calculators without login: salary after tax 2027, holiday pay, SU income limit, parental leave and a packing list. Official rates, no tracking."
+    return path, shell(path, title, desc, body)
 
 # --- Press ---
-def press():
-    path = "press/index.html"; r = "../"
-    facts = [("Nyfjord", "Danish app studio, founded 2026"), ("Products", "5 iPhone apps · 5 free web calculators"),
-             ("Principles", "No account, no tracking, pay once"), ("Contact", f'<a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>')]
+def press(lang):
+    path = p_press(lang); r = "../" * path.count("/"); t = T[lang]; home = r + url(p_home(lang)); da = lang == "da"
+    facts = ([("Nyfjord", "Dansk app-studie, grundlagt 2026"), ("Produkter", "5 iPhone-apps · 5 gratis beregnere"),
+              ("Principper", "Ingen konto, ingen sporing, betal én gang")] if da else
+             [("Nyfjord", "Danish app studio, founded 2026"), ("Products", "5 iPhone apps · 5 free web calculators"),
+              ("Principles", "No account, no tracking, pay once")])
+    facts.append((t["contact"], f'<a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>'))
     if COMPANY["cvr"]: facts.append(("CVR", COMPANY["cvr"]))
     facts_html = "".join(f'<div class="fact"><b>{a}</b><span>{b}</span></div>' for a, b in facts)
-    assets = [("assets/nyfjord-mark.svg", "Logo mark", "SVG"), ("assets/icon-512.png", "Logo mark", "PNG · 512 px"), ("assets/og.jpg", "Share image", "JPG · 1200×630")]
-    assets_html = "".join(f'<a class="asset" href="{r}{p}" download><img src="{r}{p}" alt="{n}"><b>{n}</b><span>{f} · download</span></a>' for p, n, f in assets)
-    apps_html = "".join(f'<a class="asset" href="{r}assets/icons/{k}.png" download><img src="{r}assets/icons/{k}.png" alt="{APPS[k]["name"]} icon" style="border-radius:18px"><b>{APPS[k]["name"]}</b><span>App icon · PNG</span></a>' for k in ORDER)
-    body = f"""<div class="wrap"><p class="crumb"><a href="../">Nyfjord</a> › Press</p></div>
+    dl = "hent" if da else "download"
+    assets = [("assets/nyfjord-mark.svg", "Logo", "SVG"), ("assets/icon-512.png", "Logo", "PNG · 512 px"), ("assets/og.jpg", "Delebillede" if da else "Share image", "JPG · 1200×630")]
+    assets_html = "".join(f'<a class="asset" href="{r}{p}" download><img src="{r}{p}" alt="{n}"><b>{n}</b><span>{f} · {dl}</span></a>' for p, n, f in assets)
+    apps_html = "".join(f'<a class="asset" href="{r}assets/icons/{k}.png" download><img src="{r}assets/icons/{k}.png" alt="{APPS[k]["name"]}" style="border-radius:18px"><b>{APPS[k]["name"]}</b><span>{"App-ikon" if da else "App icon"} · PNG</span></a>' for k in ORDER)
+    h, p, note = (("Nyfjord kort fortalt", "Logo, ikoner og fakta til journalister, samarbejdspartnere og alle, der skriver om os. Skærmbilleder af hver app ligger på appens side.",
+                   f'Ændr venligst ikke logo eller ikoner. Navnet skrives <b>Nyfjord</b> (ét stort bogstav). Spørgsmål eller interviews: <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.') if da else
+                  ("Nyfjord at a glance", "Logos, icons and facts for journalists, partners and anyone writing about us. Screenshots of each app are on its page.",
+                   f'Please don\'t alter the logo or icons. Write the name as <b>Nyfjord</b> (one capital). Questions or interview requests: <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.'))
+    body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['press']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
-  <div class="head"><div class="kicker">Press</div><h2>Nyfjord at a glance</h2><p>Logos, icons and facts for journalists, partners and anyone writing about us. Screenshots of each app are on its page.</p></div>
+  <div class="head"><div class="kicker">{t['press']}</div><h2>{h}</h2><p>{p}</p></div>
   <div class="facts">{facts_html}</div>
   <h3 style="margin:44px 0 14px;font-size:20px">Logo</h3>
   <div class="assets">{assets_html}</div>
-  <h3 style="margin:44px 0 14px;font-size:20px">App icons</h3>
+  <h3 style="margin:44px 0 14px;font-size:20px">{"App-ikoner" if da else "App icons"}</h3>
   <div class="assets">{apps_html}</div>
-  <p class="note" style="max-width:720px">Please don't alter the logo or icons. Write the name as <b>Nyfjord</b> (one capital). Questions or interview requests: <a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a>.</p>
+  <p class="note" style="max-width:720px">{note}</p>
 </div></section>"""
-    return path, shell(path, "en", "Press – Nyfjord", "Nyfjord press kit: logo, app icons and company facts.", body)
+    return path, shell(path, f"{t['press']} – Nyfjord", "Nyfjord pressekit: logo, app-ikoner og fakta." if da else "Nyfjord press kit: logo, app icons and company facts.", body)
+
+# --- Privacy ---
+def privacy(k, lang):
+    x = PRIVACY[k][lang]; t = T[lang]; path = p_privacy(k, lang); r = "../" * path.count("/"); home = r + url(p_home(lang))
+    name = APPS[k]["name"]
+    body = f"""<div class="wrap"><article class="article">
+<p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_app(k, lang))}">{name}</a> › {t['privacy']}</p>
+<h1>{name} – {t['privacy_title']}</h1>
+<p class="byline">{t['updated']}: {x['updated']}</p>
+{x['body']}
+<h2>{t['contact']}</h2><p>{t['contact_line']}: <a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></p>
+</article></div>"""
+    return path, shell(path, f"{name} – {t['privacy_title']}", f"{name}: {t['privacy_title'].lower()} – Nyfjord.", body)
+
+# --- Old support addresses (App Store Connect points here) forward to the app page in the visitor's language ---
+LEGACY = {"trippilot/index.html": "trippilot", "barsel/info.html": "barsel", "fribeloeb/info.html": "fribeloeb"}
+def redirect(path, k):
+    r = "../" * path.count("/")
+    en, da = r + url(p_app(k, "en")), r + url(p_app(k, "da"))
+    primary = en if k in ("trippilot", "packed") else da
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>{APPS[k]['name']} – Nyfjord</title>
+<link rel="canonical" href="{SITE + url(p_app(k, 'en'))}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={primary}">
+<script>var l='';try{{l=localStorage.getItem('nf-lang')||''}}catch(e){{}}if(!l)l=(navigator.language||'').slice(0,2)==='da'?'da':'en';location.replace(l==='da'?'{da}':'{en}');</script>
+</head><body><p><a href="{primary}">{APPS[k]['name']}</a></p></body></html>
+"""
+
+def write(path, text):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(text)
 
 def main():
-    pages = [home("en"), home("da")] + [app_page(k) for k in ORDER] + guides() + [press()]
+    # Pages from earlier layouts that no longer exist (built on this branch only, never live).
+    for old in ["packed/app.html", "nettoloen/app.html", "guide/barsel-2027", "guide/loen-efter-skat-2027", "guide/su-fribeloeb-2027", "guide/feriepenge"]:
+        full = os.path.join(ROOT, old)
+        if os.path.isdir(full): shutil.rmtree(full)
+        elif os.path.exists(full): os.remove(full)
+    pages = [home(l) for l in LANGS] + [app_page(k, l) for k in ORDER for l in LANGS] + [guide_page(g, l) for g in GUIDES for l in LANGS]
+    pages += [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
     for path, text in pages:
-        full = os.path.join(ROOT, path)
-        os.makedirs(os.path.dirname(full), exist_ok=True)
-        open(full, "w", encoding="utf-8").write(text)
-        print("built", path)
+        write(path, text)
+    for path, k in LEGACY.items():
+        write(path, redirect(path, k))
+    # Hand the page pairs and per-language links to assets/site.js (used by the hand-written calculators).
+    js_path = os.path.join(ROOT, "assets/site.js")
+    js = open(js_path, encoding="utf-8").read()
+    data = {"pairs": {url(a): url(b) for a, b in COUNTER.items()},
+            "links": {l: {"home": url(p_home(l)), "guides": url(p_guides(l)), "calcs": url(p_calcs(l)), "press": url(p_press(l)),
+                          "apps": [[APPS[k]["name"], url(p_app(k, l))] for k in ORDER],
+                          "tools": [[p, g, i, n, d] for p, g, i, n, d in TOOLS[l]],
+                          "guideLinks": [[GUIDE_META[g]["card"][l][0], url(p_guide(g, l))] for g in GUIDES]} for l in LANGS}}
+    js = re.sub(r"/\*SITE-DATA\*/.*?/\*END\*/", "/*SITE-DATA*/" + json.dumps(data, ensure_ascii=False) + "/*END*/", js, flags=re.S)
+    open(js_path, "w", encoding="utf-8").write(js)
+    print(f"built {len(pages)} pages + {len(LEGACY)} redirects")
 
 if __name__ == "__main__":
     main()

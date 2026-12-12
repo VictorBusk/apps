@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danish holiday pay calculator 2027 – holiday days, feriepenge and ferietillæg | Nyfjord</title>
+<meta name="description" content="Free Danish holiday pay calculator: see how many holiday days you've earned, what your holiday pay (12.5 %) or holiday supplement (1 %) is worth, and when the holiday must be taken. Rules from borger.dk.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/calculators/holiday-pay/">
+<meta property="og:title" content="Danish holiday pay calculator 2027 – holiday days, holiday pay and supplement">
+<meta property="og:description" content="See your earned holiday days and what your Danish holiday pay is worth – under the rules on borger.dk.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/calculators/holiday-pay/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Danish holiday pay calculator","url":"https://victorbusk.github.io/apps/calculators/holiday-pay/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many holiday days do you earn in Denmark?","acceptedAnswer":{"@type":"Answer","text":"You earn 2.08 holiday days per month – 25 days (5 weeks) in a full year – whether you work full time or part time."}},
+{"@type":"Question","name":"How much is holiday pay (feriepenge)?","acceptedAnswer":{"@type":"Answer","text":"If you don't get paid during holidays, you get holiday pay of 12.5 % of your pay before the labour market contribution and tax – including fixed supplements, overtime and your own pension contribution."}},
+{"@type":"Question","name":"What is the holiday supplement (ferietillæg)?","acceptedAnswer":{"@type":"Answer","text":"If you're paid during holidays, you get a holiday supplement of 1 % of your total pay from 1 September to 31 August. Your collective agreement may give more."}},
+{"@type":"Question","name":"When must the holiday be taken?","acceptedAnswer":{"@type":"Answer","text":"Holiday earned from 1 September to 31 August must as a rule be taken from 1 September to 31 December the following year. Up to 1 week beyond 4 weeks can be carried over if you and your employer agree in writing before 31 December."}}
+]}</script>
+<style>
+:root{--bg:#f3f8fb;--card:#fff;--text:#13222c;--muted:#5a6c78;--accent:#1677b8;--grad:linear-gradient(135deg,#ffb347,#f0634a);--line:#e0e9ef}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1419;--card:#152029;--text:#e8f1f6;--muted:#97a9b5;--line:#22313b}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.big{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.big .n{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums}
+.pills span{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:170px;text-align:right}
+.seg{display:flex;gap:6px;margin:0 0 6px}.seg button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dates div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.dates div:last-child{border:0}.dates span{min-width:110px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>Holiday pay calculator</h1>
+<p class="lead">How many holiday days have you earned in Denmark, and what are they worth? Under the Danish Holiday Act as described on borger.dk.</p>
+<div class="seg"><button id="bMonth" class="on">Monthly salary – paid holiday</button><button id="bHour">Hourly pay – holiday pay</button></div>
+<div class="big"><div id="lbl">Your holiday supplement</div><div class="n" id="n">–</div><div id="sub"></div><div class="pills"><span id="days"></span><span id="perDay"></span><span id="net"></span></div></div>
+<div class="card">
+<label><span id="payLbl">Monthly salary before tax</span> <input id="pay" type="number" inputmode="numeric" value="35000"></label>
+<label>Your own pension contribution per month <input id="pension" type="number" inputmode="numeric" value="1400"></label>
+<label>Months employed in the holiday year (1 Sep – 31 Aug) <input id="months" type="number" min="0" max="12" value="12" style="max-width:80px"></label>
+<label>Total tax (approx. %) <input id="tax" type="number" min="0" max="60" value="37" style="max-width:80px"></label>
+</div>
+<p class="muted"><small id="explain"></small></p>
+<h2>Your holiday right now</h2><div class="card dates" id="dates"></div>
+<div data-partner="feriepenge.web" hidden></div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><img src="../../assets/icons/nettoloen.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div><b>Nettoløn for iPhone</b><br><span class="muted">Your Danish salary after tax with your municipality's rates – and what a raise really gives you.</span><br><a href="../../apps/nettoloen/" style="display:inline-block;margin-top:6px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700">See the app</a></div></div>
+<h2>Questions and answers</h2>
+<details class="card"><summary><b>How many holiday days do you earn?</b></summary><p class="muted">You earn 2.08 holiday days per month – 25 days (5 weeks) in a full year – whether you work full time or part time. If you start or stop mid-month, you earn about 0.07 days per day.</p></details>
+<details class="card"><summary><b>How much is holiday pay (feriepenge)?</b></summary><p class="muted">If you're not paid during holidays (typically hourly workers), you get holiday pay of 12.5 % of your pay before the labour market contribution and tax – including fixed supplements, overtime and your own pension contribution.</p></details>
+<details class="card"><summary><b>What is the holiday supplement (ferietillæg)?</b></summary><p class="muted">If you're paid during holidays, you get a holiday supplement of 1 % of your total pay in the holiday year from 1 September to 31 August. It's usually paid in May and August – or when you take the holiday. Your collective agreement may give more.</p></details>
+<details class="card"><summary><b>When must the holiday be taken?</b></summary><p class="muted">Holiday earned from 1 September to 31 August must be taken from 1 September to 31 December the following year. Up to 1 week beyond 4 weeks can be carried over to the next period if you agree in writing before 31 December – but you're not entitled to it.</p></details>
+<details class="card"><summary><b>What happens when I change jobs?</b></summary><p class="muted">You request holiday pay from your previous employer in "Se og bestil feriepenge" on borger.dk when you take the holiday – and you tell your new employer that the holiday is unpaid. If you had paid holiday, your previous employer must pay out the earned holiday you haven't taken.</p></details>
+<p class="muted"><small>Source: borger.dk (Feriepengeinfo). A guide – your payslip and collective agreement decide. Amounts after tax are estimates.</small></p>
+<nav id="more-tools"></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);const kr=v=>'DKK '+Math.round(v).toLocaleString('en-GB');let hourly=false;
+function update(){
+  const pay=+$('pay').value||0,pension=+$('pension').value||0,m=Math.max(0,Math.min(12,+$('months').value||0)),tax=(+$('tax').value||0)/100;
+  const days=Math.min(25,Math.round(2.08*m*10)/10);
+  const base=hourly?(pay+pension)*m:pay*m;const amount=hourly?base*0.125:base*0.01;
+  const net=amount*0.92*(1-tax);
+  $('lbl').textContent=hourly?'Your holiday pay':'Your holiday supplement';$('n').textContent=kr(amount);
+  $('sub').textContent=hourly?'before tax – 12.5 % of your pay incl. your own pension contribution':'before tax – 1 % of your pay in the holiday year. During the holiday you get your normal salary.';
+  $('days').textContent=days.toLocaleString('en-GB')+' holiday days';
+  $('perDay').textContent=hourly&&days?kr(amount/days)+' per holiday day':'Day value approx. '+kr(pay/21.67);
+  $('net').textContent='approx. '+kr(net)+' after tax';
+  $('payLbl').textContent=hourly?'Pay per month before tax (average)':'Monthly salary before tax';
+  $('explain').textContent=hourly?'Holiday pay is calculated on pay, fixed supplements, overtime and your own pension contribution – not on allowances or expense reimbursements. The after-tax amount is an estimate using the labour market contribution (8 %) and your tax rate.':'The holiday supplement is at least 1 % of your total pay from 1 September to 31 August. Many collective agreements give more, e.g. 1.5 % or a 6th holiday week.';
+  const now=new Date();const y=now.getMonth()>=8?now.getFullYear():now.getFullYear()-1;const start=new Date(y,8,1);
+  const monthsSoFar=Math.min(12,(now.getFullYear()-y)*12+now.getMonth()-8+now.getDate()/30);
+  $('dates').innerHTML=[[start,`The holiday year started – since then you've earned about ${Math.min(25,2.08*monthsSoFar).toLocaleString('en-GB',{maximumFractionDigits:1})} days`],
+   [new Date(y+1,4,1),'Main holiday: 3 weeks in a row can be taken from 1 May to 30 September'],
+   [new Date(y+1,7,31),'The holiday year ends – you have earned up to 25 days'],
+   [new Date(y+1,11,31),'Last day to take holiday from this holiday year – and the deadline for a written agreement to carry over holiday beyond 4 weeks']]
+   .map(([d,t])=>`<div><span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>${t}</div>`).join('');
+}
+$('bMonth').onclick=()=>{hourly=false;$('bMonth').className='on';$('bHour').className='';update()};
+$('bHour').onclick=()=>{hourly=true;$('bHour').className='on';$('bMonth').className='';update()};
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));update();
+</script>
+<script src="../../assets/site.js" defer></script>
+</body></html>

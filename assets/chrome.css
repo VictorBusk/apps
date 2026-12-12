@@ -49,3 +49,9 @@ details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .nf-legal{margin-top:24px;font-size:13px}
 /* Keyboard focus */
 :focus-visible{outline:3px solid color-mix(in srgb,var(--nf-accent) 70%,transparent);outline-offset:3px;border-radius:6px}
+/* Language switch and compact nav on small screens */
+.nf-nav nav{align-items:center}
+.nf-lang{display:inline-flex;border:1px solid var(--nf-line);border-radius:999px;overflow:hidden;font-size:13px;font-weight:700}
+.nf-lang a{padding:5px 10px;text-decoration:none!important;color:var(--nf-muted)!important}.nf-lang a.on{background:var(--nf-chip);color:var(--nf-accent)!important}
+@media (max-width:560px){.nf-nav nav a.nf-hide{display:none}}
+.nf-legal a{color:inherit}

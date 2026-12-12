@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SU income limit 2027 – how much can you earn on SU? | Fribeløb calculator</title>
+<meta name="description" content="Free SU income limit (fribeløb) calculator for 2026 and 2027: see how much you can earn next to the Danish student grant, and what you'd have to pay back if you earn too much. Rates from su.dk.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/calculators/su-income-limit/">
+<meta property="og:title" content="SU income limit 2027 – how much can you earn on SU? | Fribeløb calculator">
+<meta property="og:description" content="See how much you can earn next to the Danish student grant (SU) in 2026 and 2027 – rates from su.dk.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/calculators/su-income-limit/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SU income limit calculator","url":"https://victorbusk.github.io/apps/calculators/su-income-limit/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much can you earn on SU in 2027?","acceptedAnswer":{"@type":"Answer","text":"With SU all 12 months, the income limit is DKK 21,351 per month after the labour market contribution in 2027 – DKK 256,212 for the whole year. It rises by DKK 35,119 per child under 18."}},
+{"@type":"Question","name":"What happens if you earn too much next to SU?","acceptedAnswer":{"@type":"Answer","text":"You pay SU back krone for krone for what you earned above the limit – at most the SU you received – plus a 7 % surcharge. SU works this out after the year from your tax information."}},
+{"@type":"Question","name":"Can I opt out of SU to earn more?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later."}},
+{"@type":"Question","name":"Is the income limit before or after tax?","acceptedAnswer":{"@type":"Answer","text":"It is counted on your income after the labour market contribution but before tax. The calculator converts your pay before tax for you."}}
+]}</script>
+<style>
+:root{--bg:#f5f4fb;--card:#fff;--text:#1b1830;--muted:#625e78;--accent:#6650e0;--grad:linear-gradient(135deg,#8062fa,#384ccc);--bad:linear-gradient(135deg,#f2734d,#c73359);--line:#e4e1f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0d1a;--card:#1a1728;--text:#eeecf8;--muted:#a19cbd;--line:#2a2640}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.big{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.big.over{background:var(--bad)}.big .n{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums}
+.pills span{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:150px;text-align:right}
+.app{display:flex;gap:14px;align-items:center}.app a{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>How much can you earn on SU?</h1>
+<p class="lead">Free income limit (fribeløb) calculator for Danish higher education students – with su.dk's rates for 2026 and 2027.</p>
+<div class="big" id="box"><div id="lbl">You can still earn</div><div class="n" id="n">–</div><div id="sub">in pay before tax this year</div><div class="pills"><span id="fb"></span><span id="cnt"></span></div><div id="rep" style="font-weight:700;margin-top:6px"></div></div>
+<div class="card">
+<label>Year <select id="year"></select></label>
+<label>Your SU per month <input id="su" type="number" inputmode="numeric"></label>
+<label>Pay per month before tax <input id="pay" type="number" inputmode="numeric" value="12000"></label>
+<label>Months with SU <input id="months" type="number" min="0" max="12" value="12" style="max-width:80px"></label>
+<label>Children under 18 <input id="kids" type="number" min="0" max="8" value="0" style="max-width:80px"></label>
+<label>Other income this year <input id="other" type="number" value="0"></label>
+</div>
+<p class="muted"><small>The rest of the year counts as months with SU opted out. The limit is after the labour market contribution (8 %), so the calculator converts your pay. If your income is too high, you pay the difference back krone for krone (at most the SU you received) plus a 7 % surcharge – before any discount. SU's own calculation decides.</small></p>
+<div class="card app"><img src="../../assets/icons/fribeloeb.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div><b>Fribeløb for iPhone</b><br><span class="muted">Plan month by month around holidays and exams – and get a reminder before the opt-out deadline.</span><br><a href="../../apps/fribeloeb/">See the app</a></div></div>
+<h2>Rates</h2><p class="muted" id="rates"></p>
+<p class="muted"><small>Source: su.dk. A guide – not advice. · <a href="../../apps/fribeloeb/">About the app</a> · <a href="../../fribeloeb/privacy.html">Privacy</a></small></p>
+<div data-partner="fribeloeb.student" hidden></div>
+<h2>Questions and answers</h2>
+<details class="card"><summary><b>How much can you earn on SU in 2027?</b></summary><p class="muted">With SU all 12 months, the income limit is DKK 21,351 per month after the labour market contribution in 2027 – DKK 256,212 for the whole year. It rises by DKK 35,119 per child under 18.</p></details>
+<details class="card"><summary><b>What happens if you earn too much next to SU?</b></summary><p class="muted">You pay SU back krone for krone for what you earned above the limit – at most the SU you received – plus a 7 % surcharge. SU works this out after the year from your tax information.</p></details>
+<details class="card"><summary><b>Can I opt out of SU to earn more?</b></summary><p class="muted">Yes. If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later.</p></details>
+<details class="card"><summary><b>Is the income limit before or after tax?</b></summary><p class="muted">It is counted on your income after the labour market contribution but before tax. The calculator converts your pay before tax for you.</p></details>
+<nav id="more-tools"></nav>
+</main>
+<script>
+const kr=v=>'DKK '+Math.round(v).toLocaleString('en-GB');const $=id=>document.getElementById(id);let S;
+function calc(y,su,pay,months,kids,other){const r=S.years[y];const fb=months*r.laveste+(12-months)*r.mellemste+kids*r.perBarn;
+const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende)rep*=1.07}
+return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep}}
+function update(){const y=$('year').value,m=Math.max(0,Math.min(12,+$('months').value||0));
+const x=calc(y,+$('su').value||0,+$('pay').value||0,m,+$('kids').value||0,+$('other').value||0);const over=x.room<0;
+$('box').className='big'+(over?' over':'');$('lbl').textContent=over?'Over your income limit by':'You can still earn';
+$('n').textContent=kr(Math.abs(x.roomPay));$('sub').textContent=over?'in pay before tax this year':'in pay before tax this year – without paying SU back';
+$('fb').textContent='Limit '+kr(x.fb);$('cnt').textContent='Counted '+kr(x.inc);$('rep').textContent=over?`You'll probably have to pay back about ${kr(x.rep)} of your SU (before any discount).`:'';
+const r=S.years[y];$('rates').textContent=`${y}: income limit per month with SU ${kr(r.laveste)}, with SU opted out ${kr(r.mellemste)}, without SU entitlement ${kr(r.hoejeste)}. SU living away from home ${kr(r.udeboende)} per month. Per child under 18: +${kr(r.perBarn)} a year.`}
+fetch('../../fribeloeb/su.json').then(r=>r.json()).then(s=>{S=s;const ys=Object.keys(s.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+const now=new Date();const want=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];
+$('su').value=s.years[$('year').value].udeboende;document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
+</script><script src="../../assets/site.js" defer></script>
+</body></html>
