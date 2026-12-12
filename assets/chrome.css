@@ -1,0 +1,49 @@
+/* Nyfjord chrome for subpages (loaded by site.js): header, footer, feedback card, calculator links and small polish.
+   Everything is prefixed nf- so it doesn't clash with each page's own styles. Colours follow the homepage. */
+:root{--nf-bg:#f5f7fa;--nf-card:#fff;--nf-text:#0c1d30;--nf-muted:#5d6b7c;--nf-line:#e2e7ee;--nf-accent:#1f5fa6;--nf-chip:#eaf2fb}
+@media (prefers-color-scheme:dark){:root{--nf-bg:#070d15;--nf-card:#101a26;--nf-text:#eaf1f8;--nf-muted:#93a3b5;--nf-line:#1d2a3a;--nf-accent:#7cb6f0;--nf-chip:#132538}}
+.nf-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nf-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--nf-bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--nf-line);font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+.nf-nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nf-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:var(--nf-text)!important;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.nf-ny{font-weight:500;opacity:.7}
+.nf-nav nav{display:flex;gap:20px}.nf-nav nav a{color:var(--nf-muted)!important;text-decoration:none!important;font-weight:600;font-size:15px}.nf-nav nav a:hover{color:var(--nf-text)!important}
+body{margin:0}
+body>main,body>h1:first-of-type{scroll-margin-top:70px}
+/* Calm, consistent links and FAQs inside the page content */
+main p a:not([class]):not([style]),main li a:not([class]):not([style]),main small a:not([class]):not([style]),details a:not([class]){color:var(--accent,var(--nf-accent));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+main p a:not([class]):not([style]):hover,main li a:not([class]):not([style]):hover{text-decoration-color:currentColor}
+details{transition:background .15s}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);opacity:.5;transition:transform .2s}
+details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+/* More calculators */
+#more-tools h2{margin-top:34px}
+.nf-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.nf-tool{display:flex;align-items:center;gap:12px;background:var(--card,var(--nf-card));border:1px solid var(--line,var(--nf-line));border-radius:16px;padding:12px 14px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.nf-tool:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--nf-accent) 40%,var(--nf-line))}
+.nf-tool b{display:block;font-size:15px}.nf-tool small{display:block;color:var(--muted,var(--nf-muted));font-size:13px}
+.nf-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.nf-salary .nf-ic{background:linear-gradient(135deg,#1a9e75,#0c5c7a)}.nf-holiday .nf-ic{background:linear-gradient(135deg,#ffb347,#f0634a)}
+.nf-su .nf-ic{background:linear-gradient(135deg,#8062fa,#384ccc)}.nf-baby .nf-ic{background:linear-gradient(135deg,#ff8c7a,#b84d9e)}
+.nf-pack .nf-ic{background:linear-gradient(135deg,#40d99e,#148cb3)}
+/* Feedback card */
+.nf-feedback{display:flex;align-items:center;gap:14px;margin:28px 0 8px;padding:16px 18px;border-radius:18px;background:var(--card,var(--nf-card));border:1px solid var(--line,var(--nf-line))}
+.nf-feedback .nf-ic{background:var(--nf-chip);color:var(--nf-accent)}
+.nf-feedback div{flex:1}.nf-feedback b{display:block}.nf-feedback small{display:block;color:var(--muted,var(--nf-muted));font-size:13.5px;line-height:1.4}
+.nf-btn{flex:none;display:inline-block;padding:10px 16px;border-radius:999px;background:var(--nf-accent);color:#fff!important;font-weight:700;font-size:14px;text-decoration:none!important}
+@media (prefers-color-scheme:dark){.nf-btn{color:#06121f!important}}
+@media (max-width:520px){.nf-feedback{flex-wrap:wrap}.nf-feedback .nf-btn{width:100%;text-align:center}}
+/* Partner boxes */
+.nf-partners{margin:14px 0}.nf-partners-h{font-size:13px;font-weight:700;color:var(--muted,var(--nf-muted));margin:0 0 6px;display:flex;justify-content:space-between}
+.nf-partner{display:block;background:var(--card,var(--nf-card));border:1px solid var(--line,var(--nf-line));border-radius:14px;padding:12px 14px;margin:6px 0;color:inherit;text-decoration:none}
+.nf-partner b{display:block}.nf-partner small{color:var(--muted,var(--nf-muted))}
+/* Footer */
+.nf-footer{margin-top:48px;padding:36px 0 40px;border-top:1px solid var(--nf-line);background:var(--nf-bg);color:var(--nf-muted);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+.nf-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+@media (max-width:700px){.nf-cols{grid-template-columns:1fr 1fr}.nf-cols>div:first-child{grid-column:1/-1}}
+.nf-footer h4{color:var(--nf-text);margin:0 0 8px;font-size:14px}
+.nf-footer .nf-cols a:not(.nf-brand){display:block;color:var(--nf-muted);text-decoration:none;margin:4px 0}.nf-footer .nf-cols a:not(.nf-brand):hover{color:var(--nf-text)}
+.nf-footer p{margin:10px 0 0;max-width:280px}
+.nf-legal{margin-top:24px;font-size:13px}
