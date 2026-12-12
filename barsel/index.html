@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barselsberegner 2027 – fordel barslen og se datoerne | Barselsplan</title>
+<meta name="description" content="Gratis barselsberegner: fordel de 2 × 24 ugers barsel mellem mor og far/medmor, se øremærkede uger, frister for besked til arbejdsgiveren og barselsdagpenge (max 5.195 kr. om ugen i 2027). Regler fra borger.dk.">
+<style>
+:root{--bg:#fbf4f5;--card:#fff;--text:#2a1820;--muted:#76606a;--accent:#d95c7a;--grad:linear-gradient(135deg,#ff8c7a,#b84d9e);--mor:#ec5c78;--far:#6666dc;--line:#efe0e4}
+@media (prefers-color-scheme:dark){:root{--bg:#140d11;--card:#21171c;--text:#f6ecef;--muted:#b8a2ab;--line:#3a2a31}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.big{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.big .n{font-size:42px;font-weight:800}
+.tl{margin-top:14px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row b{width:92px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;flex:1;height:22px}.bar{position:absolute;top:0;height:22px;border-radius:6px;background:#fff;color:var(--mor);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bar.light{opacity:.55}.row.far .bar{color:var(--far)}.yr{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed rgba(255,255,255,.7)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:170px;text-align:right}
+.dates div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.dates div:last-child{border:0}.dates span{min-width:86px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.warn{background:#fff3e6;color:#8a4b00;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}@media (prefers-color-scheme:dark){.warn{background:#3a2a12;color:#ffcf8a}}
+.app{display:flex;gap:14px;align-items:center}.app a{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>Barselsberegner</h1>
+<p class="lead">Fordel jeres barsel, se de øremærkede uger og få alle frister – efter borger.dk's regler for lønmodtagere med børn født fra 2. august 2022.</p>
+<div class="big"><div class="n" id="n">–</div><div>hjemme med en forælder, før I begge er tilbage på arbejde</div><div class="tl" id="tl"></div></div>
+<div id="warn"></div>
+<div class="card">
+<label>Termin <input id="due" type="date"></label>
+<label>Orlov før fødslen (uger) <input id="before" type="number" min="0" max="4" value="4" style="max-width:80px"></label>
+<label>Far/medmor giver mor (uger, minus = omvendt) <input id="move" type="number" min="-13" max="13" value="0" style="max-width:80px"></label>
+<label>Far/medmor starter (uge efter fødslen, tom = når mor går tilbage) <input id="start" type="number" min="2" max="70" placeholder="auto" style="max-width:90px"></label>
+<label>Månedsløn mor før skat <input id="payM" type="number" inputmode="numeric" value="36000"></label>
+<label>Månedsløn far/medmor før skat <input id="payF" type="number" inputmode="numeric" value="40000"></label>
+</div>
+<div class="card"><b>Barselsdagpenge pr. uge før skat</b><div id="benefit" class="muted"></div></div>
+<h2>Vigtige datoer</h2><div class="card dates" id="dates"></div>
+<div class="card app"><div style="font-size:42px">👶</div><div><b>Barselsplan til iPhone</b><br><span class="muted">Se hvad barslen koster efter skat måned for måned, gem uger til senere og læg hele planen i kalenderen.</span><br><a href="https://apps.apple.com/dk/search?term=Barselsplan">Hent i App Store</a></div></div>
+<h2>Sådan er reglerne</h2>
+<p class="muted">Hver forælder har 24 ugers barsel med barselsdagpenge efter fødslen, og mor har desuden 4 uger før termin. 11 uger er jeres egne (2 omkring fødslen + 9 øremærkede), resten – op til 13 uger – kan overdrages til den anden. De 9 øremærkede uger skal holdes inden barnets 1-årsdag. Op til 5 uger kan gemmes til senere uden aftale med arbejdsgiveren og bruges, indtil barnet fylder 9. Soloforældre kan søge 22 ekstra uger.</p>
+<p class="muted"><small>Kilde: borger.dk. Vejledende – ikke rådgivning; Udbetaling Danmark afgør jeres orlov og dagpenge. · <a href="info.html">Om appen</a> · <a href="privacy.html">Privatliv</a></small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.';let R;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};const fmt=d=>d.toLocaleDateString('da-DK',{day:'numeric',month:'short',year:'numeric'});
+function benefit(pay,y){const r=R.years[y]||R.years[Object.keys(R.years).sort().pop()];return Math.min(37*Math.min(pay*12/52/37,r.maxHour),r.maxWeek)}
+function update(){
+  const due=new Date($('due').value||Date.now());const before=Math.max(0,Math.min(4,+$('before').value||0));const move=Math.max(-13,Math.min(13,+$('move').value||0));
+  const mor=24+move, far=24-move;const farMain=far-2;const start=$('start').value?Math.max(2,+$('start').value):mor;
+  const last=Math.max(mor,start+farMain);$('n').textContent=last+' uger';
+  const lo=-before,hi=Math.max(last,52)+2,pct=w=>((w-lo)/(hi-lo)*100)+'%',wid=n=>(n/(hi-lo)*100)+'%';
+  const bar=(s,n,light)=>`<div class="bar${light?' light':''}" style="left:${pct(s)};width:${wid(n)}">${n>=5?n:''}</div>`;
+  $('tl').innerHTML=`<div class="row"><b>Mor</b><div class="track">${before?bar(-before,before,1):''}${bar(0,mor)}<div class="yr" style="left:${pct(52)}"></div></div></div>
+  <div class="row far"><b>Far/medmor</b><div class="track">${bar(0,2,1)}${bar(start,farMain)}<div class="yr" style="left:${pct(52)}"></div></div></div>`;
+  let w=[];if(start+9>52)w.push(`Far/medmor mister ${Math.min(9,start+9-52)} øremærkede uger – de 9 egne uger skal holdes inden 1-årsdagen.`);
+  if(start>mor)w.push(`${start-mor} uger, hvor ingen af jer er hjemme.`);if(start<mor)w.push(`I er begge hjemme samtidig i ${Math.min(mor,start+farMain)-start} uger – det bruger uger fra jer begge.`);
+  if(mor>52)w.push('Mors orlov rækker ud over 1-årsdagen – det kræver en aftale med arbejdsgiveren.');
+  $('warn').innerHTML=w.map(x=>`<div class="warn">${x}</div>`).join('');
+  const y=String(due.getFullYear());$('benefit').textContent=`Mor ${kr(benefit(+$('payM').value||0,y))} · Far/medmor ${kr(benefit(+$('payF').value||0,y))} (max ${kr((R.years[y]||{}).maxWeek||R.years[Object.keys(R.years).sort().pop()].maxWeek)} i ${y})`;
+  const m3=new Date(due);m3.setMonth(m3.getMonth()-3);const wk=n=>addDays(due,n*7);
+  const d=[[m3,'Mor giver arbejdet besked om termin og orlov før fødslen'],[addDays(due,-28),'Far/medmor giver arbejdet besked om orlov i de første 10 uger']];
+  if(before)d.push([addDays(due,-7*before),`Mors barsel starter (${before} uger før termin)`]);
+  d.push([due,'Termin – begge forældres første 2 uger'],[wk(6),'Senest nu: fortæl arbejdet om resten af orloven'],[wk(mor),'Mor tilbage på arbejde'],[wk(start),`Far/medmors barsel starter (${farMain} uger)`],[wk(start+farMain),'Far/medmor tilbage på arbejde'],[wk(52),'1-årsdag – de 9 øremærkede uger skal være holdt']);
+  d.sort((a,b)=>a[0]-b[0]);$('dates').innerHTML=d.map(([t,x])=>`<div><span>${fmt(t)}</span>${x}</div>`).join('');
+}
+fetch('barsel.json').then(r=>r.json()).then(r=>{R=r;const d=new Date();d.setDate(d.getDate()+120);$('due').value=d.toISOString().slice(0,10);
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));update()});
+</script></body></html>

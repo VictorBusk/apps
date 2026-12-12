@@ -1,0 +1,8 @@
+{
+  "updated": "2026-12-12",
+  "note": "Barselsdagpenge og regler fra borger.dk (børn født 2. august 2022 eller senere). Skat er et skøn med landsgennemsnittets kommuneskat.",
+  "years": {
+    "2026": { "maxWeek": 5085, "maxHour": 137.43, "amBidrag": 8.0, "personfradrag": 54100, "bundskat": 12.01, "kommuneskat": 25.1, "beskaeftigelsesfradrag": 12.75, "beskaeftigelsesfradragMax": 63300 },
+    "2027": { "maxWeek": 5195, "maxHour": 140.41, "amBidrag": 8.0, "personfradrag": 55700, "bundskat": 12.01, "kommuneskat": 25.1, "beskaeftigelsesfradrag": 12.75, "beskaeftigelsesfradragMax": 65200 }
+  }
+}
