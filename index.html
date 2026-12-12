@@ -4,7 +4,13 @@
 <meta name="description" content="Nyfjord makes small, honest apps and free calculators: Danish salary after tax, SU, parental leave, packing lists and trip planning. No account, no tracking, pay once.">
 <link rel="canonical" href="https://nyfjord.com/">
 <link rel="icon" href="assets/nyfjord-mark.svg" type="image/svg+xml">
-<meta property="og:title" content="Nyfjord – small, useful apps from Denmark"><meta property="og:description" content="Small, honest apps and free calculators. No account, no tracking, pay once."><meta property="og:url" content="https://nyfjord.com/"><meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070d15" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="assets/shots/trippilot-2plan.webp" fetchpriority="high">
+<meta property="og:title" content="Nyfjord – small, useful apps from Denmark"><meta property="og:description" content="Small, honest apps and free calculators. No account, no tracking, pay once."><meta property="og:url" content="https://nyfjord.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://nyfjord.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Nyfjord"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nyfjord","url":"https://nyfjord.com/","logo":"https://nyfjord.com/assets/nyfjord-mark.svg","email":"contact.nyfjord@gmail.com","address":{"@type":"PostalAddress","addressCountry":"DK"}}</script>
 <style>
 :root{--bg:#f5f7fa;--bg2:#eef2f7;--card:#fff;--text:#0c1d30;--muted:#5d6b7c;--line:#e2e7ee;--accent:#1f5fa6;--accent2:#3b82c4;--chip:#eaf2fb;--ok:#127a3b;--okbg:#e3f6ea;--shadow:0 24px 60px -28px rgba(12,29,48,.35)}
@@ -111,7 +117,18 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:24px}
 footer h4{color:var(--text);margin:0 0 10px;font-size:14px}footer .cols a:not(.brand){display:block;text-decoration:none;margin:5px 0}footer .cols a:not(.brand):hover{color:var(--text)}
 footer p{max-width:280px}
 .legal{margin-top:28px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Accessibility and motion */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent2) 70%,transparent);outline-offset:3px;border-radius:8px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.phones .phone{animation:float 7s ease-in-out infinite}
+.phones .p2{animation-delay:-2s}.phones .p3{animation-delay:-4s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.phones .phone{animation:none}.btn,.tool,.app{transition:none}}
 </style></head><body>
+<a class="skip" href="#apps">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -134,7 +151,7 @@ footer p{max-width:280px}
   <nav><a href="#apps">Apps</a><a href="#tools" class="hide">Calculators</a><a href="#how" class="hide">How we work</a><a href="#contact" class="pill">Contact</a></nav>
 </div></header>
 
-<main>
+<main id="main">
 <div class="hero">
   <div class="wrap grid">
     <div>
@@ -144,9 +161,9 @@ footer p{max-width:280px}
       <div class="cta"><a class="btn primary" href="#apps">Explore the apps <svg class="i"><use href="#arrow"/></svg></a><a class="btn ghost" href="#tools">Free calculators</a></div>
     </div>
     <div class="phones" aria-hidden="true">
-      <div class="phone p2"><img src="assets/shots/nettoloen-1salary.jpg" alt=""></div>
-      <div class="phone p3"><img src="assets/shots/packed-1home.jpg" alt=""></div>
-      <div class="phone p1"><img src="assets/shots/trippilot-2plan.jpg" alt=""></div>
+      <div class="phone p2"><img src="assets/shots/nettoloen-1salary.webp" alt="" width="560" height="1217"></div>
+      <div class="phone p3"><img src="assets/shots/packed-1home.webp" alt="" width="560" height="1217"></div>
+      <div class="phone p1"><img src="assets/shots/trippilot-2plan.webp" alt="" width="560" height="1217" fetchpriority="high"></div>
     </div>
   </div>
   <svg class="fjord" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -168,9 +185,9 @@ footer p{max-width:280px}
   <div class="head"><div class="kicker">Apps</div><h2>One job each, done well</h2><p>The core of every app is free. A one-time Pro unlock adds the extras – and you can preview every Pro feature with your own numbers before you buy.</p></div>
 
   <div class="show">
-    <div class="shot g-packed"><div class="phone"><img src="assets/shots/packed-1home.jpg" alt="Packed showing trips with packing progress" loading="lazy"></div></div>
+    <div class="shot g-packed"><div class="phone"><img src="assets/shots/packed-1home.webp" alt="Packed showing trips with packing progress" width="560" height="1217" loading="lazy" decoding="async"></div></div>
     <div class="info">
-      <div class="title"><img src="assets/icons/packed.png" alt=""><div><h3>Packed</h3><div class="tag">Smart packing lists · iPhone</div></div></div>
+      <div class="title"><img src="assets/icons/packed.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>Packed</h3><div class="tag">Smart packing lists · iPhone</div></div></div>
       <p class="desc">Tell it where you're going, for how long and what the weather is like – and get a complete packing list in seconds.</p>
       <ul class="feat">
         <li><svg class="i"><use href="#check"/></svg>Lists tailored to city, beach, ski, hiking, festival or work trips</li>
@@ -182,9 +199,9 @@ footer p{max-width:280px}
   </div>
 
   <div class="show">
-    <div class="shot g-trip"><div class="phone"><img src="assets/shots/trippilot-1trips.jpg" alt="TripPilot trip overview" loading="lazy"></div></div>
+    <div class="shot g-trip"><div class="phone"><img src="assets/shots/trippilot-1trips.webp" alt="TripPilot trip overview" width="560" height="1217" loading="lazy" decoding="async"></div></div>
     <div class="info">
-      <div class="title"><img src="assets/icons/trippilot.png" alt=""><div><h3>TripPilot</h3><div class="tag">Travel planner · iPhone</div></div></div>
+      <div class="title"><img src="assets/icons/trippilot.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>TripPilot</h3><div class="tag">Travel planner · iPhone</div></div></div>
       <p class="desc">Your whole trip in one place – from the first idea to the photos afterwards.</p>
       <ul class="feat">
         <li><svg class="i"><use href="#check"/></svg>Route and day-by-day plan on a map, with weather</li>
@@ -196,9 +213,9 @@ footer p{max-width:280px}
   </div>
 
   <div class="show">
-    <div class="shot g-netto"><div class="phone"><img src="assets/shots/nettoloen-1salary.jpg" alt="Nettoløn salary after tax" loading="lazy"></div></div>
+    <div class="shot g-netto"><div class="phone"><img src="assets/shots/nettoloen-1salary.webp" alt="Nettoløn salary after tax" width="560" height="1217" loading="lazy" decoding="async"></div></div>
     <div class="info">
-      <div class="title"><img src="assets/icons/nettoloen.png" alt=""><div><h3>Nettoløn</h3><div class="tag">Danish salary after tax · iPhone</div></div></div>
+      <div class="title"><img src="assets/icons/nettoloen.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>Nettoløn</h3><div class="tag">Danish salary after tax · iPhone</div></div></div>
       <p class="desc">See what you'll actually be paid – with your own municipality's tax and the 2026 and 2027 rules.</p>
       <ul class="feat">
         <li><svg class="i"><use href="#check"/></svg>Take-home pay and where every krone goes</li>
@@ -210,9 +227,9 @@ footer p{max-width:280px}
   </div>
 
   <div class="show">
-    <div class="shot g-barsel"><div class="phone"><img src="assets/shots/barsel-1plan.jpg" alt="Barselsplan leave timeline" loading="lazy"></div></div>
+    <div class="shot g-barsel"><div class="phone"><img src="assets/shots/barsel-1plan.webp" alt="Barselsplan leave timeline" width="560" height="1217" loading="lazy" decoding="async"></div></div>
     <div class="info">
-      <div class="title"><img src="assets/icons/barsel.png" alt=""><div><h3>Barselsplan</h3><div class="tag">Danish parental leave · iPhone</div></div></div>
+      <div class="title"><img src="assets/icons/barsel.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>Barselsplan</h3><div class="tag">Danish parental leave · iPhone</div></div></div>
       <p class="desc">Plan your leave together: who takes which weeks, every deadline – and what the leave will cost.</p>
       <ul class="feat">
         <li><svg class="i"><use href="#check"/></svg>Both parents on one timeline, with the earmarked weeks handled</li>
@@ -224,9 +241,9 @@ footer p{max-width:280px}
   </div>
 
   <div class="show">
-    <div class="shot g-fri"><div class="phone"><img src="assets/shots/fribeloeb-1quick.jpg" alt="Fribeløb remaining income" loading="lazy"></div></div>
+    <div class="shot g-fri"><div class="phone"><img src="assets/shots/fribeloeb-1quick.webp" alt="Fribeløb remaining income" width="560" height="1217" loading="lazy" decoding="async"></div></div>
     <div class="info">
-      <div class="title"><img src="assets/icons/fribeloeb.png" alt=""><div><h3>Fribeløb</h3><div class="tag">SU income limit · iPhone</div></div></div>
+      <div class="title"><img src="assets/icons/fribeloeb.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><div><h3>Fribeløb</h3><div class="tag">SU income limit · iPhone</div></div></div>
       <p class="desc">For Danish students: how much more you can earn next to your SU before you have to pay any back.</p>
       <ul class="feat">
         <li><svg class="i"><use href="#check"/></svg>Your yearly limit from the official SU rates</li>
@@ -291,4 +308,11 @@ footer p{max-width:280px}
   </div>
   <div class="legal"><span>© 2026 Nyfjord · Denmark</span><span>No cookies. No tracking.</span></div>
 </div></footer>
+<script>
+// Fade sections in as they scroll into view (skipped when the visitor prefers reduced motion).
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.head, .show, .tool, .value, .faq, .contact, .stat').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+</script>
 </body></html>

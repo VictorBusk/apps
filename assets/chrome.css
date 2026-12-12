@@ -47,3 +47,5 @@ details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .nf-footer .nf-cols a:not(.nf-brand){display:block;color:var(--nf-muted);text-decoration:none;margin:4px 0}.nf-footer .nf-cols a:not(.nf-brand):hover{color:var(--nf-text)}
 .nf-footer p{margin:10px 0 0;max-width:280px}
 .nf-legal{margin-top:24px;font-size:13px}
+/* Keyboard focus */
+:focus-visible{outline:3px solid color-mix(in srgb,var(--nf-accent) 70%,transparent);outline-offset:3px;border-radius:6px}
