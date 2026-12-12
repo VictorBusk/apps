@@ -24,4 +24,11 @@
   const nav = document.getElementById('more-tools');
   if (nav) nav.innerHTML = '<h2>Flere gratis beregnere</h2><div class="mt">' + tools.filter(t => !location.pathname.includes('/' + t[0]))
     .map(t => `<a href="${base}${t[0]}">${t[1]} ${t[2]}</a>`).join('') + '</div>';
+  // Feedback by email (the visitor's own mail app – nothing is collected by the page).
+  const fb = document.createElement('p');
+  fb.className = 'muted';
+  const subject = encodeURIComponent('[Feedback] Web ' + (document.title.split(/ [–|] /)[0] || location.pathname));
+  const da = document.documentElement.lang.startsWith('da');
+  fb.innerHTML = `<small>✉️ <a href="mailto:contact.nyfjord+feedback@gmail.com?subject=${subject}">${da ? 'Idéer eller fejl? Skriv til os' : 'Ideas or problems? Write to us'}</a></small>`;
+  (nav || document.querySelector('main') || document.body).appendChild(fb);
 })();
