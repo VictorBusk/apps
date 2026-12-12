@@ -41,7 +41,7 @@ details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .nf-partner b{display:block}.nf-partner small{color:var(--muted,var(--nf-muted))}
 /* Footer */
 .nf-footer{margin-top:48px;padding:36px 0 40px;border-top:1px solid var(--nf-line);background:var(--nf-bg);color:var(--nf-muted);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
-.nf-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.nf-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:24px}
 @media (max-width:700px){.nf-cols{grid-template-columns:1fr 1fr}.nf-cols>div:first-child{grid-column:1/-1}}
 .nf-footer h4{color:var(--nf-text);margin:0 0 8px;font-size:14px}
 .nf-footer .nf-cols a:not(.nf-brand){display:block;color:var(--nf-muted);text-decoration:none;margin:4px 0}.nf-footer .nf-cols a:not(.nf-brand):hover{color:var(--nf-text)}

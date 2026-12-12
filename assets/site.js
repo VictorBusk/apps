@@ -3,6 +3,8 @@
 // and the feedback card. Usage: <script src="../assets/site.js" defer></script>, optional <div data-partner="placement"
 // hidden></div> and <nav id="more-tools"></nav>. The homepage has its own header and footer and doesn't load this.
 (function () {
+  const CVR = null; // set by scripts/switch_domain.py --cvr
+
   const base = (document.currentScript || document.querySelector('script[src*="assets/site.js"]')).src.replace(/assets\/site\.js.*$/, '');
   const da = document.documentElement.lang.startsWith('da');
   const L = (d, e) => (da ? d : e);
@@ -27,8 +29,8 @@
   const header = document.createElement('header');
   header.className = 'nf-top';
   header.innerHTML = `<div class="nf-wrap nf-nav">
-    <a class="nf-brand" href="${base}"><img src="${base}assets/nyfjord-mark.svg" alt="" width="28" height="28"><span><span class="nf-ny">ny</span>fjord</span></a>
-    <nav><a href="${base}#apps">Apps</a><a href="${base}beregnere/">${L('Beregnere', 'Calculators')}</a></nav></div>`;
+    <a class="nf-brand" href="${base}${da ? 'da/' : ''}"><img src="${base}assets/nyfjord-mark.svg" alt="" width="28" height="28"><span><span class="nf-ny">ny</span>fjord</span></a>
+    <nav><a href="${base}${da ? 'da/' : ''}#apps">Apps</a><a href="${base}guide/">${L('Guider', 'Guides')}</a><a href="${base}beregnere/">${L('Beregnere', 'Calculators')}</a></nav></div>`;
   document.body.prepend(header);
 
   // Partner boxes
@@ -67,9 +69,10 @@
   footer.innerHTML = `<div class="nf-wrap nf-cols">
     <div><a class="nf-brand" href="${base}"><img src="${base}assets/nyfjord-mark.svg" alt="" width="22" height="22"><span><span class="nf-ny">ny</span>fjord</span></a>
       <p>${L('Små, ærlige apps og gratis beregnere fra Danmark.', 'Small, honest apps and free calculators from Denmark.')}</p></div>
-    <div><h4>Apps</h4><a href="${base}packed/">Packed</a><a href="${base}nettoloen/">Nettoløn</a><a href="${base}fribeloeb/info.html">Fribeløb</a><a href="${base}barsel/info.html">Barselsplan</a><a href="${base}trippilot/">TripPilot</a></div>
+    <div><h4>Apps</h4><a href="${base}packed/app.html">Packed</a><a href="${base}trippilot/">TripPilot</a><a href="${base}nettoloen/app.html">Nettoløn</a><a href="${base}barsel/info.html">Barselsplan</a><a href="${base}fribeloeb/info.html">Fribeløb</a></div>
     <div><h4>${L('Beregnere', 'Calculators')}</h4>${tools.map(t => `<a href="${base}${t[0]}">${t[2]}</a>`).join('')}</div>
-    <div><h4>Nyfjord</h4><a href="${base}#how">${L('Sådan arbejder vi', 'How we work')}</a><a href="mailto:contact.nyfjord@gmail.com">${L('Kontakt', 'Contact')}</a></div>
-  </div><div class="nf-wrap nf-legal">© 2026 Nyfjord · ${L('Danmark', 'Denmark')}</div>`;
+    <div><h4>${L('Guider', 'Guides')}</h4><a href="${base}guide/barsel-2027/">Barsel 2027</a><a href="${base}guide/loen-efter-skat-2027/">Løn efter skat 2027</a><a href="${base}guide/su-fribeloeb-2027/">SU-fribeløb 2027</a><a href="${base}guide/feriepenge/">Feriepenge</a></div>
+    <div><h4>Nyfjord</h4><a href="${base}${da ? 'da/' : ''}#how">${L('Sådan arbejder vi', 'How we work')}</a><a href="${base}press/">${L('Presse', 'Press')}</a><a href="mailto:contact.nyfjord@gmail.com">${L('Kontakt', 'Contact')}</a></div>
+  </div><div class="nf-wrap nf-legal">© 2026 Nyfjord · ${L('Danmark', 'Denmark')}${CVR ? ' · CVR ' + CVR : ''}</div>`;
   document.body.appendChild(footer);
 })();
