@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pakkeliste generator – lav en pakkeliste til ferien | Packed</title>
+<meta name="description" content="Gratis pakkeliste: vælg rejsetype, antal nætter og vejr, og få en komplet pakkeliste med tøj, toiletsager, elektronik, børneting og en tjekliste før afrejse. Print eller kopiér den.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/packed/pakkeliste.html">
+<link rel="alternate" hreflang="en" href="https://victorbusk.github.io/apps/packed/">
+<meta property="og:title" content="Pakkeliste generator – lav en pakkeliste til ferien | Packed"><meta property="og:description" content="Gratis pakkeliste: vælg rejsetype, antal nætter og vejr, og få en komplet pakkeliste med tøj, toiletsager, elektronik, børneting og en tjekliste før afrejse. Print eller kopiér den."><meta property="og:url" content="https://victorbusk.github.io/apps/packed/pakkeliste.html"><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pakkeliste til ferien","url":"https://victorbusk.github.io/apps/packed/pakkeliste.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"da","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
+<style>
+:root{--bg:#f2f8f7;--card:#fff;--text:#132422;--muted:#5b6e6b;--accent:#14917e;--grad:linear-gradient(135deg,#40d99e,#148cb3);--line:#dfeae8}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1514;--card:#15201f;--text:#e7f2f0;--muted:#94a9a5;--line:#22322f}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chips button,.tools button{font:inherit;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;align-items:center;gap:12px}.row input[type=range]{flex:1;accent-color:var(--accent)}
+.hero{background:var(--grad);color:#fff;border-radius:22px;padding:18px 20px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hero b{font-size:22px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+.cat h3{font-size:16px;margin:14px 0 6px}.item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.item input{width:20px;height:20px;accent-color:var(--accent)}.item input:checked+span{text-decoration:line-through;color:var(--muted)}.item span{flex:1}
+.buy{font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+@media print{.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}}
+</style></head><body><main>
+<h1>Pakkeliste til ferien</h1>
+<p class="lead noprint">Vælg turen, og få en komplet pakkeliste på sekunder – tilpasset nætter, vejr og hvad I skal lave.</p>
+<div class="card noprint">
+<b>Tur</b><div class="chips" id="kinds"></div>
+<div class="row"><b>Nætter</b><input id="nights" type="range" min="1" max="21" value="4"><b id="nightsVal">4</b></div>
+<b>Vejr</b><div class="chips" id="weather"></div>
+<div class="chips" id="toggles"></div>
+</div>
+<div class="hero"><b id="count"></b><div class="tools noprint"><button id="copy"></button><button id="print"></button><button id="reset"></button></div></div>
+<div class="card" id="list"></div>
+<div class="card noprint" style="display:flex;gap:14px;align-items:center"><div style="font-size:42px">🧳</div><div><b>Packed til iPhone</b><br><span class="muted">Sæt flueben, mens du pakker, gem dine egne skabeloner og få en påmindelse aftenen før afrejse.</span><br><a href="https://apps.apple.com/search?term=Packed%20packing%20list" style="display:inline-block;margin-top:6px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700">App Store</a></div></div>
+<div data-partner="packed.web" hidden></div>
+<p class="muted"><small>Support: <a href="mailto:victorbusk+apps@gmail.com">victorbusk+apps@gmail.com</a> · <a href="privacy.html">Privatliv</a> · <a href="./">In English</a></small></p>
+<nav id="more-tools" class="noprint"></nav>
+</main>
+<script src="generator.js"></script>
+<script src="../assets/site.js" defer></script>
+</body></html>

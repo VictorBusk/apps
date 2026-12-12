@@ -2,6 +2,14 @@
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SU fribeløb 2027 – hvor meget må du tjene? | Fribeløb-beregner</title>
 <meta name="description" content="Gratis SU-fribeløbsberegner for 2026 og 2027: se hvor meget du må tjene ved siden af SU, og hvad du skal betale tilbage, hvis du tjener for meget. Satser fra su.dk.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/fribeloeb/">
+<meta property="og:title" content="SU fribeløb 2027 – hvor meget må du tjene? | Fribeløb-beregner">
+<meta property="og:description" content="Gratis SU-fribeløbsberegner for 2026 og 2027: se hvor meget du må tjene ved siden af SU, og hvad du skal betale tilbage, hvis du tjener for meget. Satser fra su.dk.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/fribeloeb/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SU fribeløb 2027 – hvor meget må du tjene?", "url": "https://victorbusk.github.io/apps/fribeloeb/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "da", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DKK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvor meget må man tjene på SU i 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Med SU alle 12 måneder er fribeløbet 21.351 kr. om måneden efter AM-bidrag i 2027 – 256.212 kr. for hele året. Har du børn under 18, hæves det med 35.119 kr. pr. barn."}}, {"@type": "Question", "name": "Hvad sker der, hvis man tjener for meget ved siden af SU?", "acceptedAnswer": {"@type": "Answer", "text": "Du skal betale SU tilbage krone for krone for det, du har tjent over fribeløbet – dog højst den SU, du har fået – plus et tillæg på 7 %. SU beregner det efter året ud fra dine skatteoplysninger."}}, {"@type": "Question", "name": "Kan jeg fravælge SU for at tjene mere?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Fravælger du SU i en måned i minSU, regnes den måned med det højere fribeløb (24.282 kr. i 2027), og du gemmer månedens klip til senere."}}, {"@type": "Question", "name": "Er fribeløbet før eller efter skat?", "acceptedAnswer": {"@type": "Answer", "text": "Fribeløbet regnes af din indkomst efter AM-bidrag, men før skat. Beregneren omregner din løn før skat for dig."}}]}</script>
 <style>
 :root{--bg:#f5f4fb;--card:#fff;--text:#1b1830;--muted:#625e78;--accent:#6650e0;--grad:linear-gradient(135deg,#8062fa,#384ccc);--bad:linear-gradient(135deg,#f2734d,#c73359);--line:#e4e1f2}
 @media (prefers-color-scheme:dark){:root{--bg:#0f0d1a;--card:#1a1728;--text:#eeecf8;--muted:#a19cbd;--line:#2a2640}}
@@ -30,6 +38,13 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <div class="card app"><div style="font-size:42px">🎓</div><div><b>Fribeløb til iPhone</b><br><span class="muted">Planlæg måned for måned med ferie og eksamen – og få en påmindelse før fristen for fravalg.</span><br><a href="https://apps.apple.com/dk/search?term=Fribel%C3%B8b">Hent i App Store</a></div></div>
 <h2>Satser</h2><p class="muted" id="rates"></p>
 <p class="muted"><small>Kilde: su.dk. Vejledende – ikke rådgivning. · <a href="info.html">Om appen</a> · <a href="privacy.html">Privatliv</a></small></p>
+<div data-partner="fribeloeb.student" hidden></div>
+<h2>Spørgsmål og svar</h2>
+<details class="card"><summary><b>Hvor meget må man tjene på SU i 2027?</b></summary><p class="muted">Med SU alle 12 måneder er fribeløbet 21.351 kr. om måneden efter AM-bidrag i 2027 – 256.212 kr. for hele året. Har du børn under 18, hæves det med 35.119 kr. pr. barn.</p></details>
+<details class="card"><summary><b>Hvad sker der, hvis man tjener for meget ved siden af SU?</b></summary><p class="muted">Du skal betale SU tilbage krone for krone for det, du har tjent over fribeløbet – dog højst den SU, du har fået – plus et tillæg på 7 %. SU beregner det efter året ud fra dine skatteoplysninger.</p></details>
+<details class="card"><summary><b>Kan jeg fravælge SU for at tjene mere?</b></summary><p class="muted">Ja. Fravælger du SU i en måned i minSU, regnes den måned med det højere fribeløb (24.282 kr. i 2027), og du gemmer månedens klip til senere.</p></details>
+<details class="card"><summary><b>Er fribeløbet før eller efter skat?</b></summary><p class="muted">Fribeløbet regnes af din indkomst efter AM-bidrag, men før skat. Beregneren omregner din løn før skat for dig.</p></details>
+<nav id="more-tools"></nav>
 </main>
 <script>
 const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.';const $=id=>document.getElementById(id);let S;
@@ -45,4 +60,5 @@ const r=S.years[y];$('rates').textContent=`${y}: fribeløb pr. måned med SU ${k
 fetch('su.json').then(r=>r.json()).then(s=>{S=s;const ys=Object.keys(s.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
 const now=new Date();const want=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];
 $('su').value=s.years[$('year').value].udeboende;document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
-</script></body></html>
+</script><script src="../assets/site.js" defer></script>
+</body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feriepenge beregner 2027 – feriedage, feriepenge og ferietillæg | Nyfjord</title>
+<meta name="description" content="Gratis feriepengeberegner: se hvor mange feriedage du har optjent, hvad dine feriepenge (12,5 %) eller dit ferietillæg (1 %) er værd, og hvornår ferien skal holdes. Regler fra borger.dk.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/feriepenge/">
+<meta property="og:title" content="Feriepenge beregner 2027 – feriedage, feriepenge og ferietillæg">
+<meta property="og:description" content="Se dine optjente feriedage og hvad dine feriepenge er værd – efter borger.dk's regler.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/feriepenge/"><meta property="og:type" content="website"><meta property="og:locale" content="da_DK">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Feriepenge beregner","url":"https://victorbusk.github.io/apps/feriepenge/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"da","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Hvor mange feriedage optjener man?","acceptedAnswer":{"@type":"Answer","text":"Du optjener 2,08 feriedage pr. måned – 25 dage (5 uger) på et helt år – uanset om du arbejder fuld tid eller deltid."}},
+{"@type":"Question","name":"Hvor meget er feriepenge?","acceptedAnswer":{"@type":"Answer","text":"Får du ikke løn under ferie, får du feriepenge på 12,5 % af din løn før AM-bidrag og skat – inklusive faste tillæg, overarbejde og dit eget pensionsbidrag."}},
+{"@type":"Question","name":"Hvad er ferietillæg?","acceptedAnswer":{"@type":"Answer","text":"Har du løn under ferie, får du et ferietillæg på 1 % af din samlede løn fra 1. september til 31. august. Din overenskomst kan give mere."}},
+{"@type":"Question","name":"Hvornår skal ferien holdes?","acceptedAnswer":{"@type":"Answer","text":"Ferie optjent fra 1. september til 31. august skal som hovedregel holdes fra 1. september til 31. december året efter. Op til 1 uge ud over 4 uger kan overføres, hvis du og din arbejdsgiver aftaler det skriftligt inden 31. december."}},
+{"@type":"Question","name":"Hvad sker der med feriepengene, når jeg skifter job?","acceptedAnswer":{"@type":"Answer","text":"Feriepenge fra din tidligere arbejdsplads bestiller du i selvbetjeningen 'Se og bestil feriepenge' på borger.dk, når du holder ferien. Har du haft ferie med løn, skal din tidligere arbejdsgiver udbetale den optjente ferie, du ikke har holdt."}}
+]}</script>
+<style>
+:root{--bg:#f3f8fb;--card:#fff;--text:#13222c;--muted:#5a6c78;--accent:#1677b8;--grad:linear-gradient(135deg,#ffb347,#f0634a);--line:#e0e9ef}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1419;--card:#152029;--text:#e8f1f6;--muted:#97a9b5;--line:#22313b}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}h1{font-size:30px;margin:8px 0 4px}p.lead{color:var(--muted);margin:0 0 18px}
+.big{background:var(--grad);color:#fff;border-radius:22px;padding:20px;margin:14px 0}.big .n{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums}
+.pills span{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}label:last-child{border:0}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:170px;text-align:right}
+.seg{display:flex;gap:6px;margin:0 0 6px}.seg button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dates div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.dates div:last-child{border:0}.dates span{min-width:96px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>Feriepenge beregner</h1>
+<p class="lead">Hvor mange feriedage har du optjent, og hvad er de værd? Efter ferielovens regler på borger.dk.</p>
+<div class="seg"><button id="bMonth" class="on">Månedsløn – løn under ferie</button><button id="bHour">Timeløn – feriepenge</button></div>
+<div class="big"><div id="lbl">Dit ferietillæg</div><div class="n" id="n">–</div><div id="sub"></div><div class="pills"><span id="days"></span><span id="perDay"></span><span id="net"></span></div></div>
+<div class="card">
+<label><span id="payLbl">Månedsløn før skat</span> <input id="pay" type="number" inputmode="numeric" value="35000"></label>
+<label>Dit eget pensionsbidrag pr. måned <input id="pension" type="number" inputmode="numeric" value="1400"></label>
+<label>Måneder ansat i ferieåret (1. sep – 31. aug) <input id="months" type="number" min="0" max="12" value="12" style="max-width:80px"></label>
+<label>Skat i alt (ca. %) <input id="tax" type="number" min="0" max="60" value="37" style="max-width:80px"></label>
+</div>
+<p class="muted"><small id="explain"></small></p>
+<h2>Din ferie lige nu</h2><div class="card dates" id="dates"></div>
+<div data-partner="feriepenge.web" hidden></div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div style="font-size:42px">💰</div><div><b>Nettoløn til iPhone</b><br><span class="muted">Din løn efter skat med din kommunes satser – og hvad en lønstigning reelt giver.</span><br><a href="https://apps.apple.com/dk/search?term=Nettol%C3%B8n" style="display:inline-block;margin-top:6px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700">Hent i App Store</a></div></div>
+<h2>Spørgsmål og svar</h2>
+<details class="card"><summary><b>Hvor mange feriedage optjener man?</b></summary><p class="muted">Du optjener 2,08 feriedage pr. måned – 25 dage (5 uger) på et helt år – uanset om du arbejder fuld tid eller deltid. Starter eller stopper du midt i en måned, optjener du ca. 0,07 dag pr. dag.</p></details>
+<details class="card"><summary><b>Hvor meget er feriepenge?</b></summary><p class="muted">Får du ikke løn under ferie (typisk timelønnede), får du feriepenge på 12,5 % af din løn før AM-bidrag og skat – inklusive faste tillæg, overarbejde og dit eget pensionsbidrag.</p></details>
+<details class="card"><summary><b>Hvad er ferietillæg?</b></summary><p class="muted">Har du løn under ferie, får du et ferietillæg på 1 % af din samlede løn i ferieåret fra 1. september til 31. august. Det udbetales typisk i maj og august – eller når du holder ferien. Din overenskomst kan give mere.</p></details>
+<details class="card"><summary><b>Hvornår skal ferien holdes?</b></summary><p class="muted">Ferie optjent fra 1. september til 31. august skal holdes fra 1. september til 31. december året efter. Op til 1 uge ud over 4 uger kan overføres til næste periode, hvis I aftaler det skriftligt inden 31. december – men du har ikke krav på det.</p></details>
+<details class="card"><summary><b>Hvad sker der, når jeg skifter job?</b></summary><p class="muted">Feriepenge fra den tidligere arbejdsplads bestiller du i "Se og bestil feriepenge" på borger.dk, når du holder ferien – og du fortæller din nye arbejdsgiver, at ferien er uden løn. Har du haft ferie med løn, skal din tidligere arbejdsgiver udbetale den optjente ferie, du ikke har holdt.</p></details>
+<p class="muted"><small>Kilde: borger.dk (Feriepengeinfo). Vejledende – din lønseddel og overenskomst er afgørende. Beløb efter skat er et skøn.</small></p>
+<nav id="more-tools"></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.';let hourly=false;
+const fmt=d=>d.toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'});
+function update(){
+  const pay=+$('pay').value||0,pension=+$('pension').value||0,m=Math.max(0,Math.min(12,+$('months').value||0)),tax=(+$('tax').value||0)/100;
+  const days=Math.min(25,Math.round(2.08*m*10)/10);
+  const base=hourly?(pay+pension)*m:pay*m;const amount=hourly?base*0.125:base*0.01;
+  const net=amount*0.92*(1-tax);
+  $('lbl').textContent=hourly?'Dine feriepenge':'Dit ferietillæg';$('n').textContent=kr(amount);
+  $('sub').textContent=hourly?'før skat – 12,5 % af din løn inkl. eget pensionsbidrag':'før skat – 1 % af din løn i ferieåret. Under ferien får du din normale løn.';
+  $('days').textContent=days.toLocaleString('da-DK')+' feriedage';
+  $('perDay').textContent=hourly&&days?kr(amount/days)+' pr. feriedag':'Dagsværdi ca. '+kr(pay/21.67);
+  $('net').textContent='ca. '+kr(net)+' efter skat';
+  $('payLbl').textContent=hourly?'Løn pr. måned før skat (gennemsnit)':'Månedsløn før skat';
+  $('explain').textContent=hourly?'Feriepenge beregnes af løn, faste tillæg, overarbejde og dit eget pensionsbidrag – ikke af diæter eller udgiftsgodtgørelse. Beløbet efter skat er et skøn med AM-bidrag (8 %) og din skatteprocent.':'Ferietillægget er mindst 1 % af din samlede løn fra 1. september til 31. august. Mange overenskomster giver mere, fx 1,5 % eller en 6. ferieuge.';
+  const now=new Date();const y=now.getMonth()>=8?now.getFullYear():now.getFullYear()-1;const start=new Date(y,8,1);
+  const monthsSoFar=Math.min(12,(now.getFullYear()-y)*12+now.getMonth()-8+now.getDate()/30);
+  $('dates').innerHTML=[[start,`Ferieåret startede – siden da har du optjent ca. ${Math.min(25,2.08*monthsSoFar).toLocaleString('da-DK',{maximumFractionDigits:1})} dage`],
+   [new Date(y+1,4,1),'Hovedferie: 3 uger i træk kan holdes fra 1. maj til 30. september'],
+   [new Date(y+1,7,31),'Ferieåret slutter – du har optjent op til 25 dage'],
+   [new Date(y+1,11,31),'Sidste dag at holde ferien fra dette ferieår – og frist for en skriftlig aftale om at overføre ferie ud over 4 uger']]
+   .map(([d,t])=>`<div><span>${d.toLocaleDateString('da-DK',{day:'numeric',month:'short',year:'numeric'})}</span>${t}</div>`).join('');
+}
+$('bMonth').onclick=()=>{hourly=false;$('bMonth').className='on';$('bHour').className='';update()};
+$('bHour').onclick=()=>{hourly=true;$('bHour').className='on';$('bMonth').className='';update()};
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));update();
+</script>
+<script src="../assets/site.js" defer></script>
+</body></html>

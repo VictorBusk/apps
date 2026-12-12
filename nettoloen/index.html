@@ -2,6 +2,14 @@
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Løn efter skat 2027 – gratis nettolønsberegner | Nettoløn</title>
 <meta name="description" content="Beregn din løn efter skat for 2026 og 2027 med din kommunes skatteprocent, kirkeskat, pension, ATP og fradrag. Officielle satser fra Skatteministeriet og Danmarks Statistik.">
+<link rel="canonical" href="https://victorbusk.github.io/apps/nettoloen/">
+<meta property="og:title" content="Løn efter skat 2027 – gratis nettolønsberegner | Nettoløn">
+<meta property="og:description" content="Beregn din løn efter skat for 2026 og 2027 med din kommunes skatteprocent, kirkeskat, pension, ATP og fradrag. Officielle satser fra Skatteministeriet og Danmarks Statistik.">
+<meta property="og:url" content="https://victorbusk.github.io/apps/nettoloen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Løn efter skat 2027 – gratis nettolønsberegner", "url": "https://victorbusk.github.io/apps/nettoloen/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "da", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DKK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvordan beregnes løn efter skat?", "acceptedAnswer": {"@type": "Answer", "text": "Først trækkes AM-bidrag på 8 %. Af resten betaler du bundskat (12,01 %) og kommuneskat – og evt. kirkeskat – af indkomsten over personfradraget. Beskæftigelsesfradraget sænker kommuneskatten. Tjener du meget, kommer mellemskat og topskat oveni."}}, {"@type": "Question", "name": "Hvad er personfradraget i 2026 og 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Personfradraget er 54.100 kr. i 2026 og 55.700 kr. i 2027 (Skatteministeriet)."}}, {"@type": "Question", "name": "Hvad er mellemskat?", "acceptedAnswer": {"@type": "Answer", "text": "Mellemskat er en ny skat fra 2026 på 7,5 % af den personlige indkomst efter AM-bidrag over 641.200 kr. i 2026 (659.900 kr. i 2027). Topskat på yderligere 7,5 % gælder over 777.900 kr. (800.500 kr. i 2027)."}}, {"@type": "Question", "name": "Hvorfor passer beregningen ikke helt med min lønseddel?", "acceptedAnswer": {"@type": "Answer", "text": "Din lønseddel bygger på din forskudsopgørelse med dine egne fradrag, pension og ATP. Beregneren bruger din kommunes skatteprocent og typiske fradrag – den viser niveauet, ikke kronen."}}]}</script>
 <style>
 :root{--bg:#f4f7f6;--card:#fff;--text:#152321;--muted:#5d6d6a;--accent:#11896f;--grad:linear-gradient(135deg,#1a9e75,#0c5c7a);--line:#e2e9e7}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1413;--card:#16201e;--text:#e9f1ef;--muted:#93a6a2;--line:#24312e}}
@@ -35,6 +43,13 @@ small,.muted{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
 <h2>Sådan regnes der</h2>
 <p class="muted">AM-bidrag (8 %) af lønnen efter egen pension og ATP. Beskæftigelsesfradrag og jobfradrag trækkes fra før kommune- og kirkeskat. Bundskat af den personlige indkomst over personfradraget. Mellemskat, topskat og toptopskat over årets grænser – mellemskatten nedsættes af skatteloftet (44,57 %) i kommuner med høj skat. Satser: Skatteministeriet og Danmarks Statistik (PSKAT). <span id="note"></span></p>
 <p class="muted"><small>Vejledende beregning – ikke skatterådgivning. Din forskudsopgørelse på skat.dk viser dine egne tal. · <a href="privacy.html">Privatliv</a></small></p>
+<div data-partner="nettoloen.ask" hidden></div>
+<h2>Spørgsmål og svar</h2>
+<details class="card"><summary><b>Hvordan beregnes løn efter skat?</b></summary><p class="muted">Først trækkes AM-bidrag på 8 %. Af resten betaler du bundskat (12,01 %) og kommuneskat – og evt. kirkeskat – af indkomsten over personfradraget. Beskæftigelsesfradraget sænker kommuneskatten. Tjener du meget, kommer mellemskat og topskat oveni.</p></details>
+<details class="card"><summary><b>Hvad er personfradraget i 2026 og 2027?</b></summary><p class="muted">Personfradraget er 54.100 kr. i 2026 og 55.700 kr. i 2027 (Skatteministeriet).</p></details>
+<details class="card"><summary><b>Hvad er mellemskat?</b></summary><p class="muted">Mellemskat er en ny skat fra 2026 på 7,5 % af den personlige indkomst efter AM-bidrag over 641.200 kr. i 2026 (659.900 kr. i 2027). Topskat på yderligere 7,5 % gælder over 777.900 kr. (800.500 kr. i 2027).</p></details>
+<details class="card"><summary><b>Hvorfor passer beregningen ikke helt med min lønseddel?</b></summary><p class="muted">Din lønseddel bygger på din forskudsopgørelse med dine egne fradrag, pension og ATP. Beregneren bruger din kommunes skatteprocent og typiske fradrag – den viser niveauet, ikke kronen.</p></details>
+<nav id="more-tools"></nav>
 </main>
 <script>
 const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.', pct=v=>v.toLocaleString('da-DK',{maximumFractionDigits:2})+' %';
@@ -62,4 +77,5 @@ const now=new Date();$('year').value=String(now.getMonth()===11?now.getFullYear(
 $('kommune').innerHTML=k.map(k=>`<option>${k.name}</option>`).join('');$('kommune').value='København';
 try{const s=JSON.parse(localStorage.getItem('nl')||'null');if(s){$('gross').value=s.g;$('kommune').value=s.k;$('church').checked=s.c;$('pension').value=s.p}}catch(e){}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
-</script></body></html>
+</script><script src="../assets/site.js" defer></script>
+</body></html>
