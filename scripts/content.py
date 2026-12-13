@@ -16,12 +16,16 @@ APPS = {
     "barsel": dict(name="Barselsplan", grad="g-barsel", store=None, live=False, category="LifestyleApplication",
         shots={"en": ["barsel-1plan", "barsel-2split", "barsel-3dates", "barsel-4money"], "da": ["barsel-da-1plan", "barsel-da-2split", "barsel-da-3dates", "barsel-da-4money"]},
         web={"en": "calculators/parental-leave/", "da": "barsel/"}),
+    "kitchen": dict(name="Kitchen", grad="g-kitchen", store=None, live=False, category="LifestyleApplication",
+        shots={"en": ["kitchen-1recipes", "kitchen-2detail", "kitchen-5cook", "kitchen-4plan", "kitchen-3list"],
+               "da": ["kitchen-da-1recipes", "kitchen-da-2detail", "kitchen-da-5cook", "kitchen-da-4plan", "kitchen-da-3list"]},
+        web=None),
     "fribeloeb": dict(name="Fribeløb", grad="g-fri", store=None, live=False, category="EducationalApplication",
         shots={"en": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"],
                "da": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"]},
         web={"en": "calculators/su-income-limit/", "da": "fribeloeb/"}),
 }
-ORDER = ["packed", "trippilot", "nettoloen", "barsel", "fribeloeb"]
+ORDER = ["packed", "trippilot", "kitchen", "nettoloen", "barsel", "fribeloeb"]
 
 TEXT = {
 "packed": {
@@ -161,6 +165,42 @@ TEXT = {
     faq=[("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Lås Barselsplan Pro op → Gendan køb."),
          ("Hvilke regler bruger appen?", "borger.dk's regler for lønmodtagere med børn født fra 2. august 2022. Selvstændige, ledige, studerende, adoption og flerfødsler har andre regler."),
          ("Er det Udbetaling Danmarks afgørelse?", "Nej. Barselsplan er vejledende – Udbetaling Danmark afgør jeres orlov og dagpenge.")]),
+},
+"kitchen": {
+  "en": dict(tag="Recipes, meal plan and a shared shopping list", short="Recipes & shopping · iPhone",
+    lead="Save recipes from any website, cookbook or Instagram post. Plan the week, and the shopping list fills itself – sorted by store section and shared with everyone at home.",
+    desc="Save recipes from anywhere, plan the week and shop together from one shared list.",
+    bullets=["Save from any recipe site with one tap – free and unlimited", "The week's dinners on the shopping list in one tap, sorted by store section", "One list for the whole household, updated live"],
+    web_label=None, langs="7 languages", price_free="0 kr. – forever", price_pro="Pro · 199 kr./year (2 weeks free), 25 kr./month or 449 kr. once",
+    features=[("download", "Save from anywhere", "Any recipe website, a photo of a cookbook page or a handwritten card, or an Instagram or TikTok post."),
+              ("users", "Shop together", "Share the list with your household – whoever is in the shop sees what's needed."),
+              ("calendar", "Plan the week", "Put dinners on days and send the whole week to the shopping list in one tap."),
+              ("list", "Sorted by store section", "Items group themselves – fruit & veg, dairy, frozen – in your store's order."),
+              ("check", "Cook mode", "One step at a time in big type, with timers and the screen kept on."),
+              ("spark", "Free AI chef", "\"What can I cook?\", new recipes from what you have and substitutes – with Apple Intelligence on your iPhone.")],
+    free=["Unlimited recipes and web imports", "One shared shopping list", "Servings that scale every amount", "Cook mode, timers and widgets", "5 smart imports a month"],
+    pro=["Week plan → shopping list in one tap", "Unlimited smart imports and AI chef", "More lists, in your store's order", "Bring your library from Paprika", "Family Sharing"],
+    faq=[("Do I need an account?", "No. Your recipes are stored on your iPhone and, if you use iCloud, synced privately between your own devices."),
+         ("How does sharing the list work?", "Tap Share on the list and invite people through Messages. It runs on Apple's iCloud – we never see the list."),
+         ("Which sites can it import from?", "Almost every recipe site, because they publish their recipes in a standard format. Other pages can be read by the AI chef on iPhones with Apple Intelligence."),
+         ("Is there an Android version?", "Not yet. Android users can get the list as a text message.")]),
+  "da": dict(tag="Opskrifter, madplan og fælles indkøbsliste", short="Opskrifter & indkøb · iPhone",
+    lead="Gem opskrifter fra enhver hjemmeside, kogebog eller Instagram-opslag. Planlæg ugen, så fylder indkøbslisten sig selv – sorteret efter afdeling og delt med hele husstanden.",
+    desc="Gem opskrifter fra alle steder, planlæg ugen og handl ind sammen fra én fælles liste.",
+    bullets=["Gem fra enhver opskriftsside med ét tryk – gratis og ubegrænset", "Ugens aftensmad på indkøbslisten med ét tryk, sorteret efter afdeling", "Én liste til hele husstanden, opdateret med det samme"],
+    web_label=None, langs="7 sprog", price_free="0 kr. – for altid", price_pro="Pro · 199 kr./år (14 dage gratis), 25 kr./md. eller 449 kr. én gang",
+    features=[("download", "Gem fra alle steder", "Enhver opskriftsside, et billede af en kogebogsside eller et håndskrevet kort – eller et opslag fra Instagram og TikTok."),
+              ("users", "Handl sammen", "Del listen med husstanden – den, der står i butikken, kan se, hvad der mangler."),
+              ("calendar", "Planlæg ugen", "Sæt aftensmad på dagene og send hele ugen til indkøbslisten med ét tryk."),
+              ("list", "Sorteret efter afdeling", "Varerne grupperer sig selv – frugt & grønt, mejeri, frost – i din butiks rækkefølge."),
+              ("check", "Madlavning trin for trin", "Ét trin ad gangen med stor tekst, timere og skærmen tændt."),
+              ("spark", "Gratis AI-kok", "\"Hvad kan jeg lave?\", nye opskrifter ud fra det, du har, og erstatninger – med Apple Intelligence på din iPhone.")],
+    free=["Ubegrænsede opskrifter og webimport", "Én delt indkøbsliste", "Antal personer, der omregner alle mængder", "Trin-for-trin, timere og widgets", "5 smart imports om måneden"],
+    pro=["Madplan → indkøbsliste med ét tryk", "Ubegrænset smart import og AI-kok", "Flere lister i din butiks rækkefølge", "Flyt din samling fra Paprika", "Familiedeling"],
+    faq=[("Skal jeg oprette en konto?", "Nej. Dine opskrifter gemmes på din iPhone og – hvis du bruger iCloud – synkroniseres privat mellem dine egne enheder."),
+         ("Hvordan deler man listen?", "Tryk Del på listen og invitér via Beskeder. Det kører på Apples iCloud – vi ser aldrig listen."),
+         ("Hvilke sider kan den hente fra?", "Næsten alle opskriftssider, fordi de udgiver opskrifterne i et fælles format. Andre sider kan AI-kokken læse på iPhones med Apple Intelligence."),
+         ("Findes der en Android-version?", "Ikke endnu. Android-brugere kan få listen som en sms.")]),
 },
 "fribeloeb": {
   "en": dict(tag="How much can you earn on SU?", short="SU income limit · iPhone",
@@ -464,6 +504,22 @@ GUIDE_TEXT = {
 
 # --- Privacy policies ---
 PRIVACY = {
+"kitchen": {
+  "en": dict(updated="13 December 2026", body="""<p>Kitchen is a recipe, meal-plan and shopping-list app made by Nyfjord, Denmark. In short: <strong>we don't collect, sell or see your data.</strong> There is no account, no server of ours, no analytics and no tracking.</p>
+<h2>Data stored on your device and in your iCloud</h2><p>Recipes, photos, notes, meal plans and shopping lists are stored on your iPhone. If you're signed in to iCloud, they're synced privately between your own devices through Apple's iCloud, under Apple's privacy policy. We can't read them.</p>
+<h2>Sharing a list</h2><p>If you invite someone to your shopping list, Apple's iCloud shares it with the people you choose. Only they can see it, and you can stop sharing at any time.</p>
+<h2>Importing recipes</h2><p>When you import a recipe, your iPhone fetches the page you chose directly from that website (or, for TikTok, its public link preview) – like opening it in Safari. Photos are read on your phone. Nothing is sent to us.</p>
+<h2>AI features</h2><p>The AI chef, smart import and substitutes use Apple Intelligence on your iPhone. Your text and photos are processed on the device and are not uploaded.</p>
+<h2>Other connections</h2><p>The app downloads a public settings file for partner links (victorbusk.github.io/apps/affiliates.json). Partner links are marked "Ad"; if you buy, we may earn a commission at no extra cost to you.</p>
+<h2>Purchases</h2><p>Kitchen Pro is sold through Apple's App Store, which handles payment. The app only receives confirmation that the purchase is active.</p>"""),
+  "da": dict(updated="13. december 2026", body="""<p>Kitchen er en app til opskrifter, madplan og indkøbsliste lavet af Nyfjord, Danmark. Kort sagt: <strong>vi indsamler, sælger og ser ikke dine data.</strong> Der er ingen konto, ingen server hos os, ingen statistik og ingen sporing.</p>
+<h2>Data på din enhed og i din iCloud</h2><p>Opskrifter, billeder, noter, madplaner og indkøbslister gemmes på din iPhone. Er du logget ind på iCloud, synkroniseres de privat mellem dine egne enheder via Apples iCloud efter Apples privatlivspolitik. Vi kan ikke læse dem.</p>
+<h2>Deling af en liste</h2><p>Inviterer du nogen til din indkøbsliste, deler Apples iCloud den med de personer, du vælger. Kun de kan se den, og du kan stoppe delingen når som helst.</p>
+<h2>Import af opskrifter</h2><p>Når du henter en opskrift, henter din iPhone den side, du har valgt, direkte fra hjemmesiden (eller for TikTok dens offentlige link-forhåndsvisning) – ligesom når du åbner den i Safari. Billeder læses på telefonen. Intet sendes til os.</p>
+<h2>AI-funktioner</h2><p>AI-kokken, smart import og erstatninger bruger Apple Intelligence på din iPhone. Din tekst og dine billeder behandles på enheden og uploades ikke.</p>
+<h2>Andre forbindelser</h2><p>Appen henter en offentlig indstillingsfil til partnerlinks (victorbusk.github.io/apps/affiliates.json). Partnerlinks er markeret "Reklame"; køber du, kan vi få provision uden ekstra udgift for dig.</p>
+<h2>Køb</h2><p>Kitchen Pro sælges via Apples App Store, som håndterer betalingen. Appen får kun besked om, at købet er aktivt.</p>"""),
+},
 "packed": {
   "en": dict(updated="5 December 2026", body="""<p>Packed is a packing-list app made by Nyfjord, Denmark. <strong>Packed collects no data at all.</strong> Your lists are stored only on your phone. There is no account, no server, no analytics and no tracking. The app only downloads a public settings file for partner links (victorbusk.github.io/apps/affiliates.json) and talks to Apple or Google Play for purchases – nothing about you is sent.</p>
 <h2>Partner links</h2><p>Some items can be bought on Amazon through a partner link marked "Ad". If you buy, we may earn a commission at no extra cost to you. Amazon's own privacy policy applies on their site.</p>

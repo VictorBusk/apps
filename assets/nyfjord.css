@@ -56,7 +56,7 @@ section{padding:88px 0}
 .shot .phone{position:relative;width:250px;border-radius:40px 40px 0 0;padding:9px 9px 0;aspect-ratio:auto;height:100%}
 .shot .phone img{border-radius:32px 32px 0 0;object-position:top;height:100%}
 .g-packed{background:linear-gradient(135deg,#40d99e,#148cb3)}.g-netto{background:linear-gradient(135deg,#1a9e75,#0c5c7a)}
-.g-holiday{background:linear-gradient(135deg,#ffb347,#f0634a)}.g-fri{background:linear-gradient(135deg,#8062fa,#384ccc)}.g-barsel{background:linear-gradient(135deg,#ff8c7a,#b84d9e)}.g-trip{background:linear-gradient(135deg,#ff7a59,#7a4cff)}
+.g-holiday{background:linear-gradient(135deg,#ffb347,#f0634a)}.g-fri{background:linear-gradient(135deg,#8062fa,#384ccc)}.g-barsel{background:linear-gradient(135deg,#ff8c7a,#b84d9e)}.g-trip{background:linear-gradient(135deg,#ff7a59,#7a4cff)}.g-kitchen{background:linear-gradient(135deg,#ffa845,#e84d3d)}
 .info .title{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .info .title img{width:60px;height:60px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .info h3{font-size:28px;letter-spacing:-.02em;margin:0}.info .tag{font-size:14px;color:var(--muted);font-weight:600}
