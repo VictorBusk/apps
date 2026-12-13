@@ -513,3 +513,142 @@ PRIVACY = {
   "da": dict(updated="6. december 2026", body="""<p>Fribeløb er en app til SU-fribeløb lavet af Nyfjord, Danmark. <strong>Fribeløb indsamler ingen data.</strong> Din SU, løn og plan gemmes kun på din telefon. Ingen konto, ingen statistik, ingen sporing. Appen henter kun offentlige filer med SU-satser og partnerlinks (victorbusk.github.io/apps) – uden at sende noget om dig. Partnerlinks er markeret "Reklame". Påmindelser er lokale notifikationer. Køb håndteres af Apple eller Google Play.</p>"""),
 },
 }
+
+# --- More guides (13 Dec 2026). Figures from fribeloeb/su.json, nettoloen/rates.json and barsel/barsel.json. ---
+GUIDES += ["su_rates", "toptax", "far"]
+GUIDE_META.update({
+    "su_rates": dict(grad="g-fri", icon="su", app="fribeloeb",
+        slug={"en": "su-rates-2027", "da": "su-satser-2027"},
+        card={"en": ("SU rates 2027", "What Danish students get each month in 2027 – living away or at home."),
+              "da": ("SU-satser 2027", "Hvad du får i SU om måneden i 2027 – udeboende og hjemmeboende.")}),
+    "toptax": dict(grad="g-netto", icon="salary", app="nettoloen",
+        slug={"en": "top-tax-denmark-2027", "da": "topskat-2027"},
+        card={"en": ("Middle and top tax 2027", "The new tax brackets in Denmark – who pays, and how much."),
+              "da": ("Topskat og mellemskat 2027", "De nye skattetrin – hvem betaler, og hvor meget.")}),
+    "far": dict(grad="g-barsel", icon="baby", app="barsel",
+        slug={"en": "paternity-leave-denmark-2027", "da": "barsel-for-far-2027"},
+        card={"en": ("Paternity leave in Denmark 2027", "The father's or co-mother's 24 weeks, the 11 earmarked weeks and pay."),
+              "da": ("Barsel for far og medmor 2027", "Fars og medmors 24 uger, de 11 øremærkede uger og dagpenge.")}),
+})
+GUIDE_TEXT.update({
+"su_rates": {
+  "da": dict(title="SU-satser 2027: så meget får du om måneden",
+    desc="SU-satser 2027: udeboende 7.608 kr. om måneden før skat, hjemmeboende fra 1.182 kr. – og fribeløbet ved siden af.",
+    lead="Hvor meget får du i SU i 2027? Her er satserne for videregående uddannelser – og hvor meget du må tjene ved siden af.",
+    callout=("Beregn dit fribeløb", "Se hvor meget du må tjene ved siden af SU i 2026 og 2027.", "Beregn fribeløb"),
+    body="""<h2>SU pr. måned (videregående uddannelse)</h2>
+<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Udeboende</td><td class="n">7.426 kr.</td><td class="n">7.608 kr.</td></tr>
+<tr><td>Hjemmeboende, grundbeløb</td><td class="n">1.154 kr.</td><td class="n">1.182 kr.</td></tr>
+<tr><td>Hjemmeboende, højst (afhænger af forældrenes indkomst)</td><td class="n">3.202 kr.</td><td class="n">3.280 kr.</td></tr></table>
+<p>Beløbene er før skat. SU er skattepligtig indkomst, men du betaler ikke AM-bidrag af den. Bor du hjemme, afhænger beløbet over grundbeløbet af dine forældres indkomst.</p>
+{callout}
+<h2>Hvor meget må du tjene ved siden af?</h2>
+<p>Med SU alle 12 måneder i 2027 er fribeløbet <b>21.351 kr. om måneden</b> efter AM-bidrag – 256.212 kr. for hele året. Tjener du mere, betaler du SU tilbage. Se <a href="../su-fribeloeb-2027/">guiden til SU-fribeløb 2027</a>.</p>
+<h2>Gode at vide</h2>
+<ul><li>Satserne reguleres hvert år og står på su.dk.</li><li>Har du børn, kan du søge forsørgertillæg – og fribeløbet hæves med 35.119 kr. pr. barn i 2027.</li></ul>""",
+    faq=[("Hvor meget er SU for udeboende i 2027?", "7.608 kr. om måneden før skat."),
+         ("Hvor meget er SU for hjemmeboende i 2027?", "Grundbeløbet er 1.182 kr. om måneden og højst 3.280 kr., afhængigt af forældrenes indkomst."),
+         ("Betaler man skat af SU?", "Ja, SU er skattepligtig, men der betales ikke AM-bidrag.")]),
+  "en": dict(title="SU rates 2027: what Danish students get each month",
+    desc="Danish SU rates 2027: DKK 7,608 a month before tax living away from home, from DKK 1,182 living at home – and the income limit next to it.",
+    lead="How much SU (the Danish student grant) do you get in 2027? Here are the rates for higher education – and how much you can earn on the side.",
+    callout=("Calculate your income limit", "See how much you can earn next to SU in 2026 and 2027.", "Calculate"),
+    body="""<h2>SU per month (higher education)</h2>
+<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Living away from home</td><td class="n">DKK 7,426</td><td class="n">DKK 7,608</td></tr>
+<tr><td>Living at home, basic amount</td><td class="n">DKK 1,154</td><td class="n">DKK 1,182</td></tr>
+<tr><td>Living at home, maximum (depends on parents' income)</td><td class="n">DKK 3,202</td><td class="n">DKK 3,280</td></tr></table>
+<p>The amounts are before tax. SU is taxable income, but no labour market contribution is deducted. If you live at home, the amount above the basic rate depends on your parents' income.</p>
+{callout}
+<h2>How much can you earn on the side?</h2>
+<p>With SU all 12 months in 2027 the income limit is <b>DKK 21,351 a month</b> after the labour market contribution – DKK 256,212 for the year. Earn more and you pay SU back. See the <a href="../su-income-limit-2027/">guide to the SU income limit 2027</a>.</p>
+<h2>Good to know</h2>
+<ul><li>Rates are adjusted every year and published on su.dk.</li><li>Students with children can apply for a supplement – and the income limit rises by DKK 35,119 per child in 2027.</li></ul>""",
+    faq=[("How much is SU living away from home in 2027?", "DKK 7,608 a month before tax."),
+         ("How much is SU living at home in 2027?", "The basic amount is DKK 1,182 a month and at most DKK 3,280, depending on your parents' income."),
+         ("Is SU taxed?", "Yes, SU is taxable, but no labour market contribution is deducted.")]),
+},
+"toptax": {
+  "da": dict(title="Topskat og mellemskat 2027: hvem betaler hvad?",
+    desc="Topskat og mellemskat 2027: mellemskat 7,5 % over 659.900 kr., topskat 7,5 % over 800.500 kr. og toptopskat 5 % over 2.668.200 kr.",
+    lead="Fra 2026 har Danmark tre skattetrin oven på bundskatten: mellemskat, topskat og toptopskat. Her er grænserne for 2027 – og hvad de betyder for din løn.",
+    callout=("Se din løn efter skat", "Beregneren regner mellemskat og topskat med for din kommune.", "Beregn løn"),
+    body="""<h2>Skattetrinnene i 2027</h2>
+<table><tr><th>Skat</th><th class="n">Sats</th><th class="n">Betales af indkomst over</th></tr>
+<tr><td>Mellemskat</td><td class="n">7,5 %</td><td class="n">659.900 kr.</td></tr>
+<tr><td>Topskat</td><td class="n">7,5 %</td><td class="n">800.500 kr.</td></tr>
+<tr><td>Toptopskat</td><td class="n">5 %</td><td class="n">2.668.200 kr.</td></tr></table>
+<p>Grænserne gælder den personlige indkomst efter AM-bidrag pr. år (2026: 641.200, 777.900 og 2.592.700 kr.). Du betaler kun den ekstra skat af den del af indkomsten, der ligger over grænsen.</p>
+<h2>Hvor meget løn giver mellemskat?</h2>
+<p>Efter 8 % AM-bidrag svarer 659.900 kr. til en bruttoløn på ca. <b>717.000 kr. om året</b> – omkring 60.000 kr. om måneden, før pension trækkes fra. Pension, du selv indbetaler, sænker den indkomst, der tæller.</p>
+<h2>Skatteloftet</h2>
+<p>I kommuner med høj kommuneskat nedsættes mellemskatten, så den samlede marginalskat ikke overstiger skatteloftet på 44,57 % (før AM-bidrag).</p>
+{callout}""",
+    faq=[("Hvornår betaler man topskat i 2027?", "Af personlig indkomst efter AM-bidrag over 800.500 kr. om året."),
+         ("Hvad er mellemskat?", "En skat på 7,5 % af indkomst over 659.900 kr. i 2027, indført fra 2026."),
+         ("Hvad er toptopskat?", "5 % ekstra af indkomst over 2.668.200 kr. i 2027.")]),
+  "en": dict(title="Middle and top tax in Denmark 2027: who pays what?",
+    desc="Danish middle and top tax 2027: middle tax 7.5 % above DKK 659,900, top tax 7.5 % above DKK 800,500 and top-top tax 5 % above DKK 2,668,200.",
+    lead="Since 2026 Denmark has three tax brackets on top of the bottom tax: middle tax, top tax and top-top tax. Here are the 2027 thresholds – and what they mean for your pay.",
+    callout=("See your salary after tax", "The calculator includes middle and top tax for your municipality.", "Calculate"),
+    body="""<h2>The brackets in 2027</h2>
+<table><tr><th>Tax</th><th class="n">Rate</th><th class="n">Paid on income above</th></tr>
+<tr><td>Middle tax (mellemskat)</td><td class="n">7.5 %</td><td class="n">DKK 659,900</td></tr>
+<tr><td>Top tax (topskat)</td><td class="n">7.5 %</td><td class="n">DKK 800,500</td></tr>
+<tr><td>Top-top tax (toptopskat)</td><td class="n">5 %</td><td class="n">DKK 2,668,200</td></tr></table>
+<p>The thresholds apply to personal income after the labour market contribution per year (2026: DKK 641,200, 777,900 and 2,592,700). You only pay the extra tax on the part of your income above each threshold.</p>
+<h2>What salary triggers middle tax?</h2>
+<p>After the 8 % labour market contribution, DKK 659,900 corresponds to a gross salary of about <b>DKK 717,000 a year</b> – around DKK 60,000 a month before pension. Pension you pay in yourself lowers the income that counts.</p>
+<h2>The tax ceiling</h2>
+<p>In high-tax municipalities the middle tax is reduced so the combined marginal tax doesn't exceed the tax ceiling of 44.57 % (before the labour market contribution).</p>
+{callout}""",
+    faq=[("When do you pay top tax in Denmark in 2027?", "On personal income after the labour market contribution above DKK 800,500 a year."),
+         ("What is the Danish middle tax?", "A 7.5 % tax on income above DKK 659,900 in 2027, introduced in 2026."),
+         ("What is top-top tax?", "An extra 5 % on income above DKK 2,668,200 in 2027.")]),
+},
+"far": {
+  "da": dict(title="Barsel for far og medmor 2027",
+    desc="Barsel for far og medmor 2027: 24 uger efter fødslen, heraf 11 øremærkede, barselsdagpenge op til 5.195 kr. om ugen og fristerne.",
+    lead="Fædre og medmødre har samme ret til barsel som mødre efter fødslen. Her er reglerne for 2027 – og hvordan I får mest ud af ugerne.",
+    callout=("Planlæg jeres barsel", "Fordel ugerne og se jeres frister – gratis og uden login.", "Beregn barsel"),
+    body="""<h2>24 uger – heraf 11 øremærkede</h2>
+<p>Far eller medmor har <b>24 ugers barsel</b> med barselsdagpenge efter fødslen (børn født fra 2. august 2022):</p>
+<ul><li><b>2 uger</b> omkring fødslen – typisk inden for de første 10 uger.</li>
+<li><b>9 øremærkede uger</b>, der skal holdes, inden barnet fylder 1 år.</li>
+<li><b>Op til 13 uger</b>, der kan gives til mor – eller holdes selv.</li></ul>
+<p>Holder far eller medmor ikke de 11 øremærkede uger, går de tabt – de kan ikke overdrages.</p>
+<h2>Barselsdagpenge</h2>
+<p>Højst <b>5.195 kr. om ugen før skat</b> i 2027. Mange overenskomster giver fuld løn i en periode – se din kontrakt.</p>
+{callout}
+<h2>Frister</h2>
+<ul><li>Senest <b>4 uger før termin</b>: giv arbejdsgiveren besked om orlov i de første 10 uger.</li>
+<li>Senest <b>6 uger efter fødslen</b>: fortæl, hvordan resten af orloven holdes.</li>
+<li>Barselsdagpenge søges på borger.dk senest 8 uger efter, at lønnen stopper.</li></ul>
+<p>Se også <a href="../barsel-2027/">guiden til barsel 2027</a>.</p>""",
+    faq=[("Hvor mange ugers barsel har far i 2027?", "24 uger efter fødslen, heraf 11 øremærkede."),
+         ("Kan far give barsel til mor?", "Ja, op til 13 uger. De 11 øremærkede uger kan ikke overdrages."),
+         ("Hvornår skal far give besked til arbejdsgiveren?", "Senest 4 uger før termin om orlov i de første 10 uger.")]),
+  "en": dict(title="Paternity leave in Denmark 2027",
+    desc="Paternity and co-mother leave in Denmark 2027: 24 weeks after the birth, 11 earmarked, parental benefit up to DKK 5,195 a week and the deadlines.",
+    lead="In Denmark fathers and co-mothers have the same right to leave after the birth as mothers. Here are the 2027 rules – and how to make the most of the weeks.",
+    callout=("Plan your leave", "Split the weeks and see your deadlines – free and without login.", "Calculate leave"),
+    body="""<h2>24 weeks – 11 of them earmarked</h2>
+<p>The father or co-mother has <b>24 weeks of leave</b> with parental benefit after the birth (children born from 2 August 2022):</p>
+<ul><li><b>2 weeks</b> around the birth – usually within the first 10 weeks.</li>
+<li><b>9 earmarked weeks</b> that must be taken before the child turns 1.</li>
+<li><b>Up to 13 weeks</b> that can be given to the mother – or taken yourself.</li></ul>
+<p>If the father or co-mother doesn't take the 11 earmarked weeks, they're lost – they can't be transferred.</p>
+<h2>Parental benefit</h2>
+<p>At most <b>DKK 5,195 a week before tax</b> in 2027. Many collective agreements give full pay for a period – check your contract.</p>
+{callout}
+<h2>Deadlines</h2>
+<ul><li>At least <b>4 weeks before the due date</b>: tell your employer about leave in the first 10 weeks.</li>
+<li>Within <b>6 weeks of the birth</b>: say how the rest of the leave will be taken.</li>
+<li>Parental benefit is applied for on borger.dk no later than 8 weeks after your pay stops.</li></ul>
+<p>See also the <a href="../parental-leave-2027/">guide to parental leave in 2027</a>.</p>""",
+    faq=[("How much paternity leave is there in Denmark in 2027?", "24 weeks after the birth, 11 of them earmarked."),
+         ("Can the father give leave to the mother?", "Yes, up to 13 weeks. The 11 earmarked weeks can't be transferred."),
+         ("When must the father tell his employer?", "At least 4 weeks before the due date, about leave in the first 10 weeks.")]),
+},
+})
