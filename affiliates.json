@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "amazon": {
     "de": "",
     "co.uk": "",
@@ -21,5 +21,19 @@
     "barsel.family": [],
     "feriepenge.web": [],
     "packed.web": []
+  },
+  "params": {
+    "Booking.com": {},
+    "Hotels.com": {},
+    "Expedia": {},
+    "Hostelworld": {},
+    "Airbnb": {},
+    "Skyscanner": {},
+    "Kayak": {},
+    "Momondo": {},
+    "Omio": {},
+    "Rome2rio": {},
+    "Google Flights": {},
+    "Google Hotels": {}
   }
 }
