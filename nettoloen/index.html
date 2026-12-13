@@ -40,6 +40,7 @@ small,.muted{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
 </div>
 <div class="card" id="breakdown"></div>
 <div class="card app"><img src="../assets/icons/nettoloen.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div><b>Nettoløn til iPhone</b><br><span class="muted">Aktieskat, aktiesparekonto, lønforhandling og din løn i alle 98 kommuner.</span><br><a id="store" href="../da/apps/nettoloen/">Se appen</a></div></div>
+<p class="muted"><small>Se også: <a href="kommuner/">løn efter skat i alle 98 kommuner</a> · <a href="40000-kr-efter-skat/">40.000 kr. efter skat</a></small></p>
 <h2>Sådan regnes der</h2>
 <p class="muted">AM-bidrag (8 %) af lønnen efter egen pension og ATP. Beskæftigelsesfradrag og jobfradrag trækkes fra før kommune- og kirkeskat. Bundskat af den personlige indkomst over personfradraget. Mellemskat, topskat og toptopskat over årets grænser – mellemskatten nedsættes af skatteloftet (44,57 %) i kommuner med høj skat. Satser: Skatteministeriet og Danmarks Statistik (PSKAT). <span id="note"></span></p>
 <p class="muted"><small>Vejledende beregning – ikke skatterådgivning. Din forskudsopgørelse på skat.dk viser dine egne tal. · <a href="../da/nettoloen/privacy.html">Privatliv</a></small></p>
@@ -76,6 +77,8 @@ const ys=Object.keys(r.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}
 const now=new Date();$('year').value=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());if(!$('year').value)$('year').value=ys[ys.length-1];
 $('kommune').innerHTML=k.map(k=>`<option>${k.name}</option>`).join('');$('kommune').value='København';
 try{const s=JSON.parse(localStorage.getItem('nl')||'null');if(s){$('gross').value=s.g;$('kommune').value=s.k;$('church').checked=s.c;$('pension').value=s.p}}catch(e){}
+// Links from the municipality and salary pages: ?kommune=Aarhus&gross=40000 (monthly) win over the saved values.
+const q=new URLSearchParams(location.search);if(q.get('kommune')&&k.some(x=>x.name===q.get('kommune')))$('kommune').value=q.get('kommune');if(+q.get('gross')>0){$('gross').value=q.get('gross');$('period').value='m'}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
 </script><script src="../assets/site.js" defer></script>
 </body></html>

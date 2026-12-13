@@ -7,6 +7,7 @@ Hand-written: the calculators themselves (they load assets/site.js for header, f
 Company details (CVR, email) live in COMPANY – or use scripts/switch_domain.py --cvr/--email.
 Usage: python3 scripts/build.py"""
 import html, json, os, re, shutil
+from urllib.parse import quote
 from content import APPS, ORDER, TEXT, TOOLS, GUIDES, GUIDE_META, GUIDE_TEXT, PRIVACY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +33,17 @@ PAIRS += [(p_guide(g, "en"), p_guide(g, "da")) for g in GUIDES]
 PAIRS += [("calculators/salary-after-tax/index.html", "nettoloen/index.html"), ("calculators/holiday-pay/index.html", "feriepenge/index.html"),
           ("calculators/su-income-limit/index.html", "fribeloeb/index.html"), ("calculators/parental-leave/index.html", "barsel/index.html"),
           ("packed/index.html", "packed/pakkeliste.html")]
+import salary
+def slugify(name):
+    t = name.lower().replace("æ", "ae").replace("ø", "oe").replace("å", "aa").replace("é", "e")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+KOMMUNER = sorted(salary.KOMMUNER, key=lambda k: k["name"])
+AMOUNTS = [20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 100000]
+def p_muni(k, l): return (f"nettoloen/kommune/{slugify(k['name'])}/index.html" if l == "da" else f"calculators/salary-after-tax/municipality/{slugify(k['name'])}/index.html")
+def p_munis(l): return "nettoloen/kommuner/index.html" if l == "da" else "calculators/salary-after-tax/municipalities/index.html"
+def p_amount(a, l): return (f"nettoloen/{a}-kr-efter-skat/index.html" if l == "da" else f"calculators/salary-after-tax/{a}-dkk-after-tax/index.html")
+PAIRS += [(p_muni(k, "en"), p_muni(k, "da")) for k in KOMMUNER] + [(p_munis("en"), p_munis("da"))]
+PAIRS += [(p_amount(a, "en"), p_amount(a, "da")) for a in AMOUNTS]
 COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
 LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
 
@@ -449,6 +461,136 @@ def redirect(path, k):
 </head><body><p><a href="{primary}">{APPS[k]['name']}</a></p></body></html>
 """
 
+
+# --- Salary pages: one per municipality, an overview, and one per salary level (numbers from scripts/salary.py) ---
+def kr(v, lang): return f"{round(v):,} kr.".replace(",", ".") if lang == "da" else f"DKK {round(v):,}"
+def pct(v, lang): return (f"{v:.2f}".rstrip("0").rstrip(".") + " %").replace(".", ",") if lang == "da" else f"{v:.2f}".rstrip("0").rstrip(".") + " %"
+Y = "2027"
+AVG = {"name": "average", "kommune2026": sum(k["kommune2026"] for k in KOMMUNER) / len(KOMMUNER), "kommune2027": sum(k["kommune2027"] for k in KOMMUNER) / len(KOMMUNER),
+       "kirke2026": sum(k["kirke2026"] for k in KOMMUNER) / len(KOMMUNER), "kirke2027": sum(k["kirke2027"] for k in KOMMUNER) / len(KOMMUNER)}
+RANK = {k["name"]: i + 1 for i, k in enumerate(sorted(KOMMUNER, key=lambda k: (k["kommune" + Y], k["name"])))}
+LEVELS = [25000, 30000, 35000, 40000, 45000, 50000, 60000, 75000]
+BIG = ["København", "Aarhus", "Odense", "Aalborg", "Frederiksberg"]
+def calc_link(lang, r, kommune=None, gross=None):
+    q = "&".join(x for x in [f"kommune={quote(kommune)}" if kommune else "", f"gross={gross}" if gross else ""] if x)
+    return r + ("nettoloen/" if lang == "da" else "calculators/salary-after-tax/") + (f"?{q}" if q else "")
+
+def muni_page(k, lang):
+    path = p_muni(k, lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang)); n = k["name"]
+    kom, kir, kom26 = k["kommune" + Y], k["kirke" + Y], k["kommune2026"]
+    net40 = salary.monthly_net(40000, k); avg40 = salary.monthly_net(40000, AVG); diff = (net40 - avg40) * 12
+    rows = "".join(f'<tr><td>{kr(g, lang)}</td><td class="n">{kr(salary.monthly_net(g, k), lang)}</td><td class="n">{kr(salary.monthly_net(g, k, church=True), lang)}</td></tr>' for g in LEVELS)
+    similar = sorted((x for x in KOMMUNER if x is not k), key=lambda x: abs(x["kommune" + Y] - kom))[:6]
+    sim_links = ", ".join(f'<a href="{r}{url(p_muni(x, lang))}">{x["name"]}</a> ({pct(x["kommune" + Y], lang)})' for x in similar)
+    change = kom - kom26
+    if da:
+        title = f"Løn efter skat i {n} 2027"
+        desc = f"Løn efter skat i {n} Kommune 2027: kommuneskat {pct(kom, lang)}, kirkeskat {pct(kir, lang)}. Med 40.000 kr. om måneden får du ca. {kr(net40, lang)} udbetalt."
+        lead = f"Kommuneskatten i {n} er <b>{pct(kom, lang)}</b> i 2027, og kirkeskatten er <b>{pct(kir, lang)}</b>. Med en månedsløn på 40.000 kr. får du ca. <b>{kr(net40, lang)}</b> udbetalt om måneden."
+        facts = [("Kommuneskat 2027", pct(kom, lang)), ("Kirkeskat 2027", pct(kir, lang)), ("Placering", f"nr. {RANK[n]} af 98 (1 = lavest skat)"),
+                 ("I forhold til gennemsnittet", f"{'+' if diff >= 0 else '−'}{kr(abs(diff), lang)} om året ved 40.000 kr./md.")]
+        ch = "uændret fra 2026" if abs(change) < 0.005 else f"{'op' if change > 0 else 'ned'} fra {pct(kom26, lang)} i 2026"
+        body_text = f"""<h2>Udbetalt løn i {n} ved forskellige lønninger</h2>
+<p>Udbetalt pr. måned i 2027 med 4 % egen pension og ATP – uden og med kirkeskat.</p>
+<table><tr><th>Månedsløn før skat</th><th class="n">Udbetalt</th><th class="n">Med kirkeskat</th></tr>{rows}</table>
+<div class="callout"><img src="{r}assets/icons/nettoloen.webp" alt="" width="56" height="56"><div><b>Beregn din egen løn i {n}</b><p>Med din løn, pension og fradrag – for 2026 og 2027.</p></div><a class="btn primary" href="{calc_link(lang, r, n)}">Beregn løn</a></div>
+<h2>Skatten i {n}</h2>
+<p>Kommuneskatten er {pct(kom, lang)} ({ch}). Gennemsnittet for de 98 kommuner er {pct(AVG['kommune' + Y], lang)}. Med 40.000 kr. om måneden giver det {'ca. ' + kr(abs(diff), lang) + (' mere' if diff >= 0 else ' mindre')} om året end i en gennemsnitlig kommune.</p>
+<p>Oveni kommuneskatten betaler alle AM-bidrag (8 %) og bundskat (12,01 %), og høje indkomster betaler mellemskat og topskat. Se <a href="{r}{url(p_guide('loen', lang))}">guiden til løn efter skat 2027</a>.</p>
+<h2>Kommuner med lignende skat</h2><p>{sim_links}. Se <a href="{r}{url(p_munis(lang))}">alle 98 kommuner</a>.</p>"""
+        faq = [(f"Hvad er kommuneskatten i {n} i 2027?", f"{pct(kom, lang)}. Kirkeskatten er {pct(kir, lang)}."),
+               (f"Hvor meget får jeg udbetalt af 40.000 kr. i {n}?", f"Ca. {kr(net40, lang)} om måneden i 2027 med 4 % egen pension og ATP, uden kirkeskat.")]
+    else:
+        title = f"Salary after tax in {n} 2027"
+        desc = f"Salary after tax in {n} Municipality, Denmark, 2027: municipal tax {pct(kom, lang)}, church tax {pct(kir, lang)}. On DKK 40,000 a month you take home about {kr(net40, lang)}."
+        lead = f"The municipal tax in {n} is <b>{pct(kom, lang)}</b> in 2027, and the church tax is <b>{pct(kir, lang)}</b>. On a monthly salary of DKK 40,000 you take home about <b>{kr(net40, lang)}</b> a month."
+        facts = [("Municipal tax 2027", pct(kom, lang)), ("Church tax 2027", pct(kir, lang)), ("Rank", f"no. {RANK[n]} of 98 (1 = lowest tax)"),
+                 ("Compared with the average", f"{'+' if diff >= 0 else '−'}{kr(abs(diff), lang)} a year at DKK 40,000/month")]
+        ch = "unchanged from 2026" if abs(change) < 0.005 else f"{'up' if change > 0 else 'down'} from {pct(kom26, lang)} in 2026"
+        body_text = f"""<h2>Take-home pay in {n} at different salaries</h2>
+<p>Paid out per month in 2027 with a 4 % own pension contribution and ATP – without and with church tax.</p>
+<table><tr><th>Monthly salary before tax</th><th class="n">Take-home</th><th class="n">With church tax</th></tr>{rows}</table>
+<div class="callout"><img src="{r}assets/icons/nettoloen.webp" alt="" width="56" height="56"><div><b>Calculate your own pay in {n}</b><p>With your salary, pension and deductions – for 2026 and 2027.</p></div><a class="btn primary" href="{calc_link(lang, r, n)}">Calculate</a></div>
+<h2>Tax in {n}</h2>
+<p>The municipal tax is {pct(kom, lang)} ({ch}). The average across Denmark's 98 municipalities is {pct(AVG['kommune' + Y], lang)}. On DKK 40,000 a month that means about {kr(abs(diff), lang)} {'more' if diff >= 0 else 'less'} a year than in an average municipality.</p>
+<p>On top of municipal tax everyone pays the labour market contribution (8 %) and bottom tax (12.01 %); high earners also pay middle and top tax. See the <a href="{r}{url(p_guide('loen', lang))}">guide to salary after tax in 2027</a>.</p>
+<h2>Municipalities with similar tax</h2><p>{sim_links}. See <a href="{r}{url(p_munis(lang))}">all 98 municipalities</a>.</p>"""
+        faq = [(f"What is the municipal tax in {n} in 2027?", f"{pct(kom, lang)}. The church tax is {pct(kir, lang)}."),
+               (f"How much do I take home from DKK 40,000 in {n}?", f"About {kr(net40, lang)} a month in 2027 with a 4 % own pension and ATP, without church tax.")]
+    facts_html = "".join(f'<div class="fact"><b>{b}</b><span>{a}</span></div>' for a, b in facts)
+    crumb = f'<p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_munis(lang))}">{"Løn efter skat i alle kommuner" if da else "Salary after tax by municipality"}</a></p>'
+    note = ("Vejledende beregning med Skatteministeriets og Danmarks Statistiks satser for 2027 – ikke skatterådgivning. Din forskudsopgørelse viser dine egne tal." if da else
+            "A guide using the Danish Ministry of Taxation's and Statistics Denmark's 2027 rates – not tax advice. Your preliminary income assessment shows your own figures.")
+    body = f"""<div class="wrap"><article class="article">{crumb}
+<h1>{e(title)}</h1><p class="lead">{lead}</p>
+<div class="facts" style="margin:22px 0">{facts_html}</div>
+{body_text}
+<h2>{T[lang]['faq']}</h2>{faq_html(faq)}
+<p class="note">{note}</p></article></div>"""
+    return path, shell(path, title + " | Nyfjord", desc, body, jsonld=[faq_ld(faq)])
+
+def munis_page(lang):
+    path = p_munis(lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang))
+    order = sorted(KOMMUNER, key=lambda k: (k["kommune" + Y], k["name"]))
+    rows = "".join(f'<tr><td class="n">{RANK[k["name"]]}</td><td><a href="{r}{url(p_muni(k, lang))}">{k["name"]}</a></td><td class="n">{pct(k["kommune" + Y], lang)}</td><td class="n">{pct(k["kirke" + Y], lang)}</td><td class="n">{kr(salary.monthly_net(40000, k), lang)}</td></tr>' for k in order)
+    if da:
+        title = "Løn efter skat i alle 98 kommuner 2027"; desc = "Kommuneskat, kirkeskat og udbetalt løn ved 40.000 kr. om måneden i alle 98 kommuner i 2027 – fra laveste til højeste skat."
+        lead = f"Kommuneskatten går fra {pct(order[0]['kommune' + Y], lang)} i {order[0]['name']} til {pct(order[-1]['kommune' + Y], lang)} i {order[-1]['name']}. Her er alle 98 kommuner – med den udbetalte løn ved 40.000 kr. om måneden."
+        head = '<tr><th class="n">#</th><th>Kommune</th><th class="n">Kommuneskat</th><th class="n">Kirkeskat</th><th class="n">Udbetalt ved 40.000 kr.</th></tr>'
+    else:
+        title = "Salary after tax in all 98 Danish municipalities 2027"; desc = "Municipal tax, church tax and take-home pay at DKK 40,000 a month in all 98 Danish municipalities in 2027 – from lowest to highest tax."
+        lead = f"Municipal tax ranges from {pct(order[0]['kommune' + Y], lang)} in {order[0]['name']} to {pct(order[-1]['kommune' + Y], lang)} in {order[-1]['name']}. Here are all 98 municipalities – with take-home pay at DKK 40,000 a month."
+        head = '<tr><th class="n">#</th><th>Municipality</th><th class="n">Municipal tax</th><th class="n">Church tax</th><th class="n">Take-home at DKK 40,000</th></tr>'
+    body = f"""<div class="wrap"><article class="article"><p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_calcs(lang))}">{T[lang]['calcs']}</a></p>
+<h1>{e(title)}</h1><p class="lead">{lead}</p>
+<table>{head}{rows}</table>
+<p class="note">{"Udbetalt pr. måned med 4 % egen pension og ATP, uden kirkeskat. Satser: Danmarks Statistik (PSKAT) og Skatteministeriet." if da else "Take-home per month with a 4 % own pension and ATP, without church tax. Rates: Statistics Denmark (PSKAT) and the Ministry of Taxation."}</p>
+</article></div>"""
+    return path, shell(path, title + " | Nyfjord", desc, body)
+
+def amount_page(a, lang):
+    path = p_amount(a, lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang))
+    avg = salary.calc(a * 12, Y, AVG); net = avg["net"] / 12
+    byname = {k["name"]: k for k in KOMMUNER}
+    lo, hi = min(KOMMUNER, key=lambda k: k["kommune" + Y]), max(KOMMUNER, key=lambda k: k["kommune" + Y])
+    sel = [byname[n] for n in BIG] + [lo, hi]
+    rows = "".join(f'<tr><td><a href="{r}{url(p_muni(k, lang))}">{k["name"]}</a></td><td class="n">{pct(k["kommune" + Y], lang)}</td><td class="n">{kr(salary.monthly_net(a, k), lang)}</td></tr>' for k in sel)
+    parts = [("AM-bidrag" if da else "Labour market contribution", avg["am"]), ("Bundskat" if da else "Bottom tax", avg["bund"]), ("Kommuneskat" if da else "Municipal tax", avg["kom"]),
+             ("Mellemskat" if da else "Middle tax", avg["mellem"]), ("Topskat" if da else "Top tax", avg["top"]), ("Pension (4 %)", avg["pension"]), ("ATP", avg["atp"])]
+    prow = "".join(f'<tr><td>{n_}</td><td class="n">{kr(v / 12, lang)}</td></tr>' for n_, v in parts if v > 0)
+    i = AMOUNTS.index(a); near = [x for x in AMOUNTS[max(0, i - 2): i + 3] if x != a]
+    near_links = " · ".join(f'<a href="{r}{url(p_amount(x, lang))}">{kr(x, lang)}</a>' for x in near)
+    if da:
+        title = f"{kr(a, lang)} efter skat 2027"
+        desc = f"Hvad er {kr(a, lang)} om måneden efter skat i 2027? Ca. {kr(net, lang)} udbetalt i en gennemsnitlig kommune – se tallet i din kommune."
+        lead = f"Med en månedsløn på <b>{kr(a, lang)}</b> før skat får du ca. <b>{kr(net, lang)}</b> udbetalt om måneden i 2027 i en gennemsnitlig kommune (4 % egen pension og ATP, uden kirkeskat)."
+        h_k, h_p = "Udbetalt i forskellige kommuner", "Hvor pengene går hen (gennemsnitlig kommune)"
+        head = '<tr><th>Kommune</th><th class="n">Kommuneskat</th><th class="n">Udbetalt</th></tr>'
+        cta = ("Beregn med din egen kommune", "Læg din pension, kirkeskat og fradrag ind.", "Beregn løn")
+        more = f"<h2>Andre lønninger</h2><p>{near_links}</p>"
+        faq = [(f"Hvad er {kr(a, lang)} efter skat?", f"Ca. {kr(net, lang)} om måneden i 2027 i en gennemsnitlig kommune med 4 % egen pension og ATP."),
+               ("Betyder kommunen noget?", f"Ja. I {lo['name']} får du ca. {kr(salary.monthly_net(a, lo), lang)}, i {hi['name']} ca. {kr(salary.monthly_net(a, hi), lang)} om måneden.")]
+    else:
+        title = f"DKK {a:,} after tax in Denmark 2027"
+        desc = f"What is DKK {a:,} a month after tax in Denmark in 2027? About {kr(net, lang)} take-home in an average municipality – see your own municipality."
+        lead = f"On a monthly salary of <b>{kr(a, lang)}</b> before tax you take home about <b>{kr(net, lang)}</b> a month in 2027 in an average Danish municipality (4 % own pension and ATP, without church tax)."
+        h_k, h_p = "Take-home in different municipalities", "Where the money goes (average municipality)"
+        head = '<tr><th>Municipality</th><th class="n">Municipal tax</th><th class="n">Take-home</th></tr>'
+        cta = ("Calculate with your own municipality", "Add your pension, church tax and deductions.", "Calculate")
+        more = f"<h2>Other salaries</h2><p>{near_links}</p>"
+        faq = [(f"What is DKK {a:,} after tax in Denmark?", f"About {kr(net, lang)} a month in 2027 in an average municipality with a 4 % own pension and ATP."),
+               ("Does the municipality matter?", f"Yes. In {lo['name']} you take home about {kr(salary.monthly_net(a, lo), lang)}, in {hi['name']} about {kr(salary.monthly_net(a, hi), lang)} a month.")]
+    body = f"""<div class="wrap"><article class="article"><p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_calcs(lang))}">{T[lang]['calcs']}</a></p>
+<h1>{e(title)}</h1><p class="lead">{lead}</p>
+<h2>{h_k}</h2><table>{head}{rows}</table>
+<div class="callout"><img src="{r}assets/icons/nettoloen.webp" alt="" width="56" height="56"><div><b>{cta[0]}</b><p>{cta[1]}</p></div><a class="btn primary" href="{calc_link(lang, r, gross=a)}">{cta[2]}</a></div>
+<h2>{h_p}</h2><table>{prow}<tr><td><b>{"Udbetalt" if da else "Take-home"}</b></td><td class="n"><b>{kr(net, lang)}</b></td></tr></table>
+{more}
+<h2>{T[lang]['faq']}</h2>{faq_html(faq)}
+<p class="note">{"Gennemsnitlig kommune = gennemsnittet af de 98 kommuners skatteprocenter. Vejledende – ikke skatterådgivning." if da else "Average municipality = the average of the 98 municipalities' tax rates. A guide – not tax advice."}</p>
+</article></div>"""
+    return path, shell(path, title + " | Nyfjord", desc, body, jsonld=[faq_ld(faq)])
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -461,6 +603,7 @@ def main():
         if os.path.isdir(full): shutil.rmtree(full)
         elif os.path.exists(full): os.remove(full)
     pages = [home(l) for l in LANGS] + [app_page(k, l) for k in ORDER for l in LANGS] + [guide_page(g, l) for g in GUIDES for l in LANGS]
+    pages += [muni_page(k, l) for k in KOMMUNER for l in LANGS] + [munis_page(l) for l in LANGS] + [amount_page(a, l) for a in AMOUNTS for l in LANGS]
     pages += [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
     for path, text in pages:
         write(path, text)

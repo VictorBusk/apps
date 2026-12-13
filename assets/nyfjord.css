@@ -179,3 +179,4 @@ footer p{max-width:280px}
 
 h1,h2,h3,.head p,.lead{text-wrap:balance}
 .article .crumb a{color:var(--muted);text-decoration:none}
+.article .facts{grid-template-columns:1fr 1fr}.article .fact b{font-size:20px;letter-spacing:-.01em}
