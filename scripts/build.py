@@ -552,8 +552,9 @@ def amount_page(a, lang):
     path = p_amount(a, lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang))
     avg = salary.calc(a * 12, Y, AVG); net = avg["net"] / 12
     byname = {k["name"]: k for k in KOMMUNER}
-    lo, hi = min(KOMMUNER, key=lambda k: k["kommune" + Y]), max(KOMMUNER, key=lambda k: k["kommune" + Y])
-    sel = [byname[n] for n in BIG] + [lo, hi]
+    order = sorted(KOMMUNER, key=lambda k: (k["kommune" + Y], k["name"]))  # same order as the overview page
+    lo, hi = order[0], order[-1]
+    sel = [byname[n] for n in BIG] + [x for x in (lo, hi) if x["name"] not in BIG]
     rows = "".join(f'<tr><td><a href="{r}{url(p_muni(k, lang))}">{k["name"]}</a></td><td class="n">{pct(k["kommune" + Y], lang)}</td><td class="n">{kr(salary.monthly_net(a, k), lang)}</td></tr>' for k in sel)
     parts = [("AM-bidrag" if da else "Labour market contribution", avg["am"]), ("Bundskat" if da else "Bottom tax", avg["bund"]), ("Kommuneskat" if da else "Municipal tax", avg["kom"]),
              ("Mellemskat" if da else "Middle tax", avg["mellem"]), ("Topskat" if da else "Top tax", avg["top"]), ("Pension (4 %)", avg["pension"]), ("ATP", avg["atp"])]
