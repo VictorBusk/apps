@@ -44,6 +44,8 @@ def p_munis(l): return "nettoloen/kommuner/index.html" if l == "da" else "calcul
 def p_amount(a, l): return (f"nettoloen/{a}-kr-efter-skat/index.html" if l == "da" else f"calculators/salary-after-tax/{a}-dkk-after-tax/index.html")
 PAIRS += [(p_muni(k, "en"), p_muni(k, "da")) for k in KOMMUNER] + [(p_munis("en"), p_munis("da"))]
 PAIRS += [(p_amount(a, "en"), p_amount(a, "da")) for a in AMOUNTS]
+def p_expat(l): return "moving-to-denmark/index.html" if l == "en" else "da/ny-i-danmark/index.html"
+PAIRS += [(p_expat("en"), p_expat("da"))]
 COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
 LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
 
@@ -271,6 +273,7 @@ def home(lang):
 <section id="guides"><div class="wrap">
   <div class="head"><div class="kicker">{h['guides_k']}</div><h2>{h['guides_h']}</h2><p>{h['guides_p']}</p></div>
   <div class="guides">{guide_cards(lang, r)}</div>
+  <p style="text-align:center;margin-top:22px"><a class="btn ghost" href="{r}{url(p_expat(lang))}">{"Ny i Danmark? Det vigtigste om penge →" if lang == "da" else "New to Denmark? The money essentials →"}</a></p>
 </div></section>
 <section id="how" class="alt"><div class="wrap">
   <div class="head"><div class="kicker">{h['how_k']}</div><h2>{h['how_h']}</h2><p>{h['how_p']}</p></div>
@@ -379,6 +382,7 @@ def guide_index(lang):
 <section style="padding-top:30px"><div class="wrap">
   <div class="head"><div class="kicker">{t['guides']}</div><h2>{h}</h2><p>{p}</p></div>
   <div class="guides">{guide_cards(lang, r)}</div>
+  <p style="text-align:center;margin-top:22px"><a class="btn ghost" href="{r}{url(p_expat(lang))}">{"Ny i Danmark? Det vigtigste om penge →" if lang == "da" else "New to Denmark? The money essentials →"}</a></p>
 </div></section>"""
     title = "Guider – barsel, løn efter skat, SU og feriepenge | Nyfjord" if lang == "da" else "Guides – Danish parental leave, salary after tax, SU and holiday pay | Nyfjord"
     desc = "Korte danske guider til barsel 2027, løn efter skat, SU-fribeløb og feriepenge – med officielle tal og gratis beregnere." if lang == "da" else \
@@ -592,6 +596,42 @@ def amount_page(a, lang):
 </article></div>"""
     return path, shell(path, title + " | Nyfjord", desc, body, jsonld=[faq_ld(faq)])
 
+
+def expat_page(lang):
+    path = p_expat(lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang))
+    def g(k): return f'{r}{url(p_guide(k, lang))}'
+    calc = {t[3]: r + t[0] for t in TOOLS[lang]}
+    if da:
+        title = "Ny i Danmark: løn, skat, ferie, SU og barsel 2027"
+        desc = "Det vigtigste om penge, når man flytter til Danmark: løn efter skat, kommuneskat, feriepenge, SU og barsel – med 2027-tallene og gratis beregnere."
+        lead = "Skal du arbejde, studere eller have børn i Danmark? Her er det vigtigste om penge – med de officielle tal for 2027 og en gratis beregner til hvert emne."
+        items = [("salary", "Løn efter skat", f'Alle betaler 8 % AM-bidrag, bundskat og kommuneskat (23,39–26,3 % i 2027). De første 55.700 kr. om året er skattefrie (personfradrag). <a href="{calc["Løn efter skat"]}">Beregn din løn</a> · <a href="{r}{url(p_munis(lang))}">alle 98 kommuner</a> · <a href="{g("loen")}">guide</a>'),
+                 ("holiday", "Ferie og feriepenge", f'Du optjener 25 feriedage om året. Med løn under ferie får du 1 % ferietillæg; ellers 12,5 % i feriepenge. <a href="{calc["Feriepenge"]}">Beregn ferie</a> · <a href="{g("ferie")}">guide</a>'),
+                 ("su", "Studerende og SU", f'SU for udeboende er 7.608 kr. om måneden i 2027, og du må tjene 21.351 kr. om måneden ved siden af. <a href="{calc["SU-fribeløb"]}">Beregn fribeløb</a> · <a href="{g("su_rates")}">SU-satser</a>'),
+                 ("baby", "Barsel", f'Hver forælder har 24 ugers barsel efter fødslen, heraf 11 øremærkede, med op til 5.195 kr. om ugen. <a href="{calc["Barselsberegner"]}">Planlæg barsel</a> · <a href="{g("barsel")}">guide</a>')]
+        h = "Det vigtigste"
+    else:
+        title = "Moving to Denmark: salary, tax, holiday pay, SU and parental leave 2027"
+        desc = "The money basics when you move to Denmark: salary after tax, municipal tax, holiday pay, the SU student grant and parental leave – with the 2027 figures and free calculators."
+        lead = "Coming to Denmark to work, study or start a family? Here are the money basics – with the official 2027 figures and a free calculator for each topic, in English."
+        items = [("salary", "Salary after tax", f'Everyone pays the 8 % labour market contribution, bottom tax and municipal tax (23.39–26.3 % in 2027). The first DKK 55,700 a year is tax-free (personal allowance). <a href="{calc["Salary after tax"]}">Calculate your pay</a> · <a href="{r}{url(p_munis(lang))}">all 98 municipalities</a> · <a href="{g("loen")}">guide</a>'),
+                 ("holiday", "Holidays and holiday pay", f'You earn 25 holiday days a year. With paid holiday you get a 1 % supplement; otherwise 12.5 % holiday pay. <a href="{calc["Holiday pay"]}">Calculate</a> · <a href="{g("ferie")}">guide</a>'),
+                 ("su", "Students and SU", f'The SU student grant is DKK 7,608 a month living away from home in 2027, and you can earn DKK 21,351 a month on the side. <a href="{calc["SU income limit"]}">Calculate</a> · <a href="{g("su_rates")}">SU rates</a>'),
+                 ("baby", "Parental leave", f'Each parent has 24 weeks of leave after the birth, 11 of them earmarked, with up to DKK 5,195 a week. <a href="{calc["Parental leave"]}">Plan your leave</a> · <a href="{g("barsel")}">guide</a>')]
+        h = "The essentials"
+    cards = "".join(f'<div class="value"><div class="ic">{ic(i)}</div><h3>{n}</h3><p>{t}</p></div>' for i, n, t in items)
+    body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {T[lang]['guides']}</p></div>
+<div class="phero"><div class="wrap" style="max-width:820px"><h1>{e(title)}</h1><p class="lead">{lead}</p></div></div>
+<section style="padding-top:10px"><div class="wrap">
+  <div class="head"><h2>{h}</h2></div>
+  <div class="fgrid" style="grid-template-columns:repeat(2,1fr)">{cards}</div>
+</div></section>
+<section class="alt"><div class="wrap">
+  <div class="head"><div class="kicker">{T[lang]['guides']}</div><h2>{"Alle guider" if da else "All guides"}</h2></div>
+  <div class="guides">{guide_cards(lang, r)}</div>
+</div></section>"""
+    return path, shell(path, title + " | Nyfjord", desc, body)
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -605,7 +645,7 @@ def main():
         elif os.path.exists(full): os.remove(full)
     pages = [home(l) for l in LANGS] + [app_page(k, l) for k in ORDER for l in LANGS] + [guide_page(g, l) for g in GUIDES for l in LANGS]
     pages += [muni_page(k, l) for k in KOMMUNER for l in LANGS] + [munis_page(l) for l in LANGS] + [amount_page(a, l) for a in AMOUNTS for l in LANGS]
-    pages += [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
+    pages += [expat_page(l) for l in LANGS] + [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
     for path, text in pages:
         write(path, text)
     for path, k in LEGACY.items():
