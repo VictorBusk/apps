@@ -23,7 +23,7 @@ if cvr or email:
         for path in glob.glob(f"{root}/**/*", recursive=True):
             if not path.endswith((".html", ".js", ".py", ".json")): continue
             t = open(path, encoding="utf-8").read()
-            n = t.replace("contact.nyfjord+feedback@gmail.com", f"feedback@{domain}").replace("contact.nyfjord@gmail.com", email)
+            n = t.replace("feedback@nyfjord.com", f"feedback@{domain}").replace("hello@nyfjord.com", email)
             if n != t: open(path, "w", encoding="utf-8").write(n)
     subprocess.run([sys.executable, f"{root}/scripts/build.py"], check=True)
     print("company details updated – check the feedback@ address exists before going live")

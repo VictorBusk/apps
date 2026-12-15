@@ -25,7 +25,8 @@ APPS = {
                "da": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"]},
         web={"en": "calculators/su-income-limit/", "da": "fribeloeb/"}),
 }
-ORDER = ["packed", "trippilot", "kitchen", "nettoloen", "barsel", "fribeloeb"]
+# "kitchen" is left out until the app is released and its name is checked (Victor, 16 Dec 2026).
+ORDER = ["packed", "trippilot", "nettoloen", "barsel", "fribeloeb"]
 
 TEXT = {
 "packed": {
@@ -510,22 +511,22 @@ PRIVACY = {
 <h2>Sharing a list</h2><p>If you invite someone to your shopping list, Apple's iCloud shares it with the people you choose. Only they can see it, and you can stop sharing at any time.</p>
 <h2>Importing recipes</h2><p>When you import a recipe, your iPhone fetches the page you chose directly from that website (or, for TikTok, its public link preview) – like opening it in Safari. Photos are read on your phone. Nothing is sent to us.</p>
 <h2>AI features</h2><p>The AI chef, smart import and substitutes use Apple Intelligence on your iPhone. Your text and photos are processed on the device and are not uploaded.</p>
-<h2>Other connections</h2><p>The app downloads a public settings file for partner links (victorbusk.github.io/apps/affiliates.json). Partner links are marked "Ad"; if you buy, we may earn a commission at no extra cost to you.</p>
+<h2>Other connections</h2><p>The app downloads a public settings file for partner links (nyfjord.com/affiliates.json). Partner links are marked "Ad"; if you buy, we may earn a commission at no extra cost to you.</p>
 <h2>Purchases</h2><p>Kitchen Pro is sold through Apple's App Store, which handles payment. The app only receives confirmation that the purchase is active.</p>"""),
   "da": dict(updated="13. december 2026", body="""<p>Kitchen er en app til opskrifter, madplan og indkøbsliste lavet af Nyfjord, Danmark. Kort sagt: <strong>vi indsamler, sælger og ser ikke dine data.</strong> Der er ingen konto, ingen server hos os, ingen statistik og ingen sporing.</p>
 <h2>Data på din enhed og i din iCloud</h2><p>Opskrifter, billeder, noter, madplaner og indkøbslister gemmes på din iPhone. Er du logget ind på iCloud, synkroniseres de privat mellem dine egne enheder via Apples iCloud efter Apples privatlivspolitik. Vi kan ikke læse dem.</p>
 <h2>Deling af en liste</h2><p>Inviterer du nogen til din indkøbsliste, deler Apples iCloud den med de personer, du vælger. Kun de kan se den, og du kan stoppe delingen når som helst.</p>
 <h2>Import af opskrifter</h2><p>Når du henter en opskrift, henter din iPhone den side, du har valgt, direkte fra hjemmesiden (eller for TikTok dens offentlige link-forhåndsvisning) – ligesom når du åbner den i Safari. Billeder læses på telefonen. Intet sendes til os.</p>
 <h2>AI-funktioner</h2><p>AI-kokken, smart import og erstatninger bruger Apple Intelligence på din iPhone. Din tekst og dine billeder behandles på enheden og uploades ikke.</p>
-<h2>Andre forbindelser</h2><p>Appen henter en offentlig indstillingsfil til partnerlinks (victorbusk.github.io/apps/affiliates.json). Partnerlinks er markeret "Reklame"; køber du, kan vi få provision uden ekstra udgift for dig.</p>
+<h2>Andre forbindelser</h2><p>Appen henter en offentlig indstillingsfil til partnerlinks (nyfjord.com/affiliates.json). Partnerlinks er markeret "Reklame"; køber du, kan vi få provision uden ekstra udgift for dig.</p>
 <h2>Køb</h2><p>Kitchen Pro sælges via Apples App Store, som håndterer betalingen. Appen får kun besked om, at købet er aktivt.</p>"""),
 },
 "packed": {
-  "en": dict(updated="5 December 2026", body="""<p>Packed is a packing-list app made by Nyfjord, Denmark. <strong>Packed collects no data at all.</strong> Your lists are stored only on your phone. There is no account, no server, no analytics and no tracking. The app only downloads a public settings file for partner links (victorbusk.github.io/apps/affiliates.json) and talks to Apple or Google Play for purchases – nothing about you is sent.</p>
+  "en": dict(updated="5 December 2026", body="""<p>Packed is a packing-list app made by Nyfjord, Denmark. <strong>Packed collects no data at all.</strong> Your lists are stored only on your phone. There is no account, no server, no analytics and no tracking. The app only downloads a public settings file for partner links (nyfjord.com/affiliates.json) and talks to Apple or Google Play for purchases – nothing about you is sent.</p>
 <h2>Partner links</h2><p>Some items can be bought on Amazon through a partner link marked "Ad". If you buy, we may earn a commission at no extra cost to you. Amazon's own privacy policy applies on their site.</p>
 <h2>Notifications</h2><p>If you turn on reminders, Packed schedules local notifications on your phone. Nothing is sent anywhere.</p>
 <h2>Purchases</h2><p>Packed Pro is sold through Apple's App Store and Google Play. They handle payment; the app only receives confirmation that the purchase is active.</p>"""),
-  "da": dict(updated="5. december 2026", body="""<p>Packed er en pakkeliste-app lavet af Nyfjord, Danmark. <strong>Packed indsamler ingen data.</strong> Dine lister gemmes kun på din telefon. Der er ingen konto, ingen server, ingen statistik og ingen sporing. Appen henter kun en offentlig indstillingsfil til partnerlinks (victorbusk.github.io/apps/affiliates.json) og taler med Apple eller Google Play ved køb – intet om dig bliver sendt.</p>
+  "da": dict(updated="5. december 2026", body="""<p>Packed er en pakkeliste-app lavet af Nyfjord, Danmark. <strong>Packed indsamler ingen data.</strong> Dine lister gemmes kun på din telefon. Der er ingen konto, ingen server, ingen statistik og ingen sporing. Appen henter kun en offentlig indstillingsfil til partnerlinks (nyfjord.com/affiliates.json) og taler med Apple eller Google Play ved køb – intet om dig bliver sendt.</p>
 <h2>Partnerlinks</h2><p>Nogle ting kan købes hos Amazon via et partnerlink markeret "Reklame". Køber du, kan vi få provision uden ekstra udgift for dig. Amazons egen privatlivspolitik gælder på deres side.</p>
 <h2>Notifikationer</h2><p>Slår du påmindelser til, planlægger Packed lokale notifikationer på din telefon. Intet sendes nogen steder hen.</p>
 <h2>Køb</h2><p>Packed Pro sælges via Apples App Store og Google Play. De håndterer betalingen; appen får kun besked om, at købet er aktivt.</p>"""),

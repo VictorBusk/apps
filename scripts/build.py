@@ -12,7 +12,7 @@ from content import APPS, ORDER, TEXT, TOOLS, GUIDES, GUIDE_META, GUIDE_TEXT, PR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nyfjord.com/"
-COMPANY = {"email": "contact.nyfjord@gmail.com", "cvr": "46996364"}  # set "cvr": "12345678" when it arrives
+COMPANY = {"email": "hello@nyfjord.com", "cvr": "46996364"}  # set "cvr": "12345678" when it arrives
 YEAR = 2026
 e = html.escape
 LANGS = ("en", "da")
