@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SU income limit 2027 – how much can you earn on SU? | Fribeløb calculator</title>
+<title>SU income limit 2026 and 2027 – how much can you earn on SU? | Fribeløb calculator</title>
 <meta name="description" content="Free SU income limit (fribeløb) calculator for 2026 and 2027: see how much you can earn next to the Danish student grant, and what you'd have to pay back if you earn too much. Rates from su.dk.">
 <link rel="canonical" href="https://nyfjord.com/calculators/su-income-limit/">
-<meta property="og:title" content="SU income limit 2027 – how much can you earn on SU? | Fribeløb calculator">
+<meta property="og:title" content="SU income limit 2026 and 2027 – how much can you earn on SU? | Fribeløb calculator">
 <meta property="og:description" content="See how much you can earn next to the Danish student grant (SU) in 2026 and 2027 – rates from su.dk.">
 <meta property="og:url" content="https://nyfjord.com/calculators/su-income-limit/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SU income limit calculator","url":"https://nyfjord.com/calculators/su-income-limit/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
@@ -61,7 +61,7 @@ $('n').textContent=kr(Math.abs(x.roomPay));$('sub').textContent=over?'in pay bef
 $('fb').textContent='Limit '+kr(x.fb);$('cnt').textContent='Counted '+kr(x.inc);$('rep').textContent=over?`You'll probably have to pay back about ${kr(x.rep)} of your SU (before any discount).`:'';
 const r=S.years[y];$('rates').textContent=`${y}: income limit per month with SU ${kr(r.laveste)}, with SU opted out ${kr(r.mellemste)}, without SU entitlement ${kr(r.hoejeste)}. SU living away from home ${kr(r.udeboende)} per month. Per child under 18: +${kr(r.perBarn)} a year.`}
 fetch('../../fribeloeb/su.json').then(r=>r.json()).then(s=>{S=s;const ys=Object.keys(s.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
-const now=new Date();const want=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];
+const now=new Date();const q=new URLSearchParams(location.search).get('aar')||new URLSearchParams(location.search).get('year');const want=q||String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];const cur=String(now.getFullYear());if(now.getMonth()===11&&ys.includes(cur)&&$('year').value!==cur){const b=document.createElement('button');b.type='button';b.className='nf-yearnote';b.textContent='The year is almost over – check if you earned too much in '+cur+' →';b.onclick=()=>{$('year').value=cur;$('su').value=S.years[cur].udeboende;$('year').dispatchEvent(new Event('input',{bubbles:true}));b.remove()};$('year').closest('.card').before(b)}
 $('su').value=s.years[$('year').value].udeboende;document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()});
 </script><script src="../../assets/site.js" defer></script>
 </body></html>
