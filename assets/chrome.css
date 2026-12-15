@@ -55,3 +55,25 @@ details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .nf-lang a{padding:5px 10px;text-decoration:none!important;color:var(--nf-muted)!important}.nf-lang a.on{background:var(--nf-chip);color:var(--nf-accent)!important}
 @media (max-width:560px){.nf-nav nav a.nf-hide{display:none}}
 .nf-legal a{color:inherit}
+
+/* Calculator controls: switches instead of checkboxes, − / + steppers instead of spin arrows, rounded fields and selects.
+   Colours come from each calculator's own --accent/--line/--card, so every calculator keeps its look. */
+main input[type=number],main input[type=text],main select{-webkit-appearance:none;appearance:none}
+main input[type=number],main input[type=text],main input[type=date],main select{font:inherit;font-weight:600;font-variant-numeric:tabular-nums;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line,var(--nf-line));background:var(--card,var(--nf-card));color:var(--text,var(--nf-text));transition:border-color .15s,box-shadow .15s}
+main input[type=number]::-webkit-inner-spin-button,main input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+main input[type=number]{-moz-appearance:textfield}
+main input[type=date]{color-scheme:light dark;min-height:44px}
+main input:focus-visible,main select:focus-visible{outline:none;border-color:var(--accent,var(--nf-accent));box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,var(--nf-accent)) 18%,transparent)}
+main select{cursor:pointer;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a94a0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
+main input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:50px;height:30px;max-width:none;margin:0;padding:0;border:0;border-radius:99px;cursor:pointer;background:color-mix(in srgb,var(--muted,var(--nf-muted)) 32%,transparent);transition:background .2s}
+main input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.3,.7,.4,1)}
+main input[type=checkbox]:checked{background:var(--accent,var(--nf-accent))}
+main input[type=checkbox]:checked::before{transform:translateX(20px)}
+main input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,var(--nf-accent)) 22%,transparent)}
+.nf-step{display:inline-flex;align-items:center;gap:2px;flex:none;padding:3px;border-radius:99px;border:1.5px solid var(--line,var(--nf-line));background:var(--card,var(--nf-card))}
+.nf-step input[type=number]{width:3.4em!important;max-width:none!important;padding:6px 2px!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
+.nf-step span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:20px;font-weight:700;line-height:1;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--accent,var(--nf-accent));background:color-mix(in srgb,var(--accent,var(--nf-accent)) 12%,transparent);transition:background .15s,transform .1s}
+.nf-step span:hover{background:color-mix(in srgb,var(--accent,var(--nf-accent)) 20%,transparent)}
+.nf-step span:active{transform:scale(.92)}
+.nf-step span[aria-disabled=true]{opacity:.35;cursor:default}
+.nf-step:focus-within{border-color:var(--accent,var(--nf-accent))}

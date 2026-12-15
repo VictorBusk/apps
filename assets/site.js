@@ -83,4 +83,35 @@
     ${col('Nyfjord', [[L('Sådan arbejder vi', 'How we work'), links.home + '#how'], [L('Presse', 'Press'), links.press]])}
   </div><div class="nf-wrap nf-legal">© 2026 Nyfjord · ${L('Danmark', 'Denmark')}${CVR ? ' · CVR ' + CVR : ''} · <a href="mailto:hello@nyfjord.com">${L('Kontakt', 'Contact')}</a></div>`;
   document.body.appendChild(footer);
+
+  // Small-range number fields (months, hours, children…) get − / + buttons instead of the browser's spin arrows.
+  // The buttons are spans, not <button>s, so a tap on the label text doesn't press them.
+  document.querySelectorAll('main input[type=number]').forEach(input => {
+    const min = parseFloat(input.min), max = parseFloat(input.max);
+    if (isNaN(min) || isNaN(max) || max - min > 100) return;
+    const step = parseFloat(input.step) || 1;
+    const wrap = document.createElement('span'); wrap.className = 'nf-step';
+    const btn = (sign, label) => {
+      const b = document.createElement('span');
+      b.textContent = sign > 0 ? '+' : '−'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', label);
+      const go = e => {
+        e.preventDefault();
+        const v = parseFloat(input.value), base = isNaN(v) ? (sign > 0 ? min - step : max + step) : v;
+        input.value = Math.min(max, Math.max(min, Math.round((base + sign * step) / step) * step));
+        input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
+        sync();
+      };
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      return b;
+    };
+    const minus = btn(-1, L('Færre', 'Less')), plus = btn(1, L('Flere', 'More'));
+    const sync = () => {
+      const v = parseFloat(input.value);
+      minus.setAttribute('aria-disabled', !isNaN(v) && v <= min); plus.setAttribute('aria-disabled', !isNaN(v) && v >= max);
+    };
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(minus, input, plus);
+    input.addEventListener('input', sync); sync();
+  });
 })();
