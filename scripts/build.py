@@ -181,7 +181,7 @@ def guide_cards(lang, r):
 HOME = {
     "en": dict(title="Nyfjord – small, useful apps from Denmark",
                desc="Nyfjord makes small, honest apps and free calculators: Danish salary after tax, SU, parental leave, packing lists and trip planning. No account, no tracking, pay once.",
-               eyebrow="Packed is now on the App Store", h1="Small apps that <span>just help.</span>",
+               eyebrow="4 apps now on the App Store", h1="Small apps that <span>just help.</span>",
                lead="Nyfjord makes focused, honest apps for everyday questions – what you'll actually be paid, how to share parental leave, what to pack for the trip. Made in Denmark.",
                cta1="Explore the apps", cta2="Free calculators",
                stats=[("5", "apps for iPhone"), ("5", "free web calculators"), ("0", "trackers or ads"), ("🇩🇰", "made in Denmark")],
@@ -203,7 +203,7 @@ HOME = {
                shots=["nettoloen-1salary", "packed-1home", "trippilot-2plan"]),
     "da": dict(title="Nyfjord – små, nyttige apps fra Danmark",
                desc="Nyfjord laver små, ærlige apps og gratis beregnere: løn efter skat, SU-fribeløb, barsel, pakkelister og rejseplanlægning. Ingen konto, ingen sporing, betal én gang.",
-               eyebrow="Packed er nu i App Store", h1="Små apps, der <span>bare hjælper.</span>",
+               eyebrow="4 apps nu i App Store", h1="Små apps, der <span>bare hjælper.</span>",
                lead="Nyfjord laver fokuserede, ærlige apps til hverdagens spørgsmål – hvad du reelt får udbetalt, hvordan I deler barslen, og hvad der skal med på turen. Lavet i Danmark.",
                cta1="Se vores apps", cta2="Gratis beregnere",
                stats=[("5", "apps til iPhone"), ("5", "gratis beregnere"), ("0", "sporing eller reklamer"), ("🇩🇰", "lavet i Danmark")],
