@@ -163,7 +163,11 @@ def faq_ld(items):
 
 def store_button(a, lang):
     t = T[lang]
-    if a["live"]: return f'<a class="store" href="{a["store"]}">{ic("phone")}{t["get"]}</a>'
+    if a["live"]:  # Apple's official badge: black on light pages, white on dark (assets/badges, from Apple's marketing toolbox)
+        loc, alt = ("da-dk", "Hent i App Store") if lang == "da" else ("en-us", "Download on the App Store")
+        return (f'<a class="store-badge" href="{a["store"]}"><picture>'
+                f'<source srcset="/assets/badges/appstore-{loc}-white.svg" media="(prefers-color-scheme: dark)">'
+                f'<img src="/assets/badges/appstore-{loc}-black.svg" alt="{alt}" width="144" height="48"></picture></a>')
     return f'<span class="store off">{ic("phone")}{t["soon"]}</span>'
 
 def phone(src, r, alt="", lazy=True, cls=""):
