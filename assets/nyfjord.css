@@ -200,3 +200,5 @@ h1,h2,h3,.head p,.lead{text-wrap:balance}
   body{background:#fff;color:#000}.pl-group{border-color:#ccc;background:#fff}.pl-list{columns:2}.pl-chip{background:#eee;color:#000}}
 .facts{width:100%;border-collapse:collapse;font-size:15px}.facts th,.facts td{text-align:left;padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
 .facts th{color:var(--muted);font-weight:600;width:42%}.facts tr:first-child th,.facts tr:first-child td{border-top:0}
+.pl-langs{margin:26px 0 0;font-size:14px;color:var(--muted);line-height:1.9}.pl-langs span{font-weight:600;color:var(--text);margin-right:4px}.pl-langs a{color:var(--accent);text-decoration:none;white-space:nowrap}.pl-langs a:hover{text-decoration:underline}
+button.btn.ghost{color:var(--text);font-family:inherit;cursor:pointer}

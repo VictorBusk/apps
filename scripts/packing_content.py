@@ -178,3 +178,11 @@ PACK_UI = {
                tips="Gode råd til turen", other="Flere pakkelister", weather=dict(Hot="varmt vejr", Mild="mildt vejr", Cold="koldt vejr"),
                rain="regn", flying="med fly", driving="i bil eller tog"),
 }
+
+# Packing lists in German, Spanish, French, Italian and Brazilian Portuguese (only these pages exist in those languages).
+from packing_i18n import UI as _UI, TEXT as _TEXT
+PACK_UI.update(_UI)
+for _l, _trips in _TEXT.items():
+    for _k, _x in _trips.items():
+        PACK[_k][_l] = _x
+PACK_LANGS = ("en", "da", "de", "es", "fr", "it", "pt")

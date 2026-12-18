@@ -433,6 +433,1086 @@
      ]
     ]
    ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Reisepass / Ausweis",
+      1
+     ],
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Reiseversicherung",
+      1
+     ],
+     [
+      "Krankenversicherungskarte",
+      1
+     ],
+     [
+      "Bordkarten",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      4
+     ],
+     [
+      "Socken",
+      4
+     ],
+     [
+      "Oberteile",
+      3
+     ],
+     [
+      "Hosen",
+      1
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Pullover / Fleece",
+      1
+     ],
+     [
+      "Jacke",
+      1
+     ],
+     [
+      "Abend-Outfit",
+      1
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Bequeme Laufschuhe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ],
+     [
+      "Klarsichtbeutel für Flüssigkeiten (max. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ],
+     [
+      "Magenmittel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ],
+     [
+      "Reisestecker-Adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Tagestasche",
+      1
+     ],
+     [
+      "Trinkflasche",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sonstiges",
+    "📦",
+    [
+     [
+      "Nackenkissen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ],
+     [
+      "Online einchecken",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Pasaporte / DNI",
+      1
+     ],
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Datos del seguro de viaje",
+      1
+     ],
+     [
+      "Tarjeta sanitaria",
+      1
+     ],
+     [
+      "Tarjetas de embarque",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      4
+     ],
+     [
+      "Calcetines",
+      4
+     ],
+     [
+      "Camisetas",
+      3
+     ],
+     [
+      "Pantalones",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jersey / forro polar",
+      1
+     ],
+     [
+      "Chaqueta",
+      1
+     ],
+     [
+      "Ropa para salir",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ],
+     [
+      "Bolsa transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ],
+     [
+      "Medicina para el estómago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ],
+     [
+      "Adaptador de enchufe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Bolso de día",
+      1
+     ],
+     [
+      "Botella reutilizable",
+      1
+     ]
+    ]
+   ],
+   [
+    "Otros",
+    "📦",
+    [
+     [
+      "Almohada de viaje",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ],
+     [
+      "Facturar online",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Passeport / carte d'identité",
+      1
+     ],
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Assurance voyage",
+      1
+     ],
+     [
+      "Carte d'assurance maladie",
+      1
+     ],
+     [
+      "Cartes d'embarquement",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      4
+     ],
+     [
+      "Chaussettes",
+      4
+     ],
+     [
+      "Hauts",
+      3
+     ],
+     [
+      "Pantalons",
+      1
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Pull / polaire",
+      1
+     ],
+     [
+      "Veste",
+      1
+     ],
+     [
+      "Tenue de soirée",
+      1
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Chaussures de marche confortables",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ],
+     [
+      "Sac transparent pour liquides (100 ml max.)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ],
+     [
+      "Médicament pour l'estomac",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ],
+     [
+      "Adaptateur de prise",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Sac de jour",
+      1
+     ],
+     [
+      "Gourde",
+      1
+     ]
+    ]
+   ],
+   [
+    "Autres",
+    "📦",
+    [
+     [
+      "Coussin de voyage",
+      1
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ],
+     [
+      "S'enregistrer en ligne",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Passaporto / carta d'identità",
+      1
+     ],
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Assicurazione di viaggio",
+      1
+     ],
+     [
+      "Tessera sanitaria",
+      1
+     ],
+     [
+      "Carte d'imbarco",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      4
+     ],
+     [
+      "Calzini",
+      4
+     ],
+     [
+      "Maglie",
+      3
+     ],
+     [
+      "Pantaloni",
+      1
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Maglione / pile",
+      1
+     ],
+     [
+      "Giacca",
+      1
+     ],
+     [
+      "Outfit da sera",
+      1
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Scarpe comode da passeggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ],
+     [
+      "Busta trasparente per liquidi (max 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ],
+     [
+      "Farmaci per lo stomaco",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ],
+     [
+      "Adattatore per prese",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Borsa da giorno",
+      1
+     ],
+     [
+      "Borraccia",
+      1
+     ]
+    ]
+   ],
+   [
+    "Altro",
+    "📦",
+    [
+     [
+      "Cuscino da viaggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ],
+     [
+      "Fare il check-in online",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Passaporte / RG",
+      1
+     ],
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Seguro viagem",
+      1
+     ],
+     [
+      "Cartão do plano de saúde",
+      1
+     ],
+     [
+      "Cartões de embarque",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      4
+     ],
+     [
+      "Meias",
+      4
+     ],
+     [
+      "Blusas",
+      3
+     ],
+     [
+      "Calças",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Blusa / fleece",
+      1
+     ],
+     [
+      "Jaqueta",
+      1
+     ],
+     [
+      "Roupa para sair à noite",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ],
+     [
+      "Saco transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ],
+     [
+      "Remédio para o estômago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ],
+     [
+      "Adaptador de tomada",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Bolsa para o dia",
+      1
+     ],
+     [
+      "Garrafa reutilizável",
+      1
+     ]
+    ]
+   ],
+   [
+    "Outros",
+    "📦",
+    [
+     [
+      "Travesseiro de pescoço",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
+      1
+     ],
+     [
+      "Fazer check-in online",
+      1
+     ]
+    ]
+   ]
   ]
  },
  "beach": {
@@ -925,6 +2005,1226 @@
      ]
     ]
    ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Reisepass / Ausweis",
+      1
+     ],
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Reiseversicherung",
+      1
+     ],
+     [
+      "Krankenversicherungskarte",
+      1
+     ],
+     [
+      "Bordkarten",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      8
+     ],
+     [
+      "Socken",
+      8
+     ],
+     [
+      "T-Shirts / Tops",
+      7
+     ],
+     [
+      "Shorts / Röcke",
+      2
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Leichte Jacke für abends",
+      1
+     ],
+     [
+      "Badesachen",
+      2
+     ],
+     [
+      "Sonnenhut",
+      1
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Sandalen / Flip-Flops",
+      1
+     ],
+     [
+      "Bequeme Laufschuhe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Sonnencreme",
+      1
+     ],
+     [
+      "After-Sun",
+      1
+     ],
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ],
+     [
+      "Klarsichtbeutel für Flüssigkeiten (max. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ],
+     [
+      "Mückenschutz",
+      1
+     ],
+     [
+      "Magenmittel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ],
+     [
+      "Reisestecker-Adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Sonnenbrille",
+      1
+     ],
+     [
+      "Strandtuch",
+      1
+     ],
+     [
+      "Strandtasche",
+      1
+     ],
+     [
+      "Trinkflasche",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sonstiges",
+    "📦",
+    [
+     [
+      "Nackenkissen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ],
+     [
+      "Online einchecken",
+      1
+     ],
+     [
+      "Post pausieren / Nachbarn fragen",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Pasaporte / DNI",
+      1
+     ],
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Datos del seguro de viaje",
+      1
+     ],
+     [
+      "Tarjeta sanitaria",
+      1
+     ],
+     [
+      "Tarjetas de embarque",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      8
+     ],
+     [
+      "Calcetines",
+      8
+     ],
+     [
+      "Camisetas / tops",
+      7
+     ],
+     [
+      "Pantalones cortos / faldas",
+      2
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Chaqueta ligera para la noche",
+      1
+     ],
+     [
+      "Bañador",
+      2
+     ],
+     [
+      "Gorra o sombrero",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Sandalias / chanclas",
+      1
+     ],
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Protector solar",
+      1
+     ],
+     [
+      "Aftersun",
+      1
+     ],
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ],
+     [
+      "Bolsa transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ],
+     [
+      "Repelente de insectos",
+      1
+     ],
+     [
+      "Medicina para el estómago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ],
+     [
+      "Adaptador de enchufe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Gafas de sol",
+      1
+     ],
+     [
+      "Toalla de playa",
+      1
+     ],
+     [
+      "Bolsa de playa",
+      1
+     ],
+     [
+      "Botella reutilizable",
+      1
+     ]
+    ]
+   ],
+   [
+    "Otros",
+    "📦",
+    [
+     [
+      "Almohada de viaje",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ],
+     [
+      "Facturar online",
+      1
+     ],
+     [
+      "Pausar el correo / avisar a un vecino",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Passeport / carte d'identité",
+      1
+     ],
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Assurance voyage",
+      1
+     ],
+     [
+      "Carte d'assurance maladie",
+      1
+     ],
+     [
+      "Cartes d'embarquement",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      8
+     ],
+     [
+      "Chaussettes",
+      8
+     ],
+     [
+      "T-shirts / hauts",
+      7
+     ],
+     [
+      "Shorts / jupes",
+      2
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Veste légère pour le soir",
+      1
+     ],
+     [
+      "Maillot de bain",
+      2
+     ],
+     [
+      "Chapeau de soleil",
+      1
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Sandales / tongs",
+      1
+     ],
+     [
+      "Chaussures de marche confortables",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Crème solaire",
+      1
+     ],
+     [
+      "Après-soleil",
+      1
+     ],
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ],
+     [
+      "Sac transparent pour liquides (100 ml max.)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ],
+     [
+      "Anti-moustique",
+      1
+     ],
+     [
+      "Médicament pour l'estomac",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ],
+     [
+      "Adaptateur de prise",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Lunettes de soleil",
+      1
+     ],
+     [
+      "Serviette de plage",
+      1
+     ],
+     [
+      "Sac de plage",
+      1
+     ],
+     [
+      "Gourde",
+      1
+     ]
+    ]
+   ],
+   [
+    "Autres",
+    "📦",
+    [
+     [
+      "Coussin de voyage",
+      1
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ],
+     [
+      "S'enregistrer en ligne",
+      1
+     ],
+     [
+      "Suspendre le courrier / prévenir un voisin",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Passaporto / carta d'identità",
+      1
+     ],
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Assicurazione di viaggio",
+      1
+     ],
+     [
+      "Tessera sanitaria",
+      1
+     ],
+     [
+      "Carte d'imbarco",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      8
+     ],
+     [
+      "Calzini",
+      8
+     ],
+     [
+      "Magliette / top",
+      7
+     ],
+     [
+      "Pantaloncini / gonne",
+      2
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Giacca leggera per la sera",
+      1
+     ],
+     [
+      "Costume da bagno",
+      2
+     ],
+     [
+      "Cappello da sole",
+      1
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Sandali / infradito",
+      1
+     ],
+     [
+      "Scarpe comode da passeggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Crema solare",
+      1
+     ],
+     [
+      "Doposole",
+      1
+     ],
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ],
+     [
+      "Busta trasparente per liquidi (max 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ],
+     [
+      "Repellente per insetti",
+      1
+     ],
+     [
+      "Farmaci per lo stomaco",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ],
+     [
+      "Adattatore per prese",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Occhiali da sole",
+      1
+     ],
+     [
+      "Telo mare",
+      1
+     ],
+     [
+      "Borsa da mare",
+      1
+     ],
+     [
+      "Borraccia",
+      1
+     ]
+    ]
+   ],
+   [
+    "Altro",
+    "📦",
+    [
+     [
+      "Cuscino da viaggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ],
+     [
+      "Fare il check-in online",
+      1
+     ],
+     [
+      "Sospendere la posta / avvisare un vicino",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Passaporte / RG",
+      1
+     ],
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Seguro viagem",
+      1
+     ],
+     [
+      "Cartão do plano de saúde",
+      1
+     ],
+     [
+      "Cartões de embarque",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      8
+     ],
+     [
+      "Meias",
+      8
+     ],
+     [
+      "Camisetas / blusas",
+      7
+     ],
+     [
+      "Shorts / saias",
+      2
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jaqueta leve para a noite",
+      1
+     ],
+     [
+      "Roupa de banho",
+      2
+     ],
+     [
+      "Chapéu",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sandálias / chinelos",
+      1
+     ],
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Protetor solar",
+      1
+     ],
+     [
+      "Pós-sol",
+      1
+     ],
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ],
+     [
+      "Saco transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ],
+     [
+      "Repelente",
+      1
+     ],
+     [
+      "Remédio para o estômago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ],
+     [
+      "Adaptador de tomada",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Óculos de sol",
+      1
+     ],
+     [
+      "Toalha de praia",
+      1
+     ],
+     [
+      "Bolsa de praia",
+      1
+     ],
+     [
+      "Garrafa reutilizável",
+      1
+     ]
+    ]
+   ],
+   [
+    "Outros",
+    "📦",
+    [
+     [
+      "Travesseiro de pescoço",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
+      1
+     ],
+     [
+      "Fazer check-in online",
+      1
+     ],
+     [
+      "Pausar o correio / avisar um vizinho",
+      1
+     ]
+    ]
+   ]
   ]
  },
  "hiking": {
@@ -1397,6 +3697,1186 @@
      ],
      [
       "Stop posten / spørg naboen",
+      1
+     ]
+    ]
+   ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Reisepass / Ausweis",
+      1
+     ],
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Reiseversicherung",
+      1
+     ],
+     [
+      "Krankenversicherungskarte",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      6
+     ],
+     [
+      "Socken",
+      6
+     ],
+     [
+      "Oberteile",
+      5
+     ],
+     [
+      "Hosen",
+      2
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Pullover / Fleece",
+      1
+     ],
+     [
+      "Jacke",
+      1
+     ],
+     [
+      "Regenjacke",
+      1
+     ],
+     [
+      "Wandersocken",
+      4
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Bequeme Laufschuhe",
+      1
+     ],
+     [
+      "Wanderschuhe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Blasenpflaster",
+      1
+     ],
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ],
+     [
+      "Mückenschutz",
+      1
+     ],
+     [
+      "Magenmittel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ],
+     [
+      "Reisestecker-Adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Kleiner Regenschirm",
+      1
+     ],
+     [
+      "Tagesrucksack",
+      1
+     ],
+     [
+      "Wasserflasche",
+      1
+     ],
+     [
+      "Stirnlampe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sonstiges",
+    "📦",
+    [
+     [
+      "Snacks / Energieriegel",
+      4
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Offline-Karten geladen",
+      1
+     ],
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ],
+     [
+      "Post pausieren / Nachbarn fragen",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Pasaporte / DNI",
+      1
+     ],
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Datos del seguro de viaje",
+      1
+     ],
+     [
+      "Tarjeta sanitaria",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      6
+     ],
+     [
+      "Calcetines",
+      6
+     ],
+     [
+      "Camisetas",
+      5
+     ],
+     [
+      "Pantalones",
+      2
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jersey / forro polar",
+      1
+     ],
+     [
+      "Chaqueta",
+      1
+     ],
+     [
+      "Chubasquero",
+      1
+     ],
+     [
+      "Calcetines de montaña",
+      4
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ],
+     [
+      "Botas de montaña",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Apósitos para ampollas",
+      1
+     ],
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ],
+     [
+      "Repelente de insectos",
+      1
+     ],
+     [
+      "Medicina para el estómago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ],
+     [
+      "Adaptador de enchufe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Paraguas plegable",
+      1
+     ],
+     [
+      "Mochila de día",
+      1
+     ],
+     [
+      "Botella de agua",
+      1
+     ],
+     [
+      "Linterna frontal",
+      1
+     ]
+    ]
+   ],
+   [
+    "Otros",
+    "📦",
+    [
+     [
+      "Snacks / barritas",
+      4
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Mapas sin conexión descargados",
+      1
+     ],
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ],
+     [
+      "Pausar el correo / avisar a un vecino",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Passeport / carte d'identité",
+      1
+     ],
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Assurance voyage",
+      1
+     ],
+     [
+      "Carte d'assurance maladie",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      6
+     ],
+     [
+      "Chaussettes",
+      6
+     ],
+     [
+      "Hauts",
+      5
+     ],
+     [
+      "Pantalons",
+      2
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Pull / polaire",
+      1
+     ],
+     [
+      "Veste",
+      1
+     ],
+     [
+      "Veste de pluie",
+      1
+     ],
+     [
+      "Chaussettes de randonnée",
+      4
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Chaussures de marche confortables",
+      1
+     ],
+     [
+      "Chaussures de randonnée",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Pansements ampoules",
+      1
+     ],
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ],
+     [
+      "Anti-moustique",
+      1
+     ],
+     [
+      "Médicament pour l'estomac",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ],
+     [
+      "Adaptateur de prise",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Parapluie compact",
+      1
+     ],
+     [
+      "Sac à dos de jour",
+      1
+     ],
+     [
+      "Bouteille d'eau",
+      1
+     ],
+     [
+      "Lampe frontale",
+      1
+     ]
+    ]
+   ],
+   [
+    "Autres",
+    "📦",
+    [
+     [
+      "Snacks / barres énergétiques",
+      4
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Cartes hors ligne téléchargées",
+      1
+     ],
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ],
+     [
+      "Suspendre le courrier / prévenir un voisin",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Passaporto / carta d'identità",
+      1
+     ],
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Assicurazione di viaggio",
+      1
+     ],
+     [
+      "Tessera sanitaria",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      6
+     ],
+     [
+      "Calzini",
+      6
+     ],
+     [
+      "Maglie",
+      5
+     ],
+     [
+      "Pantaloni",
+      2
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Maglione / pile",
+      1
+     ],
+     [
+      "Giacca",
+      1
+     ],
+     [
+      "Giacca antipioggia",
+      1
+     ],
+     [
+      "Calze da trekking",
+      4
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Scarpe comode da passeggio",
+      1
+     ],
+     [
+      "Scarponi da trekking",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "Cerotti per vesciche",
+      1
+     ],
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ],
+     [
+      "Repellente per insetti",
+      1
+     ],
+     [
+      "Farmaci per lo stomaco",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ],
+     [
+      "Adattatore per prese",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Ombrello pieghevole",
+      1
+     ],
+     [
+      "Zainetto",
+      1
+     ],
+     [
+      "Bottiglia d'acqua",
+      1
+     ],
+     [
+      "Lampada frontale",
+      1
+     ]
+    ]
+   ],
+   [
+    "Altro",
+    "📦",
+    [
+     [
+      "Snack / barrette",
+      4
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Mappe offline scaricate",
+      1
+     ],
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ],
+     [
+      "Sospendere la posta / avvisare un vicino",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Passaporte / RG",
+      1
+     ],
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Seguro viagem",
+      1
+     ],
+     [
+      "Cartão do plano de saúde",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      6
+     ],
+     [
+      "Meias",
+      6
+     ],
+     [
+      "Blusas",
+      5
+     ],
+     [
+      "Calças",
+      2
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Blusa / fleece",
+      1
+     ],
+     [
+      "Jaqueta",
+      1
+     ],
+     [
+      "Capa de chuva",
+      1
+     ],
+     [
+      "Meias de trilha",
+      4
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ],
+     [
+      "Botas de trilha",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Curativos para bolhas",
+      1
+     ],
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ],
+     [
+      "Repelente",
+      1
+     ],
+     [
+      "Remédio para o estômago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ],
+     [
+      "Adaptador de tomada",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Guarda-chuva compacto",
+      1
+     ],
+     [
+      "Mochila de ataque",
+      1
+     ],
+     [
+      "Garrafa de água",
+      1
+     ],
+     [
+      "Lanterna de cabeça",
+      1
+     ]
+    ]
+   ],
+   [
+    "Outros",
+    "📦",
+    [
+     [
+      "Lanches / barrinhas",
+      4
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Mapas offline baixados",
+      1
+     ],
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
+      1
+     ],
+     [
+      "Pausar o correio / avisar um vizinho",
       1
      ]
     ]
@@ -1901,6 +5381,1246 @@
      ]
     ]
    ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Reisepass / Ausweis",
+      1
+     ],
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Reiseversicherung",
+      1
+     ],
+     [
+      "Krankenversicherungskarte",
+      1
+     ],
+     [
+      "Bordkarten",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      7
+     ],
+     [
+      "Socken",
+      7
+     ],
+     [
+      "Oberteile",
+      6
+     ],
+     [
+      "Hosen",
+      2
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Pullover / Fleece",
+      1
+     ],
+     [
+      "Warmer Mantel",
+      1
+     ],
+     [
+      "Mütze, Schal & Handschuhe",
+      1
+     ],
+     [
+      "Thermounterwäsche",
+      2
+     ],
+     [
+      "Skijacke & Skihose",
+      1
+     ],
+     [
+      "Skisocken",
+      4
+     ],
+     [
+      "Schlauchschal / Buff",
+      1
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Bequeme Laufschuhe",
+      1
+     ],
+     [
+      "Winterstiefel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Lippenpflege mit LSF",
+      1
+     ],
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ],
+     [
+      "Klarsichtbeutel für Flüssigkeiten (max. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ],
+     [
+      "Magenmittel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ],
+     [
+      "Reisestecker-Adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Skibrille",
+      1
+     ],
+     [
+      "Trinkflasche",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sonstiges",
+    "📦",
+    [
+     [
+      "Handwärmer",
+      4
+     ],
+     [
+      "Nackenkissen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ],
+     [
+      "Online einchecken",
+      1
+     ],
+     [
+      "Post pausieren / Nachbarn fragen",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Pasaporte / DNI",
+      1
+     ],
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Datos del seguro de viaje",
+      1
+     ],
+     [
+      "Tarjeta sanitaria",
+      1
+     ],
+     [
+      "Tarjetas de embarque",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      7
+     ],
+     [
+      "Calcetines",
+      7
+     ],
+     [
+      "Camisetas",
+      6
+     ],
+     [
+      "Pantalones",
+      2
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jersey / forro polar",
+      1
+     ],
+     [
+      "Abrigo",
+      1
+     ],
+     [
+      "Gorro, bufanda y guantes",
+      1
+     ],
+     [
+      "Ropa térmica",
+      2
+     ],
+     [
+      "Chaqueta y pantalón de esquí",
+      1
+     ],
+     [
+      "Calcetines de esquí",
+      4
+     ],
+     [
+      "Braga de cuello",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ],
+     [
+      "Botas de invierno",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Bálsamo labial con SPF",
+      1
+     ],
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ],
+     [
+      "Bolsa transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ],
+     [
+      "Medicina para el estómago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ],
+     [
+      "Adaptador de enchufe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Gafas de esquí",
+      1
+     ],
+     [
+      "Botella reutilizable",
+      1
+     ]
+    ]
+   ],
+   [
+    "Otros",
+    "📦",
+    [
+     [
+      "Calientamanos",
+      4
+     ],
+     [
+      "Almohada de viaje",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ],
+     [
+      "Facturar online",
+      1
+     ],
+     [
+      "Pausar el correo / avisar a un vecino",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Passeport / carte d'identité",
+      1
+     ],
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Assurance voyage",
+      1
+     ],
+     [
+      "Carte d'assurance maladie",
+      1
+     ],
+     [
+      "Cartes d'embarquement",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      7
+     ],
+     [
+      "Chaussettes",
+      7
+     ],
+     [
+      "Hauts",
+      6
+     ],
+     [
+      "Pantalons",
+      2
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Pull / polaire",
+      1
+     ],
+     [
+      "Manteau chaud",
+      1
+     ],
+     [
+      "Bonnet, écharpe et gants",
+      1
+     ],
+     [
+      "Sous-vêtements thermiques",
+      2
+     ],
+     [
+      "Veste et pantalon de ski",
+      1
+     ],
+     [
+      "Chaussettes de ski",
+      4
+     ],
+     [
+      "Tour de cou",
+      1
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Chaussures de marche confortables",
+      1
+     ],
+     [
+      "Bottes d'hiver",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Baume à lèvres SPF",
+      1
+     ],
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ],
+     [
+      "Sac transparent pour liquides (100 ml max.)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ],
+     [
+      "Médicament pour l'estomac",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ],
+     [
+      "Adaptateur de prise",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Masque de ski",
+      1
+     ],
+     [
+      "Gourde",
+      1
+     ]
+    ]
+   ],
+   [
+    "Autres",
+    "📦",
+    [
+     [
+      "Chauffe-mains",
+      4
+     ],
+     [
+      "Coussin de voyage",
+      1
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ],
+     [
+      "S'enregistrer en ligne",
+      1
+     ],
+     [
+      "Suspendre le courrier / prévenir un voisin",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Passaporto / carta d'identità",
+      1
+     ],
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Assicurazione di viaggio",
+      1
+     ],
+     [
+      "Tessera sanitaria",
+      1
+     ],
+     [
+      "Carte d'imbarco",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      7
+     ],
+     [
+      "Calzini",
+      7
+     ],
+     [
+      "Maglie",
+      6
+     ],
+     [
+      "Pantaloni",
+      2
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Maglione / pile",
+      1
+     ],
+     [
+      "Cappotto pesante",
+      1
+     ],
+     [
+      "Cappello, sciarpa e guanti",
+      1
+     ],
+     [
+      "Intimo termico",
+      2
+     ],
+     [
+      "Giacca e pantaloni da sci",
+      1
+     ],
+     [
+      "Calze da sci",
+      4
+     ],
+     [
+      "Scaldacollo",
+      1
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Scarpe comode da passeggio",
+      1
+     ],
+     [
+      "Stivali invernali",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Burrocacao con SPF",
+      1
+     ],
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ],
+     [
+      "Busta trasparente per liquidi (max 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ],
+     [
+      "Farmaci per lo stomaco",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ],
+     [
+      "Adattatore per prese",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Maschera da sci",
+      1
+     ],
+     [
+      "Borraccia",
+      1
+     ]
+    ]
+   ],
+   [
+    "Altro",
+    "📦",
+    [
+     [
+      "Scaldamani",
+      4
+     ],
+     [
+      "Cuscino da viaggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ],
+     [
+      "Fare il check-in online",
+      1
+     ],
+     [
+      "Sospendere la posta / avvisare un vicino",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Passaporte / RG",
+      1
+     ],
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Seguro viagem",
+      1
+     ],
+     [
+      "Cartão do plano de saúde",
+      1
+     ],
+     [
+      "Cartões de embarque",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      7
+     ],
+     [
+      "Meias",
+      7
+     ],
+     [
+      "Blusas",
+      6
+     ],
+     [
+      "Calças",
+      2
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Blusa / fleece",
+      1
+     ],
+     [
+      "Casaco quente",
+      1
+     ],
+     [
+      "Gorro, cachecol e luvas",
+      1
+     ],
+     [
+      "Roupa térmica",
+      2
+     ],
+     [
+      "Jaqueta e calça de esqui",
+      1
+     ],
+     [
+      "Meias de esqui",
+      4
+     ],
+     [
+      "Bandana tubular",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ],
+     [
+      "Botas de inverno",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Protetor labial com FPS",
+      1
+     ],
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ],
+     [
+      "Saco transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ],
+     [
+      "Remédio para o estômago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ],
+     [
+      "Adaptador de tomada",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Óculos de esqui",
+      1
+     ],
+     [
+      "Garrafa reutilizável",
+      1
+     ]
+    ]
+   ],
+   [
+    "Outros",
+    "📦",
+    [
+     [
+      "Aquecedores de mão",
+      4
+     ],
+     [
+      "Travesseiro de pescoço",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
+      1
+     ],
+     [
+      "Fazer check-in online",
+      1
+     ],
+     [
+      "Pausar o correio / avisar um vizinho",
+      1
+     ]
+    ]
+   ]
   ]
  },
  "business": {
@@ -2361,6 +7081,1146 @@
      ]
     ]
    ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Reisepass / Ausweis",
+      1
+     ],
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Reiseversicherung",
+      1
+     ],
+     [
+      "Krankenversicherungskarte",
+      1
+     ],
+     [
+      "Bordkarten",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ],
+     [
+      "Visitenkarten",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      3
+     ],
+     [
+      "Socken",
+      3
+     ],
+     [
+      "Oberteile",
+      2
+     ],
+     [
+      "Hosen",
+      1
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Pullover / Fleece",
+      1
+     ],
+     [
+      "Jacke",
+      1
+     ],
+     [
+      "Business-Outfits",
+      3
+     ],
+     [
+      "Gürtel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Schicke Schuhe",
+      1
+     ],
+     [
+      "Bequeme Laufschuhe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ],
+     [
+      "Klarsichtbeutel für Flüssigkeiten (max. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ],
+     [
+      "Magenmittel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Laptop & Ladegerät",
+      1
+     ],
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ],
+     [
+      "Reisestecker-Adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Trinkflasche",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sonstiges",
+    "📦",
+    [
+     [
+      "Nackenkissen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ],
+     [
+      "Online einchecken",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Pasaporte / DNI",
+      1
+     ],
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Datos del seguro de viaje",
+      1
+     ],
+     [
+      "Tarjeta sanitaria",
+      1
+     ],
+     [
+      "Tarjetas de embarque",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ],
+     [
+      "Tarjetas de visita",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      3
+     ],
+     [
+      "Calcetines",
+      3
+     ],
+     [
+      "Camisetas",
+      2
+     ],
+     [
+      "Pantalones",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jersey / forro polar",
+      1
+     ],
+     [
+      "Chaqueta",
+      1
+     ],
+     [
+      "Ropa de trabajo",
+      3
+     ],
+     [
+      "Cinturón",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Zapatos de vestir",
+      1
+     ],
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ],
+     [
+      "Bolsa transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ],
+     [
+      "Medicina para el estómago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Portátil y cargador",
+      1
+     ],
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ],
+     [
+      "Adaptador de enchufe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Botella reutilizable",
+      1
+     ]
+    ]
+   ],
+   [
+    "Otros",
+    "📦",
+    [
+     [
+      "Almohada de viaje",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ],
+     [
+      "Facturar online",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Passeport / carte d'identité",
+      1
+     ],
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Assurance voyage",
+      1
+     ],
+     [
+      "Carte d'assurance maladie",
+      1
+     ],
+     [
+      "Cartes d'embarquement",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ],
+     [
+      "Cartes de visite",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      3
+     ],
+     [
+      "Chaussettes",
+      3
+     ],
+     [
+      "Hauts",
+      2
+     ],
+     [
+      "Pantalons",
+      1
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Pull / polaire",
+      1
+     ],
+     [
+      "Veste",
+      1
+     ],
+     [
+      "Tenues de travail",
+      3
+     ],
+     [
+      "Ceinture",
+      1
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Chaussures habillées",
+      1
+     ],
+     [
+      "Chaussures de marche confortables",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ],
+     [
+      "Sac transparent pour liquides (100 ml max.)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ],
+     [
+      "Médicament pour l'estomac",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Ordinateur portable et chargeur",
+      1
+     ],
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ],
+     [
+      "Adaptateur de prise",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Gourde",
+      1
+     ]
+    ]
+   ],
+   [
+    "Autres",
+    "📦",
+    [
+     [
+      "Coussin de voyage",
+      1
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ],
+     [
+      "S'enregistrer en ligne",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Passaporto / carta d'identità",
+      1
+     ],
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Assicurazione di viaggio",
+      1
+     ],
+     [
+      "Tessera sanitaria",
+      1
+     ],
+     [
+      "Carte d'imbarco",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ],
+     [
+      "Biglietti da visita",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      3
+     ],
+     [
+      "Calzini",
+      3
+     ],
+     [
+      "Maglie",
+      2
+     ],
+     [
+      "Pantaloni",
+      1
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Maglione / pile",
+      1
+     ],
+     [
+      "Giacca",
+      1
+     ],
+     [
+      "Abiti da lavoro",
+      3
+     ],
+     [
+      "Cintura",
+      1
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Scarpe eleganti",
+      1
+     ],
+     [
+      "Scarpe comode da passeggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ],
+     [
+      "Busta trasparente per liquidi (max 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ],
+     [
+      "Farmaci per lo stomaco",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Portatile e caricabatterie",
+      1
+     ],
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ],
+     [
+      "Adattatore per prese",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Borraccia",
+      1
+     ]
+    ]
+   ],
+   [
+    "Altro",
+    "📦",
+    [
+     [
+      "Cuscino da viaggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ],
+     [
+      "Fare il check-in online",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Passaporte / RG",
+      1
+     ],
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Seguro viagem",
+      1
+     ],
+     [
+      "Cartão do plano de saúde",
+      1
+     ],
+     [
+      "Cartões de embarque",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ],
+     [
+      "Cartões de visita",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      3
+     ],
+     [
+      "Meias",
+      3
+     ],
+     [
+      "Blusas",
+      2
+     ],
+     [
+      "Calças",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Blusa / fleece",
+      1
+     ],
+     [
+      "Jaqueta",
+      1
+     ],
+     [
+      "Roupas de trabalho",
+      3
+     ],
+     [
+      "Cinto",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sapatos sociais",
+      1
+     ],
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ],
+     [
+      "Saco transparente para líquidos (máx. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ],
+     [
+      "Remédio para o estômago",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Notebook e carregador",
+      1
+     ],
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ],
+     [
+      "Adaptador de tomada",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Garrafa reutilizável",
+      1
+     ]
+    ]
+   ],
+   [
+    "Outros",
+    "📦",
+    [
+     [
+      "Travesseiro de pescoço",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
+      1
+     ],
+     [
+      "Fazer check-in online",
+      1
+     ]
+    ]
+   ]
   ]
  },
  "camping": {
@@ -2789,6 +8649,1066 @@
      ]
     ]
    ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      4
+     ],
+     [
+      "Socken",
+      4
+     ],
+     [
+      "Oberteile",
+      3
+     ],
+     [
+      "Hosen",
+      1
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Pullover / Fleece",
+      1
+     ],
+     [
+      "Jacke",
+      1
+     ],
+     [
+      "Regenjacke",
+      1
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Bequeme Laufschuhe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ],
+     [
+      "Mückenschutz",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Kleiner Regenschirm",
+      1
+     ],
+     [
+      "Zelt",
+      1
+     ],
+     [
+      "Schlafsack",
+      1
+     ],
+     [
+      "Isomatte",
+      1
+     ],
+     [
+      "Campingkocher & Gas",
+      1
+     ],
+     [
+      "Feuerzeug / Streichhölzer",
+      1
+     ],
+     [
+      "Taschenmesser",
+      1
+     ],
+     [
+      "Becher & Besteck",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sonstiges",
+    "📦",
+    [
+     [
+      "Müllbeutel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      4
+     ],
+     [
+      "Calcetines",
+      4
+     ],
+     [
+      "Camisetas",
+      3
+     ],
+     [
+      "Pantalones",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jersey / forro polar",
+      1
+     ],
+     [
+      "Chaqueta",
+      1
+     ],
+     [
+      "Chubasquero",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ],
+     [
+      "Repelente de insectos",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Paraguas plegable",
+      1
+     ],
+     [
+      "Tienda de campaña",
+      1
+     ],
+     [
+      "Saco de dormir",
+      1
+     ],
+     [
+      "Esterilla",
+      1
+     ],
+     [
+      "Hornillo y gas",
+      1
+     ],
+     [
+      "Mechero / cerillas",
+      1
+     ],
+     [
+      "Navaja",
+      1
+     ],
+     [
+      "Taza y cubiertos",
+      1
+     ]
+    ]
+   ],
+   [
+    "Otros",
+    "📦",
+    [
+     [
+      "Bolsas de basura",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      4
+     ],
+     [
+      "Chaussettes",
+      4
+     ],
+     [
+      "Hauts",
+      3
+     ],
+     [
+      "Pantalons",
+      1
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Pull / polaire",
+      1
+     ],
+     [
+      "Veste",
+      1
+     ],
+     [
+      "Veste de pluie",
+      1
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Chaussures de marche confortables",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ],
+     [
+      "Anti-moustique",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Parapluie compact",
+      1
+     ],
+     [
+      "Tente",
+      1
+     ],
+     [
+      "Sac de couchage",
+      1
+     ],
+     [
+      "Matelas de sol",
+      1
+     ],
+     [
+      "Réchaud et gaz",
+      1
+     ],
+     [
+      "Briquet / allumettes",
+      1
+     ],
+     [
+      "Couteau de poche",
+      1
+     ],
+     [
+      "Tasse et couverts",
+      1
+     ]
+    ]
+   ],
+   [
+    "Autres",
+    "📦",
+    [
+     [
+      "Sacs poubelle",
+      1
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      4
+     ],
+     [
+      "Calzini",
+      4
+     ],
+     [
+      "Maglie",
+      3
+     ],
+     [
+      "Pantaloni",
+      1
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Maglione / pile",
+      1
+     ],
+     [
+      "Giacca",
+      1
+     ],
+     [
+      "Giacca antipioggia",
+      1
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Scarpe comode da passeggio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ],
+     [
+      "Repellente per insetti",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Ombrello pieghevole",
+      1
+     ],
+     [
+      "Tenda",
+      1
+     ],
+     [
+      "Sacco a pelo",
+      1
+     ],
+     [
+      "Materassino",
+      1
+     ],
+     [
+      "Fornelletto e gas",
+      1
+     ],
+     [
+      "Accendino / fiammiferi",
+      1
+     ],
+     [
+      "Coltellino",
+      1
+     ],
+     [
+      "Tazza e posate",
+      1
+     ]
+    ]
+   ],
+   [
+    "Altro",
+    "📦",
+    [
+     [
+      "Sacchetti della spazzatura",
+      1
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      4
+     ],
+     [
+      "Meias",
+      4
+     ],
+     [
+      "Blusas",
+      3
+     ],
+     [
+      "Calças",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Blusa / fleece",
+      1
+     ],
+     [
+      "Jaqueta",
+      1
+     ],
+     [
+      "Capa de chuva",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ],
+     [
+      "Repelente",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Guarda-chuva compacto",
+      1
+     ],
+     [
+      "Barraca",
+      1
+     ],
+     [
+      "Saco de dormir",
+      1
+     ],
+     [
+      "Isolante",
+      1
+     ],
+     [
+      "Fogareiro e gás",
+      1
+     ],
+     [
+      "Isqueiro / fósforos",
+      1
+     ],
+     [
+      "Canivete",
+      1
+     ],
+     [
+      "Caneca e talheres",
+      1
+     ]
+    ]
+   ],
+   [
+    "Outros",
+    "📦",
+    [
+     [
+      "Sacos de lixo",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
+      1
+     ]
+    ]
+   ]
   ]
  },
  "festival": {
@@ -3177,6 +10097,976 @@
      ],
      [
       "Sluk varme og apparater",
+      1
+     ]
+    ]
+   ]
+  ],
+  "de": [
+   [
+    "Dokumente & Geld",
+    "💳",
+    [
+     [
+      "Bankkarten",
+      2
+     ],
+     [
+      "Etwas Bargeld",
+      1
+     ],
+     [
+      "Schlüssel",
+      1
+     ],
+     [
+      "Festivalticket / Bändchen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kleidung",
+    "👕",
+    [
+     [
+      "Unterwäsche",
+      5
+     ],
+     [
+      "Socken",
+      5
+     ],
+     [
+      "Oberteile",
+      4
+     ],
+     [
+      "Hosen",
+      1
+     ],
+     [
+      "Schlafsachen",
+      1
+     ],
+     [
+      "Pullover / Fleece",
+      1
+     ],
+     [
+      "Jacke",
+      1
+     ],
+     [
+      "Regenjacke",
+      1
+     ],
+     [
+      "Regenponcho",
+      1
+     ]
+    ]
+   ],
+   [
+    "Schuhe",
+    "👟",
+    [
+     [
+      "Bequeme Laufschuhe",
+      1
+     ],
+     [
+      "Gummistiefel",
+      1
+     ]
+    ]
+   ],
+   [
+    "Kulturbeutel",
+    "🧴",
+    [
+     [
+      "Feuchttücher",
+      1
+     ],
+     [
+      "Zahnbürste & Zahnpasta",
+      1
+     ],
+     [
+      "Deo",
+      1
+     ],
+     [
+      "Shampoo & Duschgel",
+      1
+     ],
+     [
+      "Haarbürste / Kamm",
+      1
+     ],
+     [
+      "Rasierer",
+      1
+     ],
+     [
+      "Brille / Kontaktlinsen",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gesundheit",
+    "🩹",
+    [
+     [
+      "Ohrstöpsel",
+      1
+     ],
+     [
+      "Deine Medikamente",
+      1
+     ],
+     [
+      "Schmerzmittel",
+      1
+     ],
+     [
+      "Pflaster",
+      1
+     ]
+    ]
+   ],
+   [
+    "Technik",
+    "🔌",
+    [
+     [
+      "Handy-Ladegerät",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Kopfhörer",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ausrüstung",
+    "🎒",
+    [
+     [
+      "Kleiner Regenschirm",
+      1
+     ],
+     [
+      "Bauchtasche",
+      1
+     ]
+    ]
+   ],
+   [
+    "Bevor du gehst",
+    "🏠",
+    [
+     [
+      "Pflanzen gießen",
+      1
+     ],
+     [
+      "Kühlschrank leeren",
+      1
+     ],
+     [
+      "Müll rausbringen",
+      1
+     ],
+     [
+      "Fenster & Türen abschließen",
+      1
+     ],
+     [
+      "Heizung / Geräte ausschalten",
+      1
+     ]
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Documentos y dinero",
+    "💳",
+    [
+     [
+      "Tarjetas",
+      2
+     ],
+     [
+      "Algo de efectivo",
+      1
+     ],
+     [
+      "Llaves",
+      1
+     ],
+     [
+      "Entrada / pulsera del festival",
+      1
+     ]
+    ]
+   ],
+   [
+    "Ropa",
+    "👕",
+    [
+     [
+      "Ropa interior",
+      5
+     ],
+     [
+      "Calcetines",
+      5
+     ],
+     [
+      "Camisetas",
+      4
+     ],
+     [
+      "Pantalones",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Jersey / forro polar",
+      1
+     ],
+     [
+      "Chaqueta",
+      1
+     ],
+     [
+      "Chubasquero",
+      1
+     ],
+     [
+      "Chubasquero",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calzado",
+    "👟",
+    [
+     [
+      "Zapatos cómodos para caminar",
+      1
+     ],
+     [
+      "Botas de agua",
+      1
+     ]
+    ]
+   ],
+   [
+    "Aseo",
+    "🧴",
+    [
+     [
+      "Toallitas húmedas",
+      1
+     ],
+     [
+      "Cepillo y pasta de dientes",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Champú y gel",
+      1
+     ],
+     [
+      "Cepillo / peine",
+      1
+     ],
+     [
+      "Maquinilla",
+      1
+     ],
+     [
+      "Gafas / lentillas",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salud",
+    "🩹",
+    [
+     [
+      "Tapones para los oídos",
+      1
+     ],
+     [
+      "Tus medicamentos habituales",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Tiritas",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    "🔌",
+    [
+     [
+      "Cargador del móvil",
+      1
+     ],
+     [
+      "Batería externa",
+      1
+     ],
+     [
+      "Auriculares",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipo",
+    "🎒",
+    [
+     [
+      "Paraguas plegable",
+      1
+     ],
+     [
+      "Riñonera",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de salir",
+    "🏠",
+    [
+     [
+      "Regar las plantas",
+      1
+     ],
+     [
+      "Vaciar la nevera",
+      1
+     ],
+     [
+      "Sacar la basura",
+      1
+     ],
+     [
+      "Cerrar ventanas y puertas",
+      1
+     ],
+     [
+      "Apagar calefacción / aparatos",
+      1
+     ]
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "Papiers et argent",
+    "💳",
+    [
+     [
+      "Cartes bancaires",
+      2
+     ],
+     [
+      "Un peu d'espèces",
+      1
+     ],
+     [
+      "Clés",
+      1
+     ],
+     [
+      "Billet / bracelet du festival",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vêtements",
+    "👕",
+    [
+     [
+      "Sous-vêtements",
+      5
+     ],
+     [
+      "Chaussettes",
+      5
+     ],
+     [
+      "Hauts",
+      4
+     ],
+     [
+      "Pantalons",
+      1
+     ],
+     [
+      "Pyjama",
+      1
+     ],
+     [
+      "Pull / polaire",
+      1
+     ],
+     [
+      "Veste",
+      1
+     ],
+     [
+      "Veste de pluie",
+      1
+     ],
+     [
+      "Poncho",
+      1
+     ]
+    ]
+   ],
+   [
+    "Chaussures",
+    "👟",
+    [
+     [
+      "Chaussures de marche confortables",
+      1
+     ],
+     [
+      "Bottes en caoutchouc",
+      1
+     ]
+    ]
+   ],
+   [
+    "Trousse de toilette",
+    "🧴",
+    [
+     [
+      "Lingettes",
+      1
+     ],
+     [
+      "Brosse à dents et dentifrice",
+      1
+     ],
+     [
+      "Déodorant",
+      1
+     ],
+     [
+      "Shampoing et gel douche",
+      1
+     ],
+     [
+      "Brosse / peigne",
+      1
+     ],
+     [
+      "Rasoir",
+      1
+     ],
+     [
+      "Lunettes / lentilles",
+      1
+     ]
+    ]
+   ],
+   [
+    "Santé",
+    "🩹",
+    [
+     [
+      "Bouchons d'oreilles",
+      1
+     ],
+     [
+      "Vos médicaments habituels",
+      1
+     ],
+     [
+      "Antidouleurs",
+      1
+     ],
+     [
+      "Pansements",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Chargeur de téléphone",
+      1
+     ],
+     [
+      "Batterie externe",
+      1
+     ],
+     [
+      "Écouteurs",
+      1
+     ]
+    ]
+   ],
+   [
+    "Équipement",
+    "🎒",
+    [
+     [
+      "Parapluie compact",
+      1
+     ],
+     [
+      "Banane",
+      1
+     ]
+    ]
+   ],
+   [
+    "Avant de partir",
+    "🏠",
+    [
+     [
+      "Arroser les plantes",
+      1
+     ],
+     [
+      "Vider le frigo",
+      1
+     ],
+     [
+      "Sortir les poubelles",
+      1
+     ],
+     [
+      "Fermer fenêtres et portes",
+      1
+     ],
+     [
+      "Éteindre chauffage et appareils",
+      1
+     ]
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "Documenti e soldi",
+    "💳",
+    [
+     [
+      "Carte di pagamento",
+      2
+     ],
+     [
+      "Un po' di contanti",
+      1
+     ],
+     [
+      "Chiavi",
+      1
+     ],
+     [
+      "Biglietto / braccialetto del festival",
+      1
+     ]
+    ]
+   ],
+   [
+    "Vestiti",
+    "👕",
+    [
+     [
+      "Biancheria intima",
+      5
+     ],
+     [
+      "Calzini",
+      5
+     ],
+     [
+      "Maglie",
+      4
+     ],
+     [
+      "Pantaloni",
+      1
+     ],
+     [
+      "Pigiama",
+      1
+     ],
+     [
+      "Maglione / pile",
+      1
+     ],
+     [
+      "Giacca",
+      1
+     ],
+     [
+      "Giacca antipioggia",
+      1
+     ],
+     [
+      "Poncho",
+      1
+     ]
+    ]
+   ],
+   [
+    "Scarpe",
+    "👟",
+    [
+     [
+      "Scarpe comode da passeggio",
+      1
+     ],
+     [
+      "Stivali di gomma",
+      1
+     ]
+    ]
+   ],
+   [
+    "Igiene personale",
+    "🧴",
+    [
+     [
+      "Salviette umidificate",
+      1
+     ],
+     [
+      "Spazzolino e dentifricio",
+      1
+     ],
+     [
+      "Deodorante",
+      1
+     ],
+     [
+      "Shampoo e bagnoschiuma",
+      1
+     ],
+     [
+      "Spazzola / pettine",
+      1
+     ],
+     [
+      "Rasoio",
+      1
+     ],
+     [
+      "Occhiali / lenti a contatto",
+      1
+     ]
+    ]
+   ],
+   [
+    "Salute",
+    "🩹",
+    [
+     [
+      "Tappi per le orecchie",
+      1
+     ],
+     [
+      "I tuoi farmaci abituali",
+      1
+     ],
+     [
+      "Antidolorifici",
+      1
+     ],
+     [
+      "Cerotti",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tecnologia",
+    "🔌",
+    [
+     [
+      "Caricabatterie del telefono",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Cuffie",
+      1
+     ]
+    ]
+   ],
+   [
+    "Attrezzatura",
+    "🎒",
+    [
+     [
+      "Ombrello pieghevole",
+      1
+     ],
+     [
+      "Marsupio",
+      1
+     ]
+    ]
+   ],
+   [
+    "Prima di partire",
+    "🏠",
+    [
+     [
+      "Innaffiare le piante",
+      1
+     ],
+     [
+      "Svuotare il frigo",
+      1
+     ],
+     [
+      "Buttare la spazzatura",
+      1
+     ],
+     [
+      "Chiudere porte e finestre",
+      1
+     ],
+     [
+      "Spegnere riscaldamento / elettrodomestici",
+      1
+     ]
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "Documentos e dinheiro",
+    "💳",
+    [
+     [
+      "Cartões",
+      2
+     ],
+     [
+      "Um pouco de dinheiro",
+      1
+     ],
+     [
+      "Chaves",
+      1
+     ],
+     [
+      "Ingresso / pulseira do festival",
+      1
+     ]
+    ]
+   ],
+   [
+    "Roupas",
+    "👕",
+    [
+     [
+      "Roupa íntima",
+      5
+     ],
+     [
+      "Meias",
+      5
+     ],
+     [
+      "Blusas",
+      4
+     ],
+     [
+      "Calças",
+      1
+     ],
+     [
+      "Pijama",
+      1
+     ],
+     [
+      "Blusa / fleece",
+      1
+     ],
+     [
+      "Jaqueta",
+      1
+     ],
+     [
+      "Capa de chuva",
+      1
+     ],
+     [
+      "Capa de chuva",
+      1
+     ]
+    ]
+   ],
+   [
+    "Calçados",
+    "👟",
+    [
+     [
+      "Sapatos confortáveis para caminhar",
+      1
+     ],
+     [
+      "Galochas",
+      1
+     ]
+    ]
+   ],
+   [
+    "Higiene",
+    "🧴",
+    [
+     [
+      "Lenços umedecidos",
+      1
+     ],
+     [
+      "Escova e pasta de dente",
+      1
+     ],
+     [
+      "Desodorante",
+      1
+     ],
+     [
+      "Xampu e sabonete líquido",
+      1
+     ],
+     [
+      "Escova / pente",
+      1
+     ],
+     [
+      "Barbeador",
+      1
+     ],
+     [
+      "Óculos / lentes de contato",
+      1
+     ]
+    ]
+   ],
+   [
+    "Saúde",
+    "🩹",
+    [
+     [
+      "Protetores auriculares",
+      1
+     ],
+     [
+      "Seus remédios de uso contínuo",
+      1
+     ],
+     [
+      "Analgésicos",
+      1
+     ],
+     [
+      "Curativos",
+      1
+     ]
+    ]
+   ],
+   [
+    "Eletrônicos",
+    "🔌",
+    [
+     [
+      "Carregador do celular",
+      1
+     ],
+     [
+      "Carregador portátil",
+      1
+     ],
+     [
+      "Fones de ouvido",
+      1
+     ]
+    ]
+   ],
+   [
+    "Equipamento",
+    "🎒",
+    [
+     [
+      "Guarda-chuva compacto",
+      1
+     ],
+     [
+      "Pochete",
+      1
+     ]
+    ]
+   ],
+   [
+    "Antes de sair",
+    "🏠",
+    [
+     [
+      "Regar as plantas",
+      1
+     ],
+     [
+      "Esvaziar a geladeira",
+      1
+     ],
+     [
+      "Levar o lixo",
+      1
+     ],
+     [
+      "Trancar portas e janelas",
+      1
+     ],
+     [
+      "Desligar aquecimento / aparelhos",
       1
      ]
     ]

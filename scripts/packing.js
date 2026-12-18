@@ -5,7 +5,9 @@ const src = fs.readFileSync(path.join(__dirname, '../packed/generator.js'), 'utf
 const start = src.indexOf('const CATS'), end = src.indexOf('\n  }\n', src.indexOf('function list(p)')) + 4;
 const engine = new Function(src.slice(start, end).replace(/const p = \{[^\n]*\n/, '') + '\nreturn { list, CATS };')();
 const strings = JSON.parse(fs.readFileSync(path.join(__dirname, '../packed/strings.json'), 'utf8'));
-const tr = (k, l) => (l === 'en' ? k : (strings[k] && strings[k][l]) || k);
+const SL = { pt: 'pt-BR' };  // page language → Packed's string-catalog language
+const missing = new Set();
+const tr = (k, l) => { if (l === 'en') return k; const v = strings[k] && strings[k][SL[l] || l]; if (!v) missing.add(l + ': ' + k); return v || k; };
 // Typical trip per page: kinds, nights, weather and toggles (the visitor can change all of it in the tool).
 const TRIPS = {
   city: { kinds: ['CITY'], nights: 3, weather: 'Mild', flying: true, abroad: true },
@@ -21,7 +23,7 @@ for (const [key, t] of Object.entries(TRIPS)) {
   const p = { rain: false, laundry: false, kids: false, workout: false, ...t, kinds: new Set(t.kinds) };
   const items = engine.list(p);
   out[key] = { nights: t.nights, weather: t.weather };
-  for (const l of ['en', 'da']) {
+  for (const l of ['en', 'da', 'de', 'es', 'fr', 'it', 'pt']) {
     const groups = [];
     for (const [cat, emoji] of engine.CATS) {
       const its = items.filter(i => i.c === cat).map(i => [tr(i.name, l), i.q]);
@@ -31,3 +33,4 @@ for (const [key, t] of Object.entries(TRIPS)) {
   }
 }
 console.log(JSON.stringify(out, null, 1));
+if (missing.size) console.error('untranslated:', [...missing].join(' | '));

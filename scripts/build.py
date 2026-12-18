@@ -9,7 +9,7 @@ Usage: python3 scripts/build.py"""
 import html, json, os, re, shutil
 from urllib.parse import quote
 from content import APPS, ORDER, TEXT, TOOLS, GUIDES, GUIDE_META, GUIDE_TEXT, PRIVACY
-from packing_content import PACK, PACK_ORDER, PACK_UI
+from packing_content import PACK, PACK_ORDER, PACK_UI, PACK_LANGS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nyfjord.com/"
@@ -55,6 +55,17 @@ def p_about(l): return "about/index.html" if l == "en" else "da/om/index.html"
 PAIRS += [(p_about("en"), p_about("da"))]
 COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
 LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
+# Pages that exist in more than English and Danish (the packing lists): every language version, for hreflang and the switch.
+EXTRA_LANGS = tuple(l for l in PACK_LANGS if l not in LANGS)
+ALTS = {}
+for _group in [{l: p_pack(k, l) for l in PACK_LANGS} for k in PACK_ORDER] + [{l: p_packs(l) for l in PACK_LANGS}]:
+    for l, p in _group.items():
+        ALTS[p] = _group; LANG_OF[p] = l
+    for l in EXTRA_LANGS: COUNTER[_group[l]] = _group["en"]
+HREFLANG = {"pt": "pt-BR"}
+OG_LOCALE = {"en": "en_GB", "da": "da_DK", "de": "de_DE", "es": "es_ES", "fr": "fr_FR", "it": "it_IT", "pt": "pt_BR"}
+LANG_NAME = {"en": "English", "da": "Dansk", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano", "pt": "Português"}
+def site_lang(l): return l if l in LANGS else "en"   # the rest of the site (apps, guides, calculators) is English/Danish
 
 ICONS = {
     "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
@@ -104,6 +115,22 @@ T = {  # interface text
                updated="Senest opdateret", contact_line="Spørgsmål eller henvendelser"),
 }
 
+T["de"] = dict(T["en"], apps="Apps", guides="Ratgeber", calcs="Rechner", how="So arbeiten wir", contact="Kontakt", press="Presse", privacy="Datenschutz",
+               soon="Bald im App Store", get="Laden im App Store", tagline="Kleine, ehrliche Apps und kostenlose Rechner aus Dänemark.",
+               nocookies="Keine Cookies. Kein Tracking.", denmark="Dänemark", skip="Zum Inhalt", faq="Fragen und Antworten", more="Ansehen")
+T["es"] = dict(T["en"], apps="Apps", guides="Guías", calcs="Calculadoras", how="Cómo trabajamos", contact="Contacto", press="Prensa", privacy="Privacidad",
+               soon="Muy pronto en el App Store", get="Descargar en el App Store", tagline="Apps pequeñas y honestas y calculadoras gratis desde Dinamarca.",
+               nocookies="Sin cookies. Sin rastreo.", denmark="Dinamarca", skip="Ir al contenido", faq="Preguntas frecuentes", more="Ver lista")
+T["fr"] = dict(T["en"], apps="Apps", guides="Guides", calcs="Calculateurs", how="Notre façon de travailler", contact="Contact", press="Presse", privacy="Confidentialité",
+               soon="Bientôt sur l'App Store", get="Télécharger dans l'App Store", tagline="De petites apps honnêtes et des calculateurs gratuits, venus du Danemark.",
+               nocookies="Pas de cookies. Pas de pistage.", denmark="Danemark", skip="Aller au contenu", faq="Questions fréquentes", more="Voir la liste")
+T["it"] = dict(T["en"], apps="App", guides="Guide", calcs="Calcolatori", how="Come lavoriamo", contact="Contatti", press="Stampa", privacy="Privacy",
+               soon="Presto sull'App Store", get="Scarica dall'App Store", tagline="Piccole app oneste e calcolatori gratuiti dalla Danimarca.",
+               nocookies="Niente cookie. Niente tracciamento.", denmark="Danimarca", skip="Vai al contenuto", faq="Domande frequenti", more="Vedi la lista")
+T["pt"] = dict(T["en"], apps="Apps", guides="Guias", calcs="Calculadoras", how="Como trabalhamos", contact="Contato", press="Imprensa", privacy="Privacidade",
+               soon="Em breve na App Store", get="Baixar na App Store", tagline="Apps pequenos e honestos e calculadoras grátis da Dinamarca.",
+               nocookies="Sem cookies. Sem rastreamento.", denmark="Dinamarca", skip="Pular para o conteúdo", faq="Perguntas frequentes", more="Ver lista")
+
 # --- Page shell ---
 def short(text, limit=158):
     """Meta descriptions Google shows in full: cut at a word boundary."""
@@ -121,17 +148,18 @@ def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
             {"@type": "ListItem", "position": 2, "name": re.sub(r"\s*[|–].*$", "", title).strip(), "item": SITE + url(path)}]})
     r = "../" * path.count("/")
     other = COUNTER[path]
-    alt = {lang: path, ("da" if lang == "en" else "en"): other}
-    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + url(p)}">' for l, p in alt.items())
+    alt = ALTS.get(path) or {lang: path, ("da" if lang == "en" else "en"): other}
+    hreflang = "".join(f'<link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{SITE + url(p)}">' for l, p in alt.items())
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE + url(alt["en"])}">'
     switch = '<span class="lang">' + "".join(
-        f'<a href="{r}{url(alt[l])}" class="{"on" if l == lang else ""}" lang="{l}" hreflang="{l}">{l.upper()}</a>' for l in LANGS) + "</span>"
-    home = r + url(p_home(lang))
+        f'<a href="{r}{url(alt[l])}" class="{"on" if l == lang else ""}" lang="{l}" hreflang="{HREFLANG.get(l, l)}">{l.upper()}</a>' for l in LANGS + ((lang,) if lang not in LANGS else ())) + "</span>"
+    sl = site_lang(lang)
+    home = r + url(p_home(sl))
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
     cvr = f' · CVR {COMPANY["cvr"]}' if COMPANY["cvr"] else ""
-    apps_col = "".join(f'<a href="{r}{url(p_app(k, lang))}">{APPS[k]["name"]}</a>' for k in ORDER)
-    tools_col = "".join(f'<a href="{r}{p}">{n}</a>' for p, _, _, n, _ in TOOLS[lang])
-    guides_col = "".join(f'<a href="{r}{url(p_guide(g, lang))}">{GUIDE_META[g]["card"][lang][0]}</a>' for g in GUIDES)
+    apps_col = "".join(f'<a href="{r}{url(p_app(k, sl))}">{APPS[k]["name"]}</a>' for k in ORDER)
+    tools_col = "".join(f'<a href="{r}{p}">{n}</a>' for p, _, _, n, _ in TOOLS[sl])
+    guides_col = "".join(f'<a href="{r}{url(p_guide(g, sl))}">{GUIDE_META[g]["card"][sl][0]}</a>' for g in GUIDES)
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
@@ -141,14 +169,14 @@ def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
 <link rel="manifest" href="{r}manifest.webmanifest">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070d15" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE + url(path)}"><meta property="og:type" content="website">
-<meta property="og:image" content="{SITE}{image}"><meta property="og:site_name" content="Nyfjord"><meta property="og:locale" content="{'da_DK' if lang == 'da' else 'en_GB'}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}{image}"><meta property="og:site_name" content="Nyfjord"><meta property="og:locale" content="{OG_LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{r}assets/nyfjord.css">{ld}
 </head><body>
 <a class="skip" href="#main">{t['skip']}</a>
 {SPRITE}
 <header class="top"><div class="wrap nav">
   <a class="brand" href="{home}"><img src="{r}assets/nyfjord-mark.svg" alt="" width="30" height="30"><span><span class="ny">ny</span>fjord</span></a>
-  <nav><a href="{home}#apps">{t['apps']}</a><a href="{r}{url(p_guides(lang))}" class="hide">{t['guides']}</a><a href="{r}{url(p_calcs(lang))}" class="hide">{t['calcs']}</a>{switch}<a href="{home}#contact" class="pill hide">{t['contact']}</a></nav>
+  <nav><a href="{home}#apps">{t['apps']}</a><a href="{r}{url(p_guides(sl))}" class="hide">{t['guides']}</a><a href="{r}{url(p_calcs(sl))}" class="hide">{t['calcs']}</a>{switch}<a href="{home}#contact" class="pill hide">{t['contact']}</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -159,7 +187,7 @@ def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
     <div><h4>{t['apps']}</h4>{apps_col}</div>
     <div><h4>{t['calcs']}</h4>{tools_col}</div>
     <div><h4>{t['guides']}</h4>{guides_col}<a href="{r}{url(p_packs(lang))}">{PACK_UI[lang]['lists']}</a></div>
-    <div><h4>Nyfjord</h4><a href="{r}{url(p_about(lang))}">{"Om Nyfjord" if lang == "da" else "About"}</a><a href="{home}#how">{t['how']}</a><a href="{r}{url(p_press(lang))}">{t['press']}</a><a href="mailto:{COMPANY['email']}">{t['contact']}</a></div>
+    <div><h4>Nyfjord</h4><a href="{r}{url(p_about(sl))}">{"Om Nyfjord" if lang == "da" else "About"}</a><a href="{home}#how">{t['how']}</a><a href="{r}{url(p_press(sl))}">{t['press']}</a><a href="mailto:{COMPANY['email']}">{t['contact']}</a></div>
   </div>
   <div class="legal"><span class="footer-company">© {YEAR} Nyfjord · {t['denmark']}{cvr}</span><span>{t['nocookies']}</span></div>
 </div></footer>
@@ -671,7 +699,7 @@ def pack_cards(lang, r, skip=None):
 
 def packing_page(k, lang):
     x = PACK[k][lang]; u = PACK_UI[lang]; d = PACKING[k]; path = p_pack(k, lang); r = "../" * path.count("/")
-    home = r + url(p_home(lang)); groups = d[lang]; n = sum(len(g[2]) for g in groups)
+    home = r + url(p_home(site_lang(lang))); groups = d[lang]; n = sum(len(g[2]) for g in groups)
     trip = {"flying": k in ("city", "beach", "ski", "business"), "rain": k in ("hiking", "camping", "festival")}
     facts = [f'{d["nights"]} {u["nights"]}', u["weather"][d["weather"]], u["flying"] if trip["flying"] else u["driving"]] + ([u["rain"]] if trip["rain"] else [])
     chips = "".join(f'<span class="pl-chip">{e(f)}</span>' for f in facts)
@@ -680,7 +708,8 @@ def packing_page(k, lang):
             f'<label class="pl-item"><input type="checkbox"><span>{e(name)}</span>{f"<b>×{q}</b>" if q > 1 else ""}</label>' for name, q in items) + "</fieldset>"
         for cat, emo, items in groups)
     tips = "".join(f'<div class="value"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in x["tips"])
-    tool = APPS["packed"]["web"][lang]
+    tool = APPS["packed"]["web"].get(lang) or APPS["packed"]["web"]["en"]
+    tool_note = "" if lang in APPS["packed"]["web"] else " " + u["tool_note"]
     body = f"""<div class="wrap"><article class="article pl">
 <p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_packs(lang))}">{u['lists']}</a></p>
 <h1>{PACK[k]['icon']} {e(x['h1'])}</h1>
@@ -689,7 +718,7 @@ def packing_page(k, lang):
 <div class="pl-actions"><button class="btn ghost" type="button" onclick="window.print()">{u['print']}</button><button class="btn ghost" type="button" id="pl-reset">{u['reset']}</button></div></div>
 <div class="pl-progress"><span id="pl-bar"></span></div>
 <div class="pl-list">{lists}</div>
-<div class="callout"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['make']}</b><p>{u['make_p']}</p></div><a class="btn primary" href="{r}{tool}">{u['open']}</a></div>
+<div class="callout"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['make']}</b><p>{u['make_p']}{tool_note}</p></div><a class="btn primary" href="{r}{tool}">{u['open']}</a></div>
 <h2>{u['tips']}</h2>
 <div class="fgrid pl-tips">{tips}</div>
 <h2>{T[lang]['faq']}</h2>
@@ -697,6 +726,7 @@ def packing_page(k, lang):
 <div class="callout"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['app']}</b><p>{u['app_p']}</p></div>{store_button(APPS["packed"], lang)}</div>
 <h2>{u['other']}</h2>
 <div class="guides">{pack_cards(lang, r, skip=k)}</div>
+{other_langs(path, lang, r)}
 </article></div>
 <script>
 (function(){{
@@ -719,16 +749,24 @@ def packing_page(k, lang):
            "mainEntityOfPage": SITE + url(path)}
     crumbs = crumbs_ld([("Nyfjord", p_home(lang)), (u["lists"], p_packs(lang)), (x["title"], path)])
     year = " 2027" if k in ("ski", "festival") else ""
-    title = f"{x['title']}{year} – {n} {u['items']} | Nyfjord" if lang == "en" else f"{x['title']}{year} – {n} ting at huske | Nyfjord"
+    title = (f"{x['title']}{year} – {n} {u['items']} | Nyfjord" if lang == "en" else f"{x['title']}{year} – {n} ting at huske | Nyfjord" if lang == "da"
+             else f"{x['title']}{year} – {u['title_tail'].format(n=n)} | Nyfjord")
     return path, shell(path, title, x["desc"], body, jsonld=[art, item_list, faq_ld(x["faq"]), crumbs], image=f"assets/og/pack-{k}-{lang}.jpg")
 
+def other_langs(path, lang, r):
+    """Links to the same list in the other languages (helps visitors and search engines find each version)."""
+    label = PACK_UI[lang].get("langs", "Denne liste på andre sprog" if lang == "da" else "This list in other languages")
+    links = " · ".join(f'<a href="{r}{url(p)}" lang="{l}" hreflang="{HREFLANG.get(l, l)}">{LANG_NAME[l]}</a>' for l, p in ALTS[path].items() if l != lang)
+    return f'<p class="pl-langs"><span>🌍 {label}:</span> {links}</p>'
+
 def packing_hub(lang):
-    u = PACK_UI[lang]; path = p_packs(lang); r = "../" * path.count("/"); home = r + url(p_home(lang))
+    u = PACK_UI[lang]; path = p_packs(lang); r = "../" * path.count("/"); home = r + url(p_home(site_lang(lang)))
     body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {u['lists']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
   <div class="head"><div class="kicker">{u['lists']}</div><h1>{e(u['hub_h'])}</h1><p>{e(u['hub_lead'])}</p></div>
   <div class="guides">{pack_cards(lang, r)}</div>
-  <div class="callout" style="max-width:760px;margin:34px auto 0"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['make']}</b><p>{u['make_p']}</p></div><a class="btn primary" href="{r}{APPS['packed']['web'][lang]}">{u['open']}</a></div>
+  <div class="callout" style="max-width:760px;margin:34px auto 0"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['make']}</b><p>{u['make_p']}{"" if lang in APPS["packed"]["web"] else " " + u["tool_note"]}</p></div><a class="btn primary" href="{r}{APPS['packed']['web'].get(lang) or APPS['packed']['web']['en']}">{u['open']}</a></div>
+  <div style="max-width:760px;margin:22px auto 0">{other_langs(path, lang, r)}</div>
 </div></section>"""
     lst = {"@context": "https://schema.org", "@type": "ItemList", "name": u["hub_title"], "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + url(p_pack(k, lang)), "name": PACK[k][lang]["title"]} for i, k in enumerate(PACK_ORDER)]}
@@ -814,8 +852,9 @@ def sitemap(paths):
     rows = []
     for p in sorted(set(paths)):
         if p not in COUNTER: continue
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{LANG_OF[q]}" href="{SITE + url(q)}"/>' for q in (p, COUNTER[p]))
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + url(p if LANG_OF[p] == "en" else COUNTER[p])}"/>'
+        group = ALTS.get(p) or {LANG_OF[q]: q for q in (p, COUNTER[p])}
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{SITE + url(q)}"/>' for l, q in group.items())
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + url(group["en"])}"/>'
         rows.append(f"<url><loc>{SITE + url(p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     extra = ["recipe-index/"]
     rows += [f"<url><loc>{SITE + x}</loc><lastmod>{today}</lastmod></url>" for x in extra]
@@ -835,7 +874,7 @@ def main():
         elif os.path.exists(full): os.remove(full)
     pages = [home(l) for l in LANGS] + [app_page(k, l) for k in ORDER for l in LANGS] + [guide_page(g, l) for g in GUIDES for l in LANGS]
     pages += [muni_page(k, l) for k in KOMMUNER for l in LANGS] + [munis_page(l) for l in LANGS] + [amount_page(a, l) for a in AMOUNTS for l in LANGS]
-    pages += [packing_page(k, l) for k in PACK_ORDER for l in LANGS] + [packing_hub(l) for l in LANGS]
+    pages += [packing_page(k, l) for k in PACK_ORDER for l in PACK_LANGS] + [packing_hub(l) for l in PACK_LANGS]
     pages += [about(l) for l in LANGS] + [expat_page(l) for l in LANGS] + [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
     for path, text in pages:
         write(path, text)

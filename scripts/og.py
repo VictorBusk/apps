@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sys.path.insert(0, os.path.dirname(__file__))
 from content import APPS, ORDER, TEXT, GUIDES, GUIDE_META, GUIDE_TEXT
-from packing_content import PACK, PACK_ORDER, PACK_UI
+from packing_content import PACK, PACK_ORDER, PACK_UI, PACK_LANGS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets/og")
@@ -95,13 +95,14 @@ def app_icon(k, size=250):
 def main():
     os.makedirs(OUT, exist_ok=True); n = 0
     for k in PACK_ORDER:
-        for l in ("en", "da"):
+        for l in PACK_LANGS:
             x = PACK[k][l]
             card(f"pack-{k}-{l}", PACK_UI[l]["lists"], x["title"], x["desc"].split(":")[0] + ".", tile(PACK[k]["grad"], PACK[k]["icon"])); n += 1
-    for l in ("en", "da"):
+    for l in PACK_LANGS:
         u = PACK_UI[l]
-        card(f"pack-hub-{l}", PACK_UI[l]["lists"], u["hub_title"], "Ski · beach · city · festival · camping · hiking · work" if l == "en" else
-             "Ski · bad · storby · festival · camping · vandring · arbejde", tile("g-packed", "🧳")); n += 1
+        line = {"en": "Ski · beach · city · festival · camping · hiking · work", "da": "Ski · bad · storby · festival · camping · vandring · arbejde"}.get(l) \
+            or u["hub_desc"].split(" – ")[0] + "."
+        card(f"pack-hub-{l}", PACK_UI[l]["lists"], u["hub_title"], line, tile("g-packed", "🧳")); n += 1
     for k in ORDER:
         for l in ("en", "da"):
             x = TEXT[k][l]; tag, lead = x["tag"], x["lead"]
