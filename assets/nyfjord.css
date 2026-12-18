@@ -182,3 +182,21 @@ h1,h2,h3,.head p,.lead{text-wrap:balance}
 .article .facts{grid-template-columns:1fr 1fr}.article .fact b{font-size:20px;letter-spacing:-.01em}
 .store-badge{display:inline-block;line-height:0;border-radius:10px;transition:transform .1s,opacity .15s}.store-badge:hover{opacity:.88}.store-badge:active{transform:scale(.97)}
 .store-badge img{height:48px;width:auto;display:block}
+
+/* Packing lists */
+.pl-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.pl-chips{display:flex;gap:8px;flex-wrap:wrap}.pl-chip{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pl-chip.strong{color:var(--text);font-weight:600}.pl-actions{display:flex;gap:8px}.pl-actions .btn{padding:9px 14px;font-size:14px}
+.pl-progress{height:6px;border-radius:6px;background:var(--chip);overflow:hidden;margin:0 0 22px}.pl-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.pl-list{columns:2 280px;column-gap:18px}
+.pl-group{break-inside:avoid;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px 8px;margin:0 0 18px}
+.pl-group legend{font-weight:700;font-size:15px;padding:0 6px}
+.pl-item{display:flex;align-items:center;gap:10px;padding:7px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.pl-item:first-of-type{border-top:0}.pl-item input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.pl-item b{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}.pl-item input:checked+span{text-decoration:line-through;color:var(--muted)}
+.pl-tips{grid-template-columns:repeat(2,1fr)}@media (max-width:700px){.pl-tips{grid-template-columns:1fr}}
+.head h1{font-size:clamp(28px,3.8vw,40px);letter-spacing:-.03em;margin:0 0 10px}
+@media print{header.top,footer,.pl-actions,.callout,.pl-tips,.faq,.guides,.crumb,.lead,.pl-progress,h2,.skip{display:none!important}
+  body{background:#fff;color:#000}.pl-group{border-color:#ccc;background:#fff}.pl-list{columns:2}.pl-chip{background:#eee;color:#000}}
+.facts{width:100%;border-collapse:collapse;font-size:15px}.facts th,.facts td{text-align:left;padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+.facts th{color:var(--muted);font-weight:600;width:42%}.facts tr:first-child th,.facts tr:first-child td{border-top:0}

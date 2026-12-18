@@ -1,0 +1,3186 @@
+{
+ "city": {
+  "nights": 3,
+  "weather": "Mild",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Passport / ID card",
+      1
+     ],
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Travel insurance details",
+      1
+     ],
+     [
+      "Health insurance card",
+      1
+     ],
+     [
+      "Boarding passes",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      4
+     ],
+     [
+      "Socks",
+      4
+     ],
+     [
+      "Tops",
+      3
+     ],
+     [
+      "Trousers",
+      1
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jacket",
+      1
+     ],
+     [
+      "Evening outfit",
+      1
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Comfortable walking shoes",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ],
+     [
+      "Clear liquids bag (max 100 ml each)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ],
+     [
+      "Stomach medicine",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ],
+     [
+      "Plug adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Day bag",
+      1
+     ],
+     [
+      "Reusable water bottle",
+      1
+     ]
+    ]
+   ],
+   [
+    "Other",
+    "📦",
+    [
+     [
+      "Neck pillow",
+      1
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ],
+     [
+      "Check in online",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Pas / ID-kort",
+      1
+     ],
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Rejseforsikring",
+      1
+     ],
+     [
+      "Blåt EU-sygesikringskort",
+      1
+     ],
+     [
+      "Boardingkort",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      4
+     ],
+     [
+      "Strømper",
+      4
+     ],
+     [
+      "Overdele",
+      3
+     ],
+     [
+      "Bukser",
+      1
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jakke",
+      1
+     ],
+     [
+      "Aftenoutfit",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Gode gåsko",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ],
+     [
+      "Gennemsigtig pose til væsker (maks. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ],
+     [
+      "Mavemedicin",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ],
+     [
+      "Stikadapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Dagtaske",
+      1
+     ],
+     [
+      "Genanvendelig vandflaske",
+      1
+     ]
+    ]
+   ],
+   [
+    "Andet",
+    "📦",
+    [
+     [
+      "Nakkepude",
+      1
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ],
+     [
+      "Check ind online",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "beach": {
+  "nights": 7,
+  "weather": "Hot",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Passport / ID card",
+      1
+     ],
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Travel insurance details",
+      1
+     ],
+     [
+      "Health insurance card",
+      1
+     ],
+     [
+      "Boarding passes",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      8
+     ],
+     [
+      "Socks",
+      8
+     ],
+     [
+      "T-shirts / tops",
+      7
+     ],
+     [
+      "Shorts / skirts",
+      2
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Light jacket for evenings",
+      1
+     ],
+     [
+      "Swimwear",
+      2
+     ],
+     [
+      "Sun hat",
+      1
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Sandals / flip-flops",
+      1
+     ],
+     [
+      "Comfortable walking shoes",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Sunscreen",
+      1
+     ],
+     [
+      "After-sun",
+      1
+     ],
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ],
+     [
+      "Clear liquids bag (max 100 ml each)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ],
+     [
+      "Insect repellent",
+      1
+     ],
+     [
+      "Stomach medicine",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ],
+     [
+      "Plug adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Sunglasses",
+      1
+     ],
+     [
+      "Beach towel",
+      1
+     ],
+     [
+      "Beach bag",
+      1
+     ],
+     [
+      "Reusable water bottle",
+      1
+     ]
+    ]
+   ],
+   [
+    "Other",
+    "📦",
+    [
+     [
+      "Neck pillow",
+      1
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ],
+     [
+      "Check in online",
+      1
+     ],
+     [
+      "Pause the post / ask a neighbour",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Pas / ID-kort",
+      1
+     ],
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Rejseforsikring",
+      1
+     ],
+     [
+      "Blåt EU-sygesikringskort",
+      1
+     ],
+     [
+      "Boardingkort",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      8
+     ],
+     [
+      "Strømper",
+      8
+     ],
+     [
+      "T-shirts / toppe",
+      7
+     ],
+     [
+      "Shorts / nederdele",
+      2
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Let jakke til aftenen",
+      1
+     ],
+     [
+      "Badetøj",
+      2
+     ],
+     [
+      "Solhat",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Sandaler / klipklapper",
+      1
+     ],
+     [
+      "Gode gåsko",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Solcreme",
+      1
+     ],
+     [
+      "After sun",
+      1
+     ],
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ],
+     [
+      "Gennemsigtig pose til væsker (maks. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ],
+     [
+      "Myggebalsam",
+      1
+     ],
+     [
+      "Mavemedicin",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ],
+     [
+      "Stikadapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Solbriller",
+      1
+     ],
+     [
+      "Strandhåndklæde",
+      1
+     ],
+     [
+      "Strandtaske",
+      1
+     ],
+     [
+      "Genanvendelig vandflaske",
+      1
+     ]
+    ]
+   ],
+   [
+    "Andet",
+    "📦",
+    [
+     [
+      "Nakkepude",
+      1
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ],
+     [
+      "Check ind online",
+      1
+     ],
+     [
+      "Stop posten / spørg naboen",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "hiking": {
+  "nights": 5,
+  "weather": "Mild",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Passport / ID card",
+      1
+     ],
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Travel insurance details",
+      1
+     ],
+     [
+      "Health insurance card",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      6
+     ],
+     [
+      "Socks",
+      6
+     ],
+     [
+      "Tops",
+      5
+     ],
+     [
+      "Trousers",
+      2
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jacket",
+      1
+     ],
+     [
+      "Rain jacket",
+      1
+     ],
+     [
+      "Hiking socks",
+      4
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Comfortable walking shoes",
+      1
+     ],
+     [
+      "Hiking boots",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Blister plasters",
+      1
+     ],
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ],
+     [
+      "Insect repellent",
+      1
+     ],
+     [
+      "Stomach medicine",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ],
+     [
+      "Plug adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Compact umbrella",
+      1
+     ],
+     [
+      "Daypack",
+      1
+     ],
+     [
+      "Water bottle",
+      1
+     ],
+     [
+      "Headlamp",
+      1
+     ]
+    ]
+   ],
+   [
+    "Other",
+    "📦",
+    [
+     [
+      "Snacks / energy bars",
+      4
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Offline maps downloaded",
+      1
+     ],
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ],
+     [
+      "Pause the post / ask a neighbour",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Pas / ID-kort",
+      1
+     ],
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Rejseforsikring",
+      1
+     ],
+     [
+      "Blåt EU-sygesikringskort",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      6
+     ],
+     [
+      "Strømper",
+      6
+     ],
+     [
+      "Overdele",
+      5
+     ],
+     [
+      "Bukser",
+      2
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jakke",
+      1
+     ],
+     [
+      "Regnjakke",
+      1
+     ],
+     [
+      "Vandresokker",
+      4
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Gode gåsko",
+      1
+     ],
+     [
+      "Vandrestøvler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Vabelplaster",
+      1
+     ],
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ],
+     [
+      "Myggebalsam",
+      1
+     ],
+     [
+      "Mavemedicin",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ],
+     [
+      "Stikadapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Lille paraply",
+      1
+     ],
+     [
+      "Dagrygsæk",
+      1
+     ],
+     [
+      "Vandflaske",
+      1
+     ],
+     [
+      "Pandelampe",
+      1
+     ]
+    ]
+   ],
+   [
+    "Andet",
+    "📦",
+    [
+     [
+      "Snacks / energibarer",
+      4
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Offline-kort hentet",
+      1
+     ],
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ],
+     [
+      "Stop posten / spørg naboen",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "ski": {
+  "nights": 6,
+  "weather": "Cold",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Passport / ID card",
+      1
+     ],
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Travel insurance details",
+      1
+     ],
+     [
+      "Health insurance card",
+      1
+     ],
+     [
+      "Boarding passes",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      7
+     ],
+     [
+      "Socks",
+      7
+     ],
+     [
+      "Tops",
+      6
+     ],
+     [
+      "Trousers",
+      2
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Warm coat",
+      1
+     ],
+     [
+      "Hat, scarf & gloves",
+      1
+     ],
+     [
+      "Thermal underwear",
+      2
+     ],
+     [
+      "Ski jacket & trousers",
+      1
+     ],
+     [
+      "Ski socks",
+      4
+     ],
+     [
+      "Neck warmer / buff",
+      1
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Comfortable walking shoes",
+      1
+     ],
+     [
+      "Winter boots",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Lip balm with SPF",
+      1
+     ],
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ],
+     [
+      "Clear liquids bag (max 100 ml each)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ],
+     [
+      "Stomach medicine",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ],
+     [
+      "Plug adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Goggles",
+      1
+     ],
+     [
+      "Reusable water bottle",
+      1
+     ]
+    ]
+   ],
+   [
+    "Other",
+    "📦",
+    [
+     [
+      "Hand warmers",
+      4
+     ],
+     [
+      "Neck pillow",
+      1
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ],
+     [
+      "Check in online",
+      1
+     ],
+     [
+      "Pause the post / ask a neighbour",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Pas / ID-kort",
+      1
+     ],
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Rejseforsikring",
+      1
+     ],
+     [
+      "Blåt EU-sygesikringskort",
+      1
+     ],
+     [
+      "Boardingkort",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      7
+     ],
+     [
+      "Strømper",
+      7
+     ],
+     [
+      "Overdele",
+      6
+     ],
+     [
+      "Bukser",
+      2
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Varm frakke",
+      1
+     ],
+     [
+      "Hue, halstørklæde og handsker",
+      1
+     ],
+     [
+      "Skiundertøj",
+      2
+     ],
+     [
+      "Skijakke og skibukser",
+      1
+     ],
+     [
+      "Skistrømper",
+      4
+     ],
+     [
+      "Halsedisse / buff",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Gode gåsko",
+      1
+     ],
+     [
+      "Vinterstøvler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Læbepomade med solfaktor",
+      1
+     ],
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ],
+     [
+      "Gennemsigtig pose til væsker (maks. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ],
+     [
+      "Mavemedicin",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ],
+     [
+      "Stikadapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Skibriller",
+      1
+     ],
+     [
+      "Genanvendelig vandflaske",
+      1
+     ]
+    ]
+   ],
+   [
+    "Andet",
+    "📦",
+    [
+     [
+      "Håndvarmere",
+      4
+     ],
+     [
+      "Nakkepude",
+      1
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ],
+     [
+      "Check ind online",
+      1
+     ],
+     [
+      "Stop posten / spørg naboen",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "business": {
+  "nights": 2,
+  "weather": "Mild",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Passport / ID card",
+      1
+     ],
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Travel insurance details",
+      1
+     ],
+     [
+      "Health insurance card",
+      1
+     ],
+     [
+      "Boarding passes",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ],
+     [
+      "Business cards",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      3
+     ],
+     [
+      "Socks",
+      3
+     ],
+     [
+      "Tops",
+      2
+     ],
+     [
+      "Trousers",
+      1
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jacket",
+      1
+     ],
+     [
+      "Work outfits",
+      3
+     ],
+     [
+      "Belt",
+      1
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Smart shoes",
+      1
+     ],
+     [
+      "Comfortable walking shoes",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ],
+     [
+      "Clear liquids bag (max 100 ml each)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ],
+     [
+      "Stomach medicine",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Laptop & charger",
+      1
+     ],
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ],
+     [
+      "Plug adapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Reusable water bottle",
+      1
+     ]
+    ]
+   ],
+   [
+    "Other",
+    "📦",
+    [
+     [
+      "Neck pillow",
+      1
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ],
+     [
+      "Check in online",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Pas / ID-kort",
+      1
+     ],
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Rejseforsikring",
+      1
+     ],
+     [
+      "Blåt EU-sygesikringskort",
+      1
+     ],
+     [
+      "Boardingkort",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ],
+     [
+      "Visitkort",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      3
+     ],
+     [
+      "Strømper",
+      3
+     ],
+     [
+      "Overdele",
+      2
+     ],
+     [
+      "Bukser",
+      1
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jakke",
+      1
+     ],
+     [
+      "Arbejdstøj",
+      3
+     ],
+     [
+      "Bælte",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Pæne sko",
+      1
+     ],
+     [
+      "Gode gåsko",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ],
+     [
+      "Gennemsigtig pose til væsker (maks. 100 ml)",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ],
+     [
+      "Mavemedicin",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Bærbar og oplader",
+      1
+     ],
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ],
+     [
+      "Stikadapter",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Genanvendelig vandflaske",
+      1
+     ]
+    ]
+   ],
+   [
+    "Andet",
+    "📦",
+    [
+     [
+      "Nakkepude",
+      1
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ],
+     [
+      "Check ind online",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "camping": {
+  "nights": 3,
+  "weather": "Mild",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      4
+     ],
+     [
+      "Socks",
+      4
+     ],
+     [
+      "Tops",
+      3
+     ],
+     [
+      "Trousers",
+      1
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jacket",
+      1
+     ],
+     [
+      "Rain jacket",
+      1
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Comfortable walking shoes",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ],
+     [
+      "Insect repellent",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Compact umbrella",
+      1
+     ],
+     [
+      "Tent",
+      1
+     ],
+     [
+      "Sleeping bag",
+      1
+     ],
+     [
+      "Sleeping mat",
+      1
+     ],
+     [
+      "Camping stove & gas",
+      1
+     ],
+     [
+      "Lighter / matches",
+      1
+     ],
+     [
+      "Pocket knife",
+      1
+     ],
+     [
+      "Mug & cutlery",
+      1
+     ]
+    ]
+   ],
+   [
+    "Other",
+    "📦",
+    [
+     [
+      "Rubbish bags",
+      1
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      4
+     ],
+     [
+      "Strømper",
+      4
+     ],
+     [
+      "Overdele",
+      3
+     ],
+     [
+      "Bukser",
+      1
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jakke",
+      1
+     ],
+     [
+      "Regnjakke",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Gode gåsko",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ],
+     [
+      "Myggebalsam",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Lille paraply",
+      1
+     ],
+     [
+      "Telt",
+      1
+     ],
+     [
+      "Sovepose",
+      1
+     ],
+     [
+      "Liggeunderlag",
+      1
+     ],
+     [
+      "Campingkomfur og gas",
+      1
+     ],
+     [
+      "Lighter / tændstikker",
+      1
+     ],
+     [
+      "Lommekniv",
+      1
+     ],
+     [
+      "Krus og bestik",
+      1
+     ]
+    ]
+   ],
+   [
+    "Andet",
+    "📦",
+    [
+     [
+      "Skraldeposer",
+      1
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "festival": {
+  "nights": 4,
+  "weather": "Mild",
+  "en": [
+   [
+    "Documents & money",
+    "💳",
+    [
+     [
+      "Payment cards",
+      2
+     ],
+     [
+      "Some cash",
+      1
+     ],
+     [
+      "Keys",
+      1
+     ],
+     [
+      "Festival ticket / wristband",
+      1
+     ]
+    ]
+   ],
+   [
+    "Clothes",
+    "👕",
+    [
+     [
+      "Underwear",
+      5
+     ],
+     [
+      "Socks",
+      5
+     ],
+     [
+      "Tops",
+      4
+     ],
+     [
+      "Trousers",
+      1
+     ],
+     [
+      "Sleepwear",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jacket",
+      1
+     ],
+     [
+      "Rain jacket",
+      1
+     ],
+     [
+      "Poncho",
+      1
+     ]
+    ]
+   ],
+   [
+    "Shoes",
+    "👟",
+    [
+     [
+      "Comfortable walking shoes",
+      1
+     ],
+     [
+      "Rubber boots",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletries",
+    "🧴",
+    [
+     [
+      "Wet wipes",
+      1
+     ],
+     [
+      "Toothbrush & toothpaste",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo & shower gel",
+      1
+     ],
+     [
+      "Hairbrush / comb",
+      1
+     ],
+     [
+      "Razor",
+      1
+     ],
+     [
+      "Glasses / contact lenses",
+      1
+     ]
+    ]
+   ],
+   [
+    "Health",
+    "🩹",
+    [
+     [
+      "Earplugs",
+      1
+     ],
+     [
+      "Medication you take",
+      1
+     ],
+     [
+      "Painkillers",
+      1
+     ],
+     [
+      "Plasters",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tech",
+    "🔌",
+    [
+     [
+      "Phone charger",
+      1
+     ],
+     [
+      "Power bank",
+      1
+     ],
+     [
+      "Headphones",
+      1
+     ]
+    ]
+   ],
+   [
+    "Gear",
+    "🎒",
+    [
+     [
+      "Compact umbrella",
+      1
+     ],
+     [
+      "Bum bag",
+      1
+     ]
+    ]
+   ],
+   [
+    "Before you leave",
+    "🏠",
+    [
+     [
+      "Water plants",
+      1
+     ],
+     [
+      "Empty the fridge",
+      1
+     ],
+     [
+      "Take out the rubbish",
+      1
+     ],
+     [
+      "Lock windows & doors",
+      1
+     ],
+     [
+      "Turn off heating / appliances",
+      1
+     ]
+    ]
+   ]
+  ],
+  "da": [
+   [
+    "Papirer og penge",
+    "💳",
+    [
+     [
+      "Betalingskort",
+      2
+     ],
+     [
+      "Lidt kontanter",
+      1
+     ],
+     [
+      "Nøgler",
+      1
+     ],
+     [
+      "Festivalbillet / armbånd",
+      1
+     ]
+    ]
+   ],
+   [
+    "Tøj",
+    "👕",
+    [
+     [
+      "Undertøj",
+      5
+     ],
+     [
+      "Strømper",
+      5
+     ],
+     [
+      "Overdele",
+      4
+     ],
+     [
+      "Bukser",
+      1
+     ],
+     [
+      "Nattøj",
+      1
+     ],
+     [
+      "Sweater / fleece",
+      1
+     ],
+     [
+      "Jakke",
+      1
+     ],
+     [
+      "Regnjakke",
+      1
+     ],
+     [
+      "Regnslag",
+      1
+     ]
+    ]
+   ],
+   [
+    "Sko",
+    "👟",
+    [
+     [
+      "Gode gåsko",
+      1
+     ],
+     [
+      "Gummistøvler",
+      1
+     ]
+    ]
+   ],
+   [
+    "Toiletsager",
+    "🧴",
+    [
+     [
+      "Vådservietter",
+      1
+     ],
+     [
+      "Tandbørste og tandpasta",
+      1
+     ],
+     [
+      "Deodorant",
+      1
+     ],
+     [
+      "Shampoo og shower gel",
+      1
+     ],
+     [
+      "Hårbørste / kam",
+      1
+     ],
+     [
+      "Barbermaskine",
+      1
+     ],
+     [
+      "Briller / kontaktlinser",
+      1
+     ]
+    ]
+   ],
+   [
+    "Helbred",
+    "🩹",
+    [
+     [
+      "Ørepropper",
+      1
+     ],
+     [
+      "Din faste medicin",
+      1
+     ],
+     [
+      "Smertestillende",
+      1
+     ],
+     [
+      "Plaster",
+      1
+     ]
+    ]
+   ],
+   [
+    "Elektronik",
+    "🔌",
+    [
+     [
+      "Telefonoplader",
+      1
+     ],
+     [
+      "Powerbank",
+      1
+     ],
+     [
+      "Høretelefoner",
+      1
+     ]
+    ]
+   ],
+   [
+    "Udstyr",
+    "🎒",
+    [
+     [
+      "Lille paraply",
+      1
+     ],
+     [
+      "Bæltetaske",
+      1
+     ]
+    ]
+   ],
+   [
+    "Før du går",
+    "🏠",
+    [
+     [
+      "Vand planterne",
+      1
+     ],
+     [
+      "Tøm køleskabet",
+      1
+     ],
+     [
+      "Tag skraldet ud",
+      1
+     ],
+     [
+      "Lås vinduer og døre",
+      1
+     ],
+     [
+      "Sluk varme og apparater",
+      1
+     ]
+    ]
+   ]
+  ]
+ }
+}

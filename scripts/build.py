@@ -9,6 +9,7 @@ Usage: python3 scripts/build.py"""
 import html, json, os, re, shutil
 from urllib.parse import quote
 from content import APPS, ORDER, TEXT, TOOLS, GUIDES, GUIDE_META, GUIDE_TEXT, PRIVACY
+from packing_content import PACK, PACK_ORDER, PACK_UI
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nyfjord.com/"
@@ -46,6 +47,12 @@ PAIRS += [(p_muni(k, "en"), p_muni(k, "da")) for k in KOMMUNER] + [(p_munis("en"
 PAIRS += [(p_amount(a, "en"), p_amount(a, "da")) for a in AMOUNTS]
 def p_expat(l): return "moving-to-denmark/index.html" if l == "en" else "da/ny-i-danmark/index.html"
 PAIRS += [(p_expat("en"), p_expat("da"))]
+# Packing lists: /packing-list/<trip>/ and /pakkeliste/<rejse>/ (lists from the Packed rule engine via scripts/packing.js)
+def p_pack(k, l): return f"{PACK_UI[l]['hub_slug']}/{PACK[k][l]['slug']}/index.html"
+def p_packs(l): return f"{PACK_UI[l]['hub_slug']}/index.html"
+PAIRS += [(p_pack(k, "en"), p_pack(k, "da")) for k in PACK_ORDER] + [(p_packs("en"), p_packs("da"))]
+def p_about(l): return "about/index.html" if l == "en" else "da/om/index.html"
+PAIRS += [(p_about("en"), p_about("da"))]
 COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
 LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
 
@@ -98,8 +105,20 @@ T = {  # interface text
 }
 
 # --- Page shell ---
+def short(text, limit=158):
+    """Meta descriptions Google shows in full: cut at a word boundary."""
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
+
 def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
     lang = LANG_OF[path]; t = T[lang]
+    desc = short(desc)
+    jsonld = list(jsonld or [])
+    # Every page but the homepage gets a breadcrumb trail for search results, unless it already has one.
+    if path != p_home(lang) and not any(x.get("@type") == "BreadcrumbList" for x in jsonld):
+        jsonld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Nyfjord", "item": SITE + url(p_home(lang))},
+            {"@type": "ListItem", "position": 2, "name": re.sub(r"\s*[|–].*$", "", title).strip(), "item": SITE + url(path)}]})
     r = "../" * path.count("/")
     other = COUNTER[path]
     alt = {lang: path, ("da" if lang == "en" else "en"): other}
@@ -139,8 +158,8 @@ def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
     <div><a class="brand" href="{home}" style="font-size:18px"><img src="{r}assets/nyfjord-mark.svg" alt="" width="26" height="26"><span><span class="ny">ny</span>fjord</span></a><p>{t['tagline']}</p></div>
     <div><h4>{t['apps']}</h4>{apps_col}</div>
     <div><h4>{t['calcs']}</h4>{tools_col}</div>
-    <div><h4>{t['guides']}</h4>{guides_col}</div>
-    <div><h4>Nyfjord</h4><a href="{home}#how">{t['how']}</a><a href="{r}{url(p_press(lang))}">{t['press']}</a><a href="mailto:{COMPANY['email']}">{t['contact']}</a></div>
+    <div><h4>{t['guides']}</h4>{guides_col}<a href="{r}{url(p_packs(lang))}">{PACK_UI[lang]['lists']}</a></div>
+    <div><h4>Nyfjord</h4><a href="{r}{url(p_about(lang))}">{"Om Nyfjord" if lang == "da" else "About"}</a><a href="{home}#how">{t['how']}</a><a href="{r}{url(p_press(lang))}">{t['press']}</a><a href="mailto:{COMPANY['email']}">{t['contact']}</a></div>
   </div>
   <div class="legal"><span class="footer-company">© {YEAR} Nyfjord · {t['denmark']}{cvr}</span><span>{t['nocookies']}</span></div>
 </div></footer>
@@ -277,7 +296,7 @@ def home(lang):
 <section id="guides"><div class="wrap">
   <div class="head"><div class="kicker">{h['guides_k']}</div><h2>{h['guides_h']}</h2><p>{h['guides_p']}</p></div>
   <div class="guides">{guide_cards(lang, r)}</div>
-  <p style="text-align:center;margin-top:22px"><a class="btn ghost" href="{r}{url(p_expat(lang))}">{"Ny i Danmark? Det vigtigste om penge →" if lang == "da" else "New to Denmark? The money essentials →"}</a></p>
+  <p style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="{r}{url(p_expat(lang))}">{"Ny i Danmark? Det vigtigste om penge →" if lang == "da" else "New to Denmark? The money essentials →"}</a><a class="btn ghost" href="{r}{url(p_packs(lang))}">{"🧳 Pakkelister til alle rejser →" if lang == "da" else "🧳 Packing lists for every trip →"}</a></p>
 </div></section>
 <section id="how" class="alt"><div class="wrap">
   <div class="head"><div class="kicker">{h['how_k']}</div><h2>{h['how_h']}</h2><p>{h['how_p']}</p></div>
@@ -346,7 +365,7 @@ def app_page(k, lang):
               "applicationCategory": a["category"], "description": x["lead"], "url": SITE + url(path), "image": SITE + f"assets/icons/{k}.png",
               "inLanguage": lang, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "DKK"}, "publisher": {"@type": "Organization", "name": "Nyfjord"}}
     if a["live"]: app_ld["downloadUrl"] = a["store"]
-    return path, shell(path, f"{a['name']} – {x['tag']} | Nyfjord", f"{x['tag']}. {x['lead']}"[:300], body, jsonld=[app_ld, faq_ld(faq)])
+    return path, shell(path, f"{a['name']} – {x['tag']} | Nyfjord", f"{x['tag']}. {x['lead']}"[:300], body, jsonld=[app_ld, faq_ld(faq)], image=f"assets/og/app-{k}-{lang}.jpg")
 
 # --- Guides ---
 def callout(g, lang, r):
@@ -376,7 +395,8 @@ def guide_page(g, lang):
            "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Nyfjord"},
            "publisher": {"@type": "Organization", "name": "Nyfjord", "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}},
            "mainEntityOfPage": SITE + url(path)}
-    return path, shell(path, x["title"] + " | Nyfjord", x["desc"], body, jsonld=[art, faq_ld(x["faq"])])
+    crumbs = crumbs_ld([("Nyfjord", p_home(lang)), (t["guides"], p_guides(lang)), (x["title"], path)])
+    return path, shell(path, x["title"] + " | Nyfjord", x["desc"], body, jsonld=[art, faq_ld(x["faq"]), crumbs], image=f"assets/og/guide-{g}-{lang}.jpg")
 
 def guide_index(lang):
     path = p_guides(lang); r = "../" * path.count("/"); t = T[lang]; home = r + url(p_home(lang))
@@ -384,9 +404,9 @@ def guide_index(lang):
             ("The Danish rules, explained simply", "Short guides with the official figures for 2026 and 2027 – and a free calculator for each."))
     body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['guides']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
-  <div class="head"><div class="kicker">{t['guides']}</div><h2>{h}</h2><p>{p}</p></div>
+  <div class="head"><div class="kicker">{t['guides']}</div><h1>{h}</h1><p>{p}</p></div>
   <div class="guides">{guide_cards(lang, r)}</div>
-  <p style="text-align:center;margin-top:22px"><a class="btn ghost" href="{r}{url(p_expat(lang))}">{"Ny i Danmark? Det vigtigste om penge →" if lang == "da" else "New to Denmark? The money essentials →"}</a></p>
+  <p style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="{r}{url(p_expat(lang))}">{"Ny i Danmark? Det vigtigste om penge →" if lang == "da" else "New to Denmark? The money essentials →"}</a><a class="btn ghost" href="{r}{url(p_packs(lang))}">{"🧳 Pakkelister til alle rejser →" if lang == "da" else "🧳 Packing lists for every trip →"}</a></p>
 </div></section>"""
     title = "Guider – barsel, løn efter skat, SU og feriepenge | Nyfjord" if lang == "da" else "Guides – Danish parental leave, salary after tax, SU and holiday pay | Nyfjord"
     desc = "Korte danske guider til barsel 2027, løn efter skat, SU-fribeløb og feriepenge – med officielle tal og gratis beregnere." if lang == "da" else \
@@ -400,7 +420,7 @@ def calc_hub(lang):
             ("Free calculators", "Small, fast tools with the official Danish rates. No login, no tracking – everything is calculated in your browser."))
     body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['calcs']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
-  <div class="head"><div class="kicker">{t['calcs']}</div><h2>{h}</h2><p>{p}</p></div>
+  <div class="head"><div class="kicker">{t['calcs']}</div><h1>{h}</h1><p>{p}</p></div>
   <div class="tools">{tool_cards(lang, r)}</div>
 </div></section>
 <section class="alt"><div class="wrap">
@@ -433,7 +453,7 @@ def press(lang):
                    f'Please don\'t alter the logo or icons. Write the name as <b>Nyfjord</b> (one capital). Questions or interview requests: <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.'))
     body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['press']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
-  <div class="head"><div class="kicker">{t['press']}</div><h2>{h}</h2><p>{p}</p></div>
+  <div class="head"><div class="kicker">{t['press']}</div><h1>{h}</h1><p>{p}</p></div>
   <div class="facts">{facts_html}</div>
   <h3 style="margin:44px 0 14px;font-size:20px">Logo</h3>
   <div class="assets">{assets_html}</div>
@@ -441,7 +461,7 @@ def press(lang):
   <div class="assets">{apps_html}</div>
   <p class="note" style="max-width:720px">{note}</p>
 </div></section>"""
-    return path, shell(path, f"{t['press']} – Nyfjord", "Nyfjord pressekit: logo, app-ikoner og fakta." if da else "Nyfjord press kit: logo, app icons and company facts.", body)
+    return path, shell(path, f"{t['press']} – Nyfjord", "Nyfjords pressekit: logo, app-ikoner, skærmbilleder og fakta om virksomheden til journalister og samarbejdspartnere." if da else "Nyfjord press kit: logo, app icons, screenshots and company facts for journalists and partners.", body)
 
 # --- Privacy ---
 def privacy(k, lang):
@@ -636,6 +656,169 @@ def expat_page(lang):
 </div></section>"""
     return path, shell(path, title + " | Nyfjord", desc, body)
 
+# --- Packing lists ---
+PACKING = json.load(open(os.path.join(ROOT, "scripts/packing.json"), encoding="utf-8"))
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + url(p)} for i, (n, p) in enumerate(items)]}
+
+def pack_cards(lang, r, skip=None):
+    u = PACK_UI[lang]
+    return "".join(f'<a class="guide" href="{r}{url(p_pack(k, lang))}"><span class="ic {PACK[k]["grad"]}" style="font-size:22px">{PACK[k]["icon"]}</span>'
+                   f'<b>{e(PACK[k][lang]["title"])}</b><span>{sum(len(g[2]) for g in PACKING[k][lang])} {u["items"]} · {PACKING[k]["nights"]} {u["nights"]}</span>'
+                   f'<em>{T[lang]["more"]} →</em></a>' for k in PACK_ORDER if k != skip)
+
+def packing_page(k, lang):
+    x = PACK[k][lang]; u = PACK_UI[lang]; d = PACKING[k]; path = p_pack(k, lang); r = "../" * path.count("/")
+    home = r + url(p_home(lang)); groups = d[lang]; n = sum(len(g[2]) for g in groups)
+    trip = {"flying": k in ("city", "beach", "ski", "business"), "rain": k in ("hiking", "camping", "festival")}
+    facts = [f'{d["nights"]} {u["nights"]}', u["weather"][d["weather"]], u["flying"] if trip["flying"] else u["driving"]] + ([u["rain"]] if trip["rain"] else [])
+    chips = "".join(f'<span class="pl-chip">{e(f)}</span>' for f in facts)
+    lists = "".join(
+        f'<fieldset class="pl-group"><legend>{emo} {e(cat)}</legend>' + "".join(
+            f'<label class="pl-item"><input type="checkbox"><span>{e(name)}</span>{f"<b>×{q}</b>" if q > 1 else ""}</label>' for name, q in items) + "</fieldset>"
+        for cat, emo, items in groups)
+    tips = "".join(f'<div class="value"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in x["tips"])
+    tool = APPS["packed"]["web"][lang]
+    body = f"""<div class="wrap"><article class="article pl">
+<p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_packs(lang))}">{u['lists']}</a></p>
+<h1>{PACK[k]['icon']} {e(x['h1'])}</h1>
+<p class="lead">{e(x['lead'])}</p>
+<div class="pl-bar"><div class="pl-chips">{chips}<span class="pl-chip strong"><span id="pl-count">0</span>/{n} {u['packed']}</span></div>
+<div class="pl-actions"><button class="btn ghost" type="button" onclick="window.print()">{u['print']}</button><button class="btn ghost" type="button" id="pl-reset">{u['reset']}</button></div></div>
+<div class="pl-progress"><span id="pl-bar"></span></div>
+<div class="pl-list">{lists}</div>
+<div class="callout"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['make']}</b><p>{u['make_p']}</p></div><a class="btn primary" href="{r}{tool}">{u['open']}</a></div>
+<h2>{u['tips']}</h2>
+<div class="fgrid pl-tips">{tips}</div>
+<h2>{T[lang]['faq']}</h2>
+{faq_html(x['faq'])}
+<div class="callout"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['app']}</b><p>{u['app_p']}</p></div>{store_button(APPS["packed"], lang)}</div>
+<h2>{u['other']}</h2>
+<div class="guides">{pack_cards(lang, r, skip=k)}</div>
+</article></div>
+<script>
+(function(){{
+  var boxes=[].slice.call(document.querySelectorAll('.pl-item input')), key='nf-pack-{k}-{lang}', saved=[];
+  try{{saved=JSON.parse(localStorage.getItem(key)||'[]')}}catch(e){{}}
+  boxes.forEach(function(b,i){{b.checked=saved.indexOf(i)>=0}});
+  function upd(){{var on=[];boxes.forEach(function(b,i){{if(b.checked)on.push(i)}});
+    document.getElementById('pl-count').textContent=on.length;document.getElementById('pl-bar').style.width=(100*on.length/boxes.length)+'%';
+    try{{localStorage.setItem(key,JSON.stringify(on))}}catch(e){{}}}}
+  document.querySelector('.pl-list').addEventListener('change',upd);
+  document.getElementById('pl-reset').addEventListener('click',function(){{boxes.forEach(function(b){{b.checked=false}});upd()}});
+  upd();
+}})();
+</script>"""
+    item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": x["title"], "numberOfItems": n,
+                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": nm} for i, nm in enumerate(nm for g in groups for nm, _ in g[2])]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": x["title"], "description": x["desc"], "inLanguage": lang,
+           "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Nyfjord", "url": SITE},
+           "publisher": {"@type": "Organization", "name": "Nyfjord", "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}},
+           "mainEntityOfPage": SITE + url(path)}
+    crumbs = crumbs_ld([("Nyfjord", p_home(lang)), (u["lists"], p_packs(lang)), (x["title"], path)])
+    year = " 2027" if k in ("ski", "festival") else ""
+    title = f"{x['title']}{year} – {n} {u['items']} | Nyfjord" if lang == "en" else f"{x['title']}{year} – {n} ting at huske | Nyfjord"
+    return path, shell(path, title, x["desc"], body, jsonld=[art, item_list, faq_ld(x["faq"]), crumbs], image=f"assets/og/pack-{k}-{lang}.jpg")
+
+def packing_hub(lang):
+    u = PACK_UI[lang]; path = p_packs(lang); r = "../" * path.count("/"); home = r + url(p_home(lang))
+    body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {u['lists']}</p></div>
+<section style="padding-top:30px"><div class="wrap">
+  <div class="head"><div class="kicker">{u['lists']}</div><h1>{e(u['hub_h'])}</h1><p>{e(u['hub_lead'])}</p></div>
+  <div class="guides">{pack_cards(lang, r)}</div>
+  <div class="callout" style="max-width:760px;margin:34px auto 0"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['make']}</b><p>{u['make_p']}</p></div><a class="btn primary" href="{r}{APPS['packed']['web'][lang]}">{u['open']}</a></div>
+</div></section>"""
+    lst = {"@context": "https://schema.org", "@type": "ItemList", "name": u["hub_title"], "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": SITE + url(p_pack(k, lang)), "name": PACK[k][lang]["title"]} for i, k in enumerate(PACK_ORDER)]}
+    crumbs = crumbs_ld([("Nyfjord", p_home(lang)), (u["lists"], path)])
+    return path, shell(path, u["hub_title"] + " | Nyfjord", u["hub_desc"], body, jsonld=[lst, crumbs], image=f"assets/og/pack-hub-{lang}.jpg")
+
+# --- About ---
+def about(lang):
+    path = p_about(lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang)); t = T[lang]
+    live = [k for k in ORDER if APPS[k]["live"]]
+    apps = "".join(f'<a class="guide" href="{r}{url(p_app(k, lang))}"><img src="{r}assets/icons/{k}.webp" alt="" width="44" height="44" style="border-radius:11px">'
+                   f'<b>{APPS[k]["name"]}</b><span>{e(TEXT[k][lang]["tag"])}</span><em>{t["more"]} →</em></a>' for k in ORDER)
+    if da:
+        title, h1 = "Om Nyfjord – små, ærlige apps fra Danmark", "Om Nyfjord"
+        desc = "Nyfjord er et dansk app-studie, der laver små, fokuserede apps og gratis beregnere til hverdagens spørgsmål – uden konto, sporing eller reklamer."
+        lead = "Vi laver små, fokuserede apps og gratis beregnere til de spørgsmål, alle har: Hvad får jeg udbetalt? Hvordan deler vi barslen? Hvad skal med i kufferten?"
+        why = ("Hvorfor Nyfjord findes", "De officielle regler for løn, SU og barsel er gode – men svære at gennemskue. De fleste værktøjer på nettet er enten tunge, fulde af reklamer eller beder om en konto. Vi laver den ærlige version: hurtig, præcis og til at stole på.")
+        facts_h = "Fakta om virksomheden"
+        facts = [("Navn", "Nyfjord"), ("Virksomhedsform", "Enkeltmandsvirksomhed"), ("CVR", COMPANY["cvr"]), ("Grundlagt", "2026"), ("Hjemsted", "Danmark"),
+                 ("Apps i App Store", str(len(live))), ("Sprog", "Dansk, engelsk, tysk, spansk, fransk, italiensk og portugisisk"), ("Kontakt", f'<a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>')]
+        made, press_l = "Det har vi lavet", "Presse og partnere: logo, ikoner og fakta i vores pressekit →"
+    else:
+        title, h1 = "About Nyfjord – small, honest apps from Denmark", "About Nyfjord"
+        desc = "Nyfjord is a Danish app studio making small, focused apps and free calculators for everyday questions – no account, no tracking, no ads."
+        lead = "We make small, focused apps and free calculators for the questions everyone has: What will I actually be paid? How do we share parental leave? What should go in the suitcase?"
+        why = ("Why Nyfjord exists", "The official rules for pay, student grants and parental leave are fair – but hard to see through. Most tools online are slow, full of ads or ask for an account. We build the honest version: fast, accurate and trustworthy.")
+        facts_h = "Company facts"
+        facts = [("Name", "Nyfjord"), ("Legal form", "Danish sole proprietorship (enkeltmandsvirksomhed)"), ("CVR (company number)", COMPANY["cvr"]), ("Founded", "2026"),
+                 ("Based in", "Denmark"), ("Apps on the App Store", str(len(live))), ("Languages", "English, Danish, German, Spanish, French, Italian and Portuguese"),
+                 ("Contact", f'<a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>')]
+        made, press_l = "What we've made", "Press and partners: logo, icons and facts in our press kit →"
+    rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
+    body = f"""<div class="wrap"><article class="article">
+<p class="crumb"><a href="{home}">Nyfjord</a> › {h1}</p>
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+<h2>{why[0]}</h2><p>{why[1]}</p>
+<h2>{"Det lover vi" if da else "What we promise"}</h2>
+<p>{"Ingen konto og ingen sporing – dine data bliver på din telefon. Prøv før du køber: alle Pro-funktioner kan ses med dine egne tal først. Officielle tal fra offentlige danske kilder. Og en rigtig person svarer, når du skriver." if da else
+   "No account and no tracking – your data stays on your phone. Try before you buy: every Pro feature can be previewed with your own numbers. Official figures from public Danish sources. And a real person answers when you write."}</p>
+<h2>{made}</h2>
+<div class="guides" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">{apps}</div>
+<p style="margin-top:18px">{"Plus" if not da else "Plus"} <a href="{r}{url(p_calcs(lang))}">{"gratis beregnere" if da else "free calculators"}</a>, <a href="{r}{url(p_guides(lang))}">{"guider" if da else "guides"}</a> {"og" if da else "and"} <a href="{r}{url(p_packs(lang))}">{PACK_UI[lang]["lists"].lower()}</a>.</p>
+<h2>{facts_h}</h2>
+<table class="facts">{rows}</table>
+<p style="margin-top:22px"><a href="{r}{url(p_press(lang))}">{press_l}</a></p>
+</article></div>"""
+    org = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "#org", "name": "Nyfjord", "url": SITE, "logo": SITE + "assets/icon-512.png",
+           "email": COMPANY["email"], "foundingDate": "2026", "vatID": "DK" + COMPANY["cvr"], "taxID": COMPANY["cvr"],
+           "address": {"@type": "PostalAddress", "addressCountry": "DK"},
+           "sameAs": [APPS[k]["store"] for k in live]}
+    page = {"@context": "https://schema.org", "@type": "AboutPage", "name": h1, "url": SITE + url(path), "inLanguage": lang, "about": {"@id": SITE + "#org"}}
+    return path, shell(path, title, desc, body, jsonld=[page, org, crumbs_ld([("Nyfjord", p_home(lang)), (h1, path)])])
+
+# --- Hand-written calculators: add whatever the generated pages have and they lack (share image, card, hreflang) ---
+CALC_OG = {"nettoloen": "app-nettoloen", "salary-after-tax": "app-nettoloen", "fribeloeb": "app-fribeloeb", "su-income-limit": "app-fribeloeb",
+           "barsel": "app-barsel", "parental-leave": "app-barsel", "feriepenge": "guide-ferie", "holiday-pay": "guide-ferie", "packed": "pack-hub"}
+def patch_calculator(path):
+    full = os.path.join(ROOT, path)
+    if not os.path.exists(full): return False
+    s = open(full, encoding="utf-8").read()
+    s = re.sub(r"<!--nf-meta-->.*?<!--/nf-meta-->", "", s, flags=re.S)
+    lang = LANG_OF[path]; key = next((k for k in CALC_OG if f"/{k}/" in "/" + path or path.startswith(k + "/")), None)
+    add = []
+    if 'property="og:image"' not in s and key:
+        add.append(f'<meta property="og:image" content="{SITE}assets/og/{CALC_OG[key]}-{lang}.jpg"><meta property="og:site_name" content="Nyfjord">')
+    if "twitter:card" not in s: add.append('<meta name="twitter:card" content="summary_large_image">')
+    if 'hreflang="' + ("da" if lang == "en" else "en") + '"' not in s:
+        other = COUNTER[path]; en = path if lang == "en" else other
+        add.append(f'<link rel="alternate" hreflang="{lang}" href="{SITE + url(path)}"><link rel="alternate" hreflang="{LANG_OF[other]}" href="{SITE + url(other)}">'
+                   f'<link rel="alternate" hreflang="x-default" href="{SITE + url(en)}">')
+    if not add: return False
+    s = s.replace("</head>", "<!--nf-meta-->" + "".join(add) + "<!--/nf-meta--></head>", 1)
+    open(full, "w", encoding="utf-8").write(s)
+    return True
+
+# --- Sitemap (every page with its language twin; hand-written calculators included via PAIRS) ---
+def sitemap(paths):
+    today = "2026-12-18"
+    rows = []
+    for p in sorted(set(paths)):
+        if p not in COUNTER: continue
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{LANG_OF[q]}" href="{SITE + url(q)}"/>' for q in (p, COUNTER[p]))
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + url(p if LANG_OF[p] == "en" else COUNTER[p])}"/>'
+        rows.append(f"<url><loc>{SITE + url(p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    extra = ["recipe-index/"]
+    rows += [f"<url><loc>{SITE + x}</loc><lastmod>{today}</lastmod></url>" for x in extra]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(rows) + "\n</urlset>\n")
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -649,11 +832,17 @@ def main():
         elif os.path.exists(full): os.remove(full)
     pages = [home(l) for l in LANGS] + [app_page(k, l) for k in ORDER for l in LANGS] + [guide_page(g, l) for g in GUIDES for l in LANGS]
     pages += [muni_page(k, l) for k in KOMMUNER for l in LANGS] + [munis_page(l) for l in LANGS] + [amount_page(a, l) for a in AMOUNTS for l in LANGS]
-    pages += [expat_page(l) for l in LANGS] + [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
+    pages += [packing_page(k, l) for k in PACK_ORDER for l in LANGS] + [packing_hub(l) for l in LANGS]
+    pages += [about(l) for l in LANGS] + [expat_page(l) for l in LANGS] + [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
     for path, text in pages:
         write(path, text)
     for path, k in LEGACY.items():
         write(path, redirect(path, k))
+    generated = {p for p, _ in pages}
+    patched = [p for p in COUNTER if p not in generated and patch_calculator(p)]
+    print(f"calculator pages given share/hreflang tags: {len(patched)}")
+    # Privacy policies stay out of the sitemap (they're linked from the apps, not searched for).
+    write("sitemap.xml", sitemap([p for p in COUNTER if "privacy" not in p]))
     # Hand the page pairs and per-language links to assets/site.js (used by the hand-written calculators).
     js_path = os.path.join(ROOT, "assets/site.js")
     js = open(js_path, encoding="utf-8").read()
