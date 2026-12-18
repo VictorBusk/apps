@@ -49,7 +49,7 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <script>
 const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.';const $=id=>document.getElementById(id);let S;
 function calc(y,su,pay,months,kids,other){const r=S.years[y];const fb=months*r.laveste+(12-months)*r.mellemste+kids*r.perBarn;
-const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende)rep*=1.07}
+const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende+(r.laanMaaned||0))rep*=1.07}
 return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep}}
 function update(){const y=$('year').value,m=Math.max(0,Math.min(12,+$('months').value||0));
 const x=calc(y,+$('su').value||0,+$('pay').value||0,m,+$('kids').value||0,+$('other').value||0);const over=x.room<0;
