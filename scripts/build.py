@@ -791,6 +791,7 @@ def patch_calculator(path):
     if not os.path.exists(full): return False
     s = open(full, encoding="utf-8").read()
     s = re.sub(r"<!--nf-meta-->.*?<!--/nf-meta-->", "", s, flags=re.S)
+    s = re.sub(r"<!--nf-top-->.*?<!--/nf-top-->", "", s, flags=re.S)
     lang = LANG_OF[path]; key = next((k for k in CALC_OG if f"/{k}/" in "/" + path or path.startswith(k + "/")), None)
     add = []
     if 'property="og:image"' not in s and key:
@@ -800,8 +801,10 @@ def patch_calculator(path):
         other = COUNTER[path]; en = path if lang == "en" else other
         add.append(f'<link rel="alternate" hreflang="{lang}" href="{SITE + url(path)}"><link rel="alternate" hreflang="{LANG_OF[other]}" href="{SITE + url(other)}">'
                    f'<link rel="alternate" hreflang="x-default" href="{SITE + url(en)}">')
-    if not add: return False
+    # Header stylesheet in <head> and an empty header placeholder, so the page doesn't jump when site.js adds the header.
+    add.append('<link rel="stylesheet" href="/assets/chrome.css">')
     s = s.replace("</head>", "<!--nf-meta-->" + "".join(add) + "<!--/nf-meta--></head>", 1)
+    s = re.sub(r"<body([^>]*)>", r'<body\1><!--nf-top--><header class="nf-top"></header><!--/nf-top-->', s, count=1)
     open(full, "w", encoding="utf-8").write(s)
     return True
 

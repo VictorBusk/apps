@@ -14,10 +14,12 @@
   const here = location.href.split(/[?#]/)[0].replace(base, '').replace(/index\.html$/, '');
   const other = (DATA.pairs || {})[here];
   try { localStorage.setItem('nf-lang', lang); } catch (e) {}
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = base + 'assets/chrome.css';
-  document.head.appendChild(link);
+  if (!document.querySelector('link[href$="assets/chrome.css"]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = base + 'assets/chrome.css';
+    document.head.appendChild(link);
+  }
   if (!document.querySelector('link[rel="icon"]')) document.head.insertAdjacentHTML('beforeend', `<link rel="icon" href="${base}assets/nyfjord-mark.svg" type="image/svg+xml">`);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const icon = (d, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -35,12 +37,12 @@
   const sw = other ? `<span class="nf-lang">${['en', 'da'].map(l => l === lang
       ? `<a class="on" lang="${l}">${l.toUpperCase()}</a>`
       : `<a href="${base}${other}" lang="${l}" hreflang="${l}">${l.toUpperCase()}</a>`).join('')}</span>` : '';
-  const header = document.createElement('header');
+  const header = document.querySelector('header.nf-top') || document.createElement('header');
   header.className = 'nf-top';
   header.innerHTML = `<div class="nf-wrap nf-nav">
     <a class="nf-brand" href="${base}${links.home}"><img src="${base}assets/nyfjord-mark.svg" alt="" width="28" height="28"><span><span class="nf-ny">ny</span>fjord</span></a>
     <nav><a href="${base}${links.home}#apps">Apps</a><a href="${base}${links.guides}" class="nf-hide">${L('Guider', 'Guides')}</a><a href="${base}${links.calcs}" class="nf-hide">${L('Beregnere', 'Calculators')}</a>${sw}</nav></div>`;
-  document.body.prepend(header);
+  if (!header.isConnected) document.body.prepend(header);
   if (other) document.head.insertAdjacentHTML('beforeend', `<link rel="alternate" hreflang="${da ? 'en' : 'da'}" href="${base}${other}">`);
 
   // Partner boxes

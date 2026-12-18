@@ -89,3 +89,23 @@ main input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 4px color-
 /* Seasonal hint above a calculator (e.g. "check 2026 before the year ends") */
 .nf-yearnote{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border-radius:14px;border:1.5px dashed var(--accent,var(--nf-accent));background:color-mix(in srgb,var(--accent,var(--nf-accent)) 10%,transparent);color:var(--accent,var(--nf-accent));font:inherit;font-weight:700;text-align:left;cursor:pointer}
 .nf-yearnote:hover{background:color-mix(in srgb,var(--accent,var(--nf-accent)) 16%,transparent)}
+/* Calculator rows: every field sits in one fixed-width column on the right, so the rows line up and nothing reflows
+   while you type, pick a municipality or when the −/+ buttons are added. A field paired with a select (amount + period)
+   gets its own line on phones. */
+:root{--nf-ctl:9em;--nf-sel:11em}
+main .card label{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:8px;min-height:54px}
+main .card label>input:not([type=checkbox]),main .card label>.nf-step{width:var(--nf-ctl)!important;max-width:none!important;min-width:0;justify-self:end;box-sizing:border-box}
+main .card label>select{width:var(--nf-sel)!important;max-width:none!important;justify-self:end;box-sizing:border-box;text-overflow:ellipsis;text-align-last:right}
+main .card label>.nf-step{justify-content:space-between}
+main .card label>.nf-step input[type=number]{width:auto!important;flex:1;min-width:0}
+main .card label>input[type=checkbox]{justify-self:end}
+main .card label>span:has(>select){display:flex;gap:8px;justify-self:end;min-width:0}
+main .card label>span:has(>select)>input{width:7.5em!important;max-width:none!important;min-width:0}
+main .card label>span:has(>select)>select{width:auto!important;max-width:none!important;flex:none}
+main .card label>input[type=date]{width:var(--nf-sel)!important;min-height:40px;-webkit-appearance:none;appearance:none}
+@media (max-width:560px){
+  main .card label>span:has(>select){grid-column:1/-1;justify-self:stretch}
+  main .card label>span:has(>select)>input{flex:1}
+}
+/* The header is in the page from the start (empty until site.js fills it), so the calculator never jumps down on load. */
+.nf-top:empty{min-height:var(--nf-top-h,57px)}
