@@ -16,17 +16,17 @@ APPS = {
     "barsel": dict(name="Barselsplan", grad="g-barsel", store="https://apps.apple.com/app/id6846415458", live=True, category="LifestyleApplication",
         shots={"en": ["barsel-1diary", "barsel-8help", "barsel-7memories", "barsel-5plan", "barsel-6money"], "da": ["barsel-da-1diary", "barsel-da-8help", "barsel-da-7memories", "barsel-da-5plan", "barsel-da-6money"]},
         web={"en": "calculators/parental-leave/", "da": "barsel/"}),
-    "kitchen": dict(name="Kitchen", grad="g-kitchen", store=None, live=False, category="LifestyleApplication",
-        shots={"en": ["kitchen-1recipes", "kitchen-2detail", "kitchen-5cook", "kitchen-4plan", "kitchen-3list"],
-               "da": ["kitchen-da-1recipes", "kitchen-da-2detail", "kitchen-da-5cook", "kitchen-da-4plan", "kitchen-da-3list"]},
+    "steka": dict(name="Steka", grad="g-kitchen", store=None, live=False, category="LifestyleApplication",
+        shots={"en": ["steka-1recipes", "steka-2import", "steka-3plan", "steka-4cook", "steka-5cookmode"],
+               "da": ["steka-da-1recipes", "steka-da-2import", "steka-da-3plan", "steka-da-4cook", "steka-da-5cookmode"]},
         web=None),
     "fribeloeb": dict(name="Fribeløb", grad="g-fri", store="https://apps.apple.com/app/id6843771252", live=True, category="EducationalApplication",
         shots={"en": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"],
                "da": ["fribeloeb-1quick", "fribeloeb-da-2months", "fribeloeb-da-3locked", "fribeloeb-da-4over"]},
         web={"en": "calculators/su-income-limit/", "da": "fribeloeb/"}),
 }
-# "kitchen" is left out until the app is released and its name is checked (Victor, 16 Dec 2026).
-ORDER = ["packed", "trippilot", "nettoloen", "barsel", "fribeloeb"]
+# Kitchen got its public name Steka on 23 Dec 2026 (key "steka"; screenshots from Kitchen/scripts/shoot.sh).
+ORDER = ["steka", "packed", "trippilot", "nettoloen", "barsel", "fribeloeb"]
 
 TEXT = {
 "packed": {
@@ -169,7 +169,7 @@ TEXT = {
          ("Hvordan gendanner jeg Pro på en ny telefon?", "Åbn Indstillinger i appen → Lås Barselsplan Pro op → Gendan køb."),
          ("Hvilke barselsregler bruger appen?", "borger.dk's regler for lønmodtagere med børn født fra 2. august 2022. Selvstændige, ledige, studerende, adoption og flerfødsler har andre regler – Udbetaling Danmark afgør det.")]),
 },
-"kitchen": {
+"steka": {
   "en": dict(tag="Recipes, meal plan and a shared shopping list", short="Recipes & shopping · iPhone",
     lead="Save recipes from any website, cookbook or Instagram post. Plan the week, and the shopping list fills itself – sorted by store section and shared with everyone at home.",
     desc="Save recipes from anywhere, plan the week and shop together from one shared list.",
@@ -507,21 +507,23 @@ GUIDE_TEXT = {
 
 # --- Privacy policies ---
 PRIVACY = {
-"kitchen": {
-  "en": dict(updated="13 December 2026", body="""<p>Kitchen is a recipe, meal-plan and shopping-list app made by Nyfjord, Denmark. In short: <strong>we don't collect, sell or see your data.</strong> There is no account, no server of ours, no analytics and no tracking.</p>
+"steka": {
+  "en": dict(updated="23 December 2026", body="""<p>Steka is a recipe, meal-plan and shopping-list app made by Nyfjord, Denmark. In short: <strong>we don't collect, sell or see your data.</strong> There is no account, no server of ours, no analytics and no tracking.</p>
 <h2>Data stored on your device and in your iCloud</h2><p>Recipes, photos, notes, meal plans and shopping lists are stored on your iPhone. If you're signed in to iCloud, they're synced privately between your own devices through Apple's iCloud, under Apple's privacy policy. We can't read them.</p>
 <h2>Sharing a list</h2><p>If you invite someone to your shopping list, Apple's iCloud shares it with the people you choose. Only they can see it, and you can stop sharing at any time.</p>
 <h2>Importing recipes</h2><p>When you import a recipe, your iPhone fetches the page you chose directly from that website (or, for TikTok, its public link preview) – like opening it in Safari. Photos are read on your phone. Nothing is sent to us.</p>
 <h2>AI features</h2><p>The AI chef, smart import and substitutes use Apple Intelligence on your iPhone. Your text and photos are processed on the device and are not uploaded.</p>
+<h2>Finding recipes online</h2><p>To search recipes from other sites, the app downloads a public list of recipe titles and links from nyfjord.com – the same file for everyone, so your searches stay on your phone. Opening a result fetches that recipe directly from its own website. Titles in other languages are translated on your iPhone with Apple's translation, which works offline.</p>
 <h2>Other connections</h2><p>The app downloads a public settings file for partner links (nyfjord.com/affiliates.json). Partner links are marked "Ad"; if you buy, we may earn a commission at no extra cost to you.</p>
-<h2>Purchases</h2><p>Kitchen Pro is sold through Apple's App Store, which handles payment. The app only receives confirmation that the purchase is active.</p>"""),
-  "da": dict(updated="13. december 2026", body="""<p>Kitchen er en app til opskrifter, madplan og indkøbsliste lavet af Nyfjord, Danmark. Kort sagt: <strong>vi indsamler, sælger og ser ikke dine data.</strong> Der er ingen konto, ingen server hos os, ingen statistik og ingen sporing.</p>
+<h2>Purchases</h2><p>Steka Pro is sold through Apple's App Store, which handles payment. The app only receives confirmation that the purchase is active.</p>"""),
+  "da": dict(updated="23. december 2026", body="""<p>Steka er en app til opskrifter, madplan og indkøbsliste lavet af Nyfjord, Danmark. Kort sagt: <strong>vi indsamler, sælger og ser ikke dine data.</strong> Der er ingen konto, ingen server hos os, ingen statistik og ingen sporing.</p>
 <h2>Data på din enhed og i din iCloud</h2><p>Opskrifter, billeder, noter, madplaner og indkøbslister gemmes på din iPhone. Er du logget ind på iCloud, synkroniseres de privat mellem dine egne enheder via Apples iCloud efter Apples privatlivspolitik. Vi kan ikke læse dem.</p>
 <h2>Deling af en liste</h2><p>Inviterer du nogen til din indkøbsliste, deler Apples iCloud den med de personer, du vælger. Kun de kan se den, og du kan stoppe delingen når som helst.</p>
 <h2>Import af opskrifter</h2><p>Når du henter en opskrift, henter din iPhone den side, du har valgt, direkte fra hjemmesiden (eller for TikTok dens offentlige link-forhåndsvisning) – ligesom når du åbner den i Safari. Billeder læses på telefonen. Intet sendes til os.</p>
 <h2>AI-funktioner</h2><p>AI-kokken, smart import og erstatninger bruger Apple Intelligence på din iPhone. Din tekst og dine billeder behandles på enheden og uploades ikke.</p>
+<h2>Find opskrifter på nettet</h2><p>For at søge i opskrifter fra andre sider henter appen en offentlig liste med opskriftstitler og links fra nyfjord.com – den samme fil for alle, så dine søgninger bliver på din telefon. Åbner du et resultat, hentes opskriften direkte fra dens egen hjemmeside. Titler på andre sprog oversættes på din iPhone med Apples oversættelse, som virker uden net.</p>
 <h2>Andre forbindelser</h2><p>Appen henter en offentlig indstillingsfil til partnerlinks (nyfjord.com/affiliates.json). Partnerlinks er markeret "Reklame"; køber du, kan vi få provision uden ekstra udgift for dig.</p>
-<h2>Køb</h2><p>Kitchen Pro sælges via Apples App Store, som håndterer betalingen. Appen får kun besked om, at købet er aktivt.</p>"""),
+<h2>Køb</h2><p>Steka Pro sælges via Apples App Store, som håndterer betalingen. Appen får kun besked om, at købet er aktivt.</p>"""),
 },
 "packed": {
   "en": dict(updated="5 December 2026", body="""<p>Packed is a packing-list app made by Nyfjord, Denmark. <strong>Packed collects no data at all.</strong> Your lists are stored only on your phone. There is no account, no server, no analytics and no tracking. The app only downloads a public settings file for partner links (nyfjord.com/affiliates.json) and talks to Apple or Google Play for purchases – nothing about you is sent.</p>
