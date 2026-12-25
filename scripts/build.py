@@ -6,7 +6,7 @@ Generated: homepage, app pages, guides, press, calculator overviews, privacy pol
 Hand-written: the calculators themselves (they load assets/site.js for header, footer and switch).
 Company details (CVR, email) live in COMPANY – or use scripts/switch_domain.py --cvr/--email.
 Usage: python3 scripts/build.py"""
-import html, json, os, re, shutil
+import datetime, html, json, os, re, shutil, subprocess
 from urllib.parse import quote
 from content import APPS, ORDER, TEXT, TOOLS, GUIDES, GUIDE_META, GUIDE_TEXT, PRIVACY
 from packing_content import PACK, PACK_ORDER, PACK_UI, PACK_LANGS
@@ -847,17 +847,29 @@ def patch_calculator(path):
     return True
 
 # --- Sitemap (every page with its language twin; hand-written calculators included via PAIRS) ---
+def last_changed():
+    """Honest <lastmod>: today for a page that differs from the last commit, otherwise the date of the commit that last changed it.
+    Google warns against dates that look fresh without a real change."""
+    git = lambda *a: subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=off", *a], capture_output=True, text=True, check=True).stdout
+    dirty = {l[3:] for l in git("status", "--porcelain", "-uall").splitlines()}
+    dates, day = {}, None
+    for line in git("log", "--format=@%cs", "--name-only").splitlines():
+        if line.startswith("@"): day = line[1:]
+        elif line: dates.setdefault(line, day)
+    now = datetime.date.today().isoformat()
+    return lambda p: now if p in dirty else dates.get(p, now)
+
 def sitemap(paths):
-    today = "2026-12-18"
+    changed = last_changed()
     rows = []
     for p in sorted(set(paths)):
         if p not in COUNTER: continue
         group = ALTS.get(p) or {LANG_OF[q]: q for q in (p, COUNTER[p])}
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{SITE + url(q)}"/>' for l, q in group.items())
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + url(group["en"])}"/>'
-        rows.append(f"<url><loc>{SITE + url(p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+        rows.append(f"<url><loc>{SITE + url(p)}</loc><lastmod>{changed(p)}</lastmod>{alts}</url>")
     extra = ["recipe-index/"]
-    rows += [f"<url><loc>{SITE + x}</loc><lastmod>{today}</lastmod></url>" for x in extra]
+    rows += [f"<url><loc>{SITE + x}</loc><lastmod>{changed(x + "index.html")}</lastmod></url>" for x in extra]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(rows) + "\n</urlset>\n")
 

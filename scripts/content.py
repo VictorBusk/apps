@@ -6,7 +6,7 @@ APPS = {
     "packed": dict(name="Packed", grad="g-packed", store="https://apps.apple.com/app/id6843771725", live=True, category="TravelApplication",
         shots={"en": ["packed-1home", "packed-2detail", "packed-3new", "packed-4dark"], "da": ["packed-da-1home", "packed-da-2detail", "packed-da-3new", "packed-da-4dark"]},
         web={"en": "packed/", "da": "packed/pakkeliste.html"}),
-    "trippilot": dict(name="TripPilot", grad="g-trip", store=None, live=False, category="TravelApplication",
+    "trippilot": dict(name="TripPilot", grad="g-trip", store="https://apps.apple.com/app/id6843772366", live=True, category="TravelApplication",
         shots={"en": ["trippilot-1trips", "trippilot-2plan", "trippilot-3book", "trippilot-4map", "trippilot-5money", "trippilot-6pack"],
                "da": ["trippilot-da-1trips", "trippilot-da-2plan", "trippilot-da-3book", "trippilot-da-4map", "trippilot-da-5money", "trippilot-da-6pack"]},
         web=None),

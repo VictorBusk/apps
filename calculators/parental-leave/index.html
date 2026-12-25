@@ -29,9 +29,13 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 .warn{background:#fff3e6;color:#8a4b00;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}@media (prefers-color-scheme:dark){.warn{background:#3a2a12;color:#ffcf8a}}
 .app{display:flex;gap:14px;align-items:center}.app a{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
 .muted,small{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.plans button,.share{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.plans button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ex{width:100%;border-collapse:collapse;font-size:15px}.ex th,.ex td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.ex th:first-child,.ex td:first-child{text-align:left}.ex tr:last-child td{border:0}main ol{padding-left:22px}main li{margin:6px 0}
 </style><!--nf-meta--><meta property="og:image" content="https://nyfjord.com/assets/og/app-barsel-en.jpg"><meta property="og:site_name" content="Nyfjord"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="https://nyfjord.com/calculators/parental-leave/"><link rel="alternate" hreflang="da" href="https://nyfjord.com/barsel/"><link rel="alternate" hreflang="x-default" href="https://nyfjord.com/calculators/parental-leave/"><link rel="stylesheet" href="/assets/chrome.css"><!--/nf-meta--></head><body><!--nf-top--><header class="nf-top"></header><!--/nf-top--><main>
 <h1>Parental leave calculator</h1>
 <p class="lead">Split your Danish parental leave (barsel), see the earmarked weeks and get every deadline – under borger.dk's rules for employees with children born from 2 August 2022.</p>
+<p style="margin:0"><b>Start with an example</b> and adjust it:</p>
+<div class="plans"><button type="button" data-move="0" data-start="">Equal split</button><button type="button" data-move="13" data-start="">Mother longest</button><button type="button" data-move="-13" data-start="">Father/co-mother longest</button><button type="button" data-move="0" data-start="20">4 weeks home together</button></div>
 <div class="big"><div class="n" id="n">–</div><div>at home with a parent before you're both back at work</div><div class="tl" id="tl"></div></div>
 <div id="warn"></div>
 <div class="card">
@@ -43,10 +47,18 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <label>Father/co-mother's monthly salary before tax <input id="payF" type="number" inputmode="numeric" value="40000"></label>
 </div>
 <div class="card"><b>Parental benefit per week before tax</b><div id="benefit" class="muted"></div></div>
+<button type="button" class="share" id="share">Share the plan with the other parent</button>
 <h2>Key dates</h2><div class="card dates" id="dates"></div>
 <div class="card nf-app"><img src="../../assets/icons/barsel.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div class="nf-app-text"><b>Barselsplan for iPhone</b><br><span class="muted">See what the leave costs after tax month by month, save weeks for later and put the whole plan in your calendar.</span></div><a class="nf-app-btn" href="../../apps/barsel/">See the app</a></div>
+<h2>Three example plans</h2>
+<div class="card" style="overflow-x:auto"><table class="ex"><tr><th>Weeks after the birth</th><th>Mother</th><th>Father/co-mother</th><th>Covered in total</th></tr>
+<tr><td>Equal split</td><td>24</td><td>2 + 22</td><td>46 weeks</td></tr>
+<tr><td>Mother longest (gets 13 weeks)</td><td>37</td><td>2 + 9</td><td>46 weeks</td></tr>
+<tr><td>4 weeks home together</td><td>24</td><td>2 + 22</td><td>42 weeks</td></tr></table></div>
+<p class="muted">Here the father or co-mother takes 2 weeks right after the birth and the rest later. The mother's up to 4 weeks before the due date come on top.</p>
 <h2>How the rules work</h2>
 <p class="muted">Each parent has 24 weeks of leave with parental benefit after the birth, and the mother also has 4 weeks before the due date. 11 weeks are your own (2 around the birth + 9 earmarked); the rest – up to 13 weeks – can be transferred to the other parent. The 9 earmarked weeks must be taken before the child's first birthday. Up to 5 weeks can be saved for later without the employer's agreement and used until the child turns 9. Single parents can apply for 22 extra weeks.</p>
+<p>Read more: <a href="../../guide/parental-leave-2027/">Parental leave in Denmark 2027</a> · <a href="../../guide/paternity-leave-denmark-2027/">Paternity leave</a> · <a href="../salary-after-tax/">Salary after tax</a></p>
 <p class="muted"><small>Source: borger.dk. A guide – not advice; Udbetaling Danmark decides your leave and benefit. · <a href="../../apps/barsel/">About the app</a> · <a href="../../barsel/privacy.html">Privacy</a></small></p>
 <div data-partner="barsel.family" hidden></div>
 <h2>Questions and answers</h2>
@@ -74,13 +86,21 @@ function update(){
   if(mor>52)w.push("The mother's leave runs past the first birthday – that needs an agreement with the employer.");
   $('warn').innerHTML=w.map(x=>`<div class="warn">${x}</div>`).join('');
   const y=String(due.getFullYear());$('benefit').textContent=`Mother ${kr(benefit(+$('payM').value||0,y))} · Father/co-mother ${kr(benefit(+$('payF').value||0,y))} (max ${kr((R.years[y]||{}).maxWeek||R.years[Object.keys(R.years).sort().pop()].maxWeek)} in ${y})`;
-  const m3=new Date(due);m3.setMonth(m3.getMonth()-3);const wk=n=>addDays(due,n*7);
+  const y1=new Date(due);y1.setFullYear(y1.getFullYear()+1);const m3=new Date(due);m3.setMonth(m3.getMonth()-3);const wk=n=>addDays(due,n*7);
   const d=[[m3,'Mother tells work about the due date and leave before the birth'],[addDays(due,-28),'Father/co-mother tells work about leave in the first 10 weeks']];
   if(before)d.push([addDays(due,-7*before),`Mother's leave starts (${before} weeks before the due date)`]);
-  d.push([due,"Due date – both parents' first 2 weeks"],[wk(6),'Deadline: tell work about the rest of the leave'],[wk(mor),'Mother back at work'],[wk(start),`Father/co-mother's leave starts (${farMain} weeks)`],[wk(start+farMain),'Father/co-mother back at work'],[wk(52),'First birthday – the 9 earmarked weeks must be taken']);
+  d.push([due,"Due date – both parents' first 2 weeks"],[wk(6),'Deadline: tell work about the rest of the leave'],[wk(mor),'Mother back at work'],[wk(start),`Father/co-mother's leave starts (${farMain} weeks)`],[wk(start+farMain),'Father/co-mother back at work'],[y1,'First birthday – the 9 earmarked weeks must be taken']);
   d.sort((a,b)=>a[0]-b[0]);$('dates').innerHTML=d.map(([t,x])=>`<div><span>${fmt(t)}</span>${x}</div>`).join('');
 }
+// Example plans and a link that remembers the plan (weeks and due date only – never the salaries), kept after # so it isn't sent to the server.
+const PLAN=['due','before','move','start'];
+const touch=()=>PLAN.forEach(k=>$(k).dispatchEvent(new Event('input',{bubbles:true}))); // refreshes the plan and the +/− buttons
+function marks(){document.querySelectorAll('.plans button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===($('move').value||'0')&&b.dataset.start===$('start').value)))}
+document.querySelectorAll('.plans button').forEach(b=>b.addEventListener('click',()=>{$('move').value=b.dataset.move;$('start').value=b.dataset.start;touch()}));
+function readPlan(){const q=new URLSearchParams(location.hash.slice(1));PLAN.forEach(k=>{const v=q.get(k);if(v!==null&&/^[-0-9]*$/.test(v))$(k).value=v});touch()}
+$('share').addEventListener('click',async()=>{const q=new URLSearchParams();PLAN.forEach(k=>q.set(k,$(k).value));const u=location.origin+location.pathname+'#'+q;
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({url:u});else{await navigator.clipboard.writeText(u);$('share').textContent="Link copied"}}catch(e){if(e.name!=='AbortError'){location.hash=q;$('share').textContent="Copy the link from the address bar"}}});
 fetch('../../barsel/barsel.json').then(r=>r.json()).then(r=>{R=r;const d=new Date();d.setDate(d.getDate()+120);$('due').value=d.toISOString().slice(0,10);
-document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));update()});
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{update();marks()}));readPlan()});
 </script><script src="../../assets/site.js" defer></script>
 </body></html>
