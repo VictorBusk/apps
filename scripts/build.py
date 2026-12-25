@@ -867,15 +867,17 @@ def patch_calculator(path):
     return True
 
 # --- Sitemap (every page with its language twin; hand-written calculators included via PAIRS) ---
+NO_CONTENT = {"9680ffe"}  # Smart App Banner on 314 pages, 25 Dec 2026
 def last_changed():
     """Honest <lastmod>: today for a page that differs from the last commit, otherwise the date of the commit that last changed it.
-    Google warns against dates that look fresh without a real change."""
+    Google warns against dates that look fresh without a real change, so commits that only touch tags readers don't see are skipped:
+    put [same-content] in the commit message (and in NO_CONTENT for older ones)."""
     git = lambda *a: subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=off", *a], capture_output=True, text=True, check=True).stdout
     dirty = {l[3:] for l in git("status", "--porcelain", "-uall").splitlines()}
     dates, day = {}, None
-    for line in git("log", "--format=@%cs", "--name-only").splitlines():
-        if line.startswith("@"): day = line[1:]
-        elif line: dates.setdefault(line, day)
+    for line in git("log", "--format=@%cs %h %s", "--name-only").splitlines():
+        if line.startswith("@"): day = None if "[same-content]" in line or line.split()[1] in NO_CONTENT else line[1:11]
+        elif line and day: dates.setdefault(line, day)
     now = datetime.date.today().isoformat()
     return lambda p: now if p in dirty else dates.get(p, now)
 
