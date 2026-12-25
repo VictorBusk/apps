@@ -53,6 +53,7 @@ def p_packs(l): return f"{PACK_UI[l]['hub_slug']}/index.html"
 PAIRS += [(p_pack(k, "en"), p_pack(k, "da")) for k in PACK_ORDER] + [(p_packs("en"), p_packs("da"))]
 def p_about(l): return "about/index.html" if l == "en" else "da/om/index.html"
 PAIRS += [(p_about("en"), p_about("da"))]
+LIVE_COUNT = sum(a["live"] for a in APPS.values())  # apps on the App Store, shown on the homepage, About and press pages
 COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
 LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
 # Pages that exist in more than English and Danish (the packing lists): every language version, for hreflang and the switch.
@@ -237,7 +238,7 @@ def guide_cards(lang, r):
 HOME = {
     "en": dict(title="Nyfjord – small, useful apps from Denmark",
                desc="Nyfjord makes small, honest apps and free calculators: Danish salary after tax, SU, parental leave, packing lists and trip planning. No account, no tracking, pay once.",
-               eyebrow="4 apps now on the App Store", h1="Small apps that <span>just help.</span>",
+               eyebrow=f"{LIVE_COUNT} apps now on the App Store", h1="Small apps that <span>just help.</span>",
                lead="Nyfjord makes focused, honest apps for everyday questions – what you'll actually be paid, how to share parental leave, what to pack for the trip. Made in Denmark.",
                cta1="Explore the apps", cta2="Free calculators",
                stats=[("5", "apps for iPhone"), ("5", "free web calculators"), ("0", "trackers or ads"), ("🇩🇰", "made in Denmark")],
@@ -259,7 +260,7 @@ HOME = {
                shots=["nettoloen-1salary", "packed-1home", "trippilot-2plan"]),
     "da": dict(title="Nyfjord – små, nyttige apps fra Danmark",
                desc="Nyfjord laver små, ærlige apps og gratis beregnere: løn efter skat, SU-fribeløb, barsel, pakkelister og rejseplanlægning. Ingen konto, ingen sporing, betal én gang.",
-               eyebrow="4 apps nu i App Store", h1="Små apps, der <span>bare hjælper.</span>",
+               eyebrow=f"{LIVE_COUNT} apps nu i App Store", h1="Små apps, der <span>bare hjælper.</span>",
                lead="Nyfjord laver fokuserede, ærlige apps til hverdagens spørgsmål – hvad du reelt får udbetalt, hvordan I deler barslen, og hvad der skal med på turen. Lavet i Danmark.",
                cta1="Se vores apps", cta2="Gratis beregnere",
                stats=[("5", "apps til iPhone"), ("5", "gratis beregnere"), ("0", "sporing eller reklamer"), ("🇩🇰", "lavet i Danmark")],
@@ -471,9 +472,9 @@ def calc_hub(lang):
 # --- Press ---
 def press(lang):
     path = p_press(lang); r = "../" * path.count("/"); t = T[lang]; home = r + url(p_home(lang)); da = lang == "da"
-    facts = ([("Nyfjord", "Dansk app-studie, grundlagt 2026"), ("Produkter", "5 iPhone-apps · 5 gratis beregnere"),
+    facts = ([("Nyfjord", "Dansk app-studie, grundlagt 2026"), ("Produkter", f"{LIVE_COUNT} iPhone-apps · 5 gratis beregnere"),
               ("Principper", "Ingen konto, ingen sporing, betal én gang")] if da else
-             [("Nyfjord", "Danish app studio, founded 2026"), ("Products", "5 iPhone apps · 5 free web calculators"),
+             [("Nyfjord", "Danish app studio, founded 2026"), ("Products", f"{LIVE_COUNT} iPhone apps · 5 free web calculators"),
               ("Principles", "No account, no tracking, pay once")])
     facts.append((t["contact"], f'<a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>'))
     if COMPANY["cvr"]: facts.append(("CVR", COMPANY["cvr"]))
