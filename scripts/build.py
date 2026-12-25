@@ -136,6 +136,17 @@ T["pt"] = dict(T["en"], apps="Apps", guides="Guias", calcs="Calculadoras", how="
                nocookies="Sem cookies. Sem rastreamento.", denmark="Dinamarca", skip="Pular para o conteúdo", faq="Perguntas frequentes", more="Ver lista")
 
 # --- Page shell ---
+# --- Apple's Smart App Banner ("Open in the App Store" at the top in Safari on iPhone; nothing in other browsers) ---
+BANNER_PREFIX = {"nettoloen": "nettoloen", "calculators/salary-after-tax": "nettoloen", "moving-to-denmark": "nettoloen", "da/ny-i-danmark": "nettoloen",
+                 "fribeloeb": "fribeloeb", "calculators/su-income-limit": "fribeloeb", "barsel": "barsel", "calculators/parental-leave": "barsel", "packed": "packed"}
+BANNER = {url(p_app(k, l)).rstrip("/"): k for k in ORDER for l in LANGS} | BANNER_PREFIX
+BANNER |= {url(p_guide(g, l)).rstrip("/"): GUIDE_META[g]["app"] for g in GUIDES for l in LANGS} | {PACK_UI[l]["hub_slug"]: "packed" for l in PACK_LANGS}
+def app_banner(path):
+    """The page's own app, once it's live; none on the homepage, overviews and privacy pages."""
+    k = next((k for prefix, k in BANNER.items() if path.startswith(prefix + "/")), None)
+    if not k or not APPS[k]["live"] or path.endswith("privacy.html"): return ""
+    return f'<meta name="apple-itunes-app" content="app-id={APPS[k]["store"].rsplit("/id", 1)[1]}">'
+
 def short(text, limit=158):
     """Meta descriptions Google shows in full: cut at a word boundary."""
     text = re.sub(r"\s+", " ", text).strip()
@@ -176,7 +187,7 @@ def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070d15" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE + url(path)}"><meta property="og:type" content="website">
 <meta property="og:image" content="{SITE}{image}"><meta property="og:site_name" content="Nyfjord"><meta property="og:locale" content="{OG_LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{r}assets/nyfjord.css">{ld}
+<link rel="stylesheet" href="{r}assets/nyfjord.css">{app_banner(path)}{ld}
 </head><body>
 <a class="skip" href="#main">{t['skip']}</a>
 {SPRITE}
@@ -847,6 +858,7 @@ def patch_calculator(path):
         other = COUNTER[path]; en = path if lang == "en" else other
         add.append(f'<link rel="alternate" hreflang="{lang}" href="{SITE + url(path)}"><link rel="alternate" hreflang="{LANG_OF[other]}" href="{SITE + url(other)}">'
                    f'<link rel="alternate" hreflang="x-default" href="{SITE + url(en)}">')
+    if "apple-itunes-app" not in s: add.append(app_banner(path))
     # Header stylesheet in <head> and an empty header placeholder, so the page doesn't jump when site.js adds the header.
     add.append('<link rel="stylesheet" href="/assets/chrome.css">')
     s = s.replace("</head>", "<!--nf-meta-->" + "".join(add) + "<!--/nf-meta--></head>", 1)
