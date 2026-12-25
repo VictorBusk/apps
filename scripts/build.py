@@ -63,6 +63,9 @@ for _group in [{l: p_pack(k, l) for l in PACK_LANGS} for k in PACK_ORDER] + [{l:
         ALTS[p] = _group; LANG_OF[p] = l
     for l in EXTRA_LANGS: COUNTER[_group[l]] = _group["en"]
 HREFLANG = {"pt": "pt-BR"}
+# Kept for visitors but hidden from search engines (25 Dec 2026): near-identical English pages few people search for. Google's spam policies
+# target mass-produced and city pages, so only the Danish ones are indexed. To undo, empty this set and rebuild.
+HIDDEN = {p_muni(k, "en") for k in KOMMUNER} | {p_amount(a, "en") for a in AMOUNTS}
 OG_LOCALE = {"en": "en_GB", "da": "da_DK", "de": "de_DE", "es": "es_ES", "fr": "fr_FR", "it": "it_IT", "pt": "pt_BR"}
 LANG_NAME = {"en": "English", "da": "Dansk", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano", "pt": "Português"}
 def site_lang(l): return l if l in LANGS else "en"   # the rest of the site (apps, guides, calculators) is English/Danish
@@ -151,6 +154,8 @@ def shell(path, title, desc, body, jsonld=None, image="assets/og.jpg"):
     alt = ALTS.get(path) or {lang: path, ("da" if lang == "en" else "en"): other}
     hreflang = "".join(f'<link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{SITE + url(p)}">' for l, p in alt.items())
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE + url(alt["en"])}">'
+    if HIDDEN & set(alt.values()): hreflang = ""  # no language pairs pointing at a page Google shouldn't index
+    if path in HIDDEN: hreflang += '<meta name="robots" content="noindex,follow">'
     switch = '<span class="lang">' + "".join(
         f'<a href="{r}{url(alt[l])}" class="{"on" if l == lang else ""}" lang="{l}" hreflang="{HREFLANG.get(l, l)}">{l.upper()}</a>' for l in LANGS + ((lang,) if lang not in LANGS else ())) + "</span>"
     sl = site_lang(lang)
@@ -863,10 +868,11 @@ def sitemap(paths):
     changed = last_changed()
     rows = []
     for p in sorted(set(paths)):
-        if p not in COUNTER: continue
+        if p not in COUNTER or p in HIDDEN: continue
         group = ALTS.get(p) or {LANG_OF[q]: q for q in (p, COUNTER[p])}
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{SITE + url(q)}"/>' for l, q in group.items())
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + url(group["en"])}"/>'
+        if HIDDEN & set(group.values()): alts = ""
         rows.append(f"<url><loc>{SITE + url(p)}</loc><lastmod>{changed(p)}</lastmod>{alts}</url>")
     extra = ["recipe-index/"]
     rows += [f"<url><loc>{SITE + x}</loc><lastmod>{changed(x + "index.html")}</lastmod></url>" for x in extra]
