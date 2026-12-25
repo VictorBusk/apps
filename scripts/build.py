@@ -408,10 +408,12 @@ def callout(g, lang, r):
     else: icon = f'<span class="ic {m["grad"]}" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none">{ic(m["icon"])}</span>'
     return f'<div class="callout">{icon}<div><b>{c[0]}</b><p>{c[1]}</p></div><a class="btn primary" href="{r}{target}">{c[2]}</a></div>'
 
+GUIDE_UPDATED = {"ferie": "2026-12-25"}  # real content changes only; add the month to the byline when the first 2027 date comes
 def guide_page(g, lang):
     x = GUIDE_TEXT[g][lang]; path = p_guide(g, lang); r = "../" * path.count("/"); t = T[lang]
     home = r + url(p_home(lang))
-    byline = "Opdateret 12. december 2026 · Kilder: de officielle danske myndigheder" if lang == "da" else "Updated 12 December 2026 · Sources: the official Danish authorities"
+    day = GUIDE_UPDATED.get(g, "2026-12-12"); d = int(day[-2:])
+    byline = f"Opdateret {d}. december 2026 · Kilder: de officielle danske myndigheder" if lang == "da" else f"Updated {d} December 2026 · Sources: the official Danish authorities"
     note = (f'Guiden er vejledende og ikke rådgivning. Myndighedernes egen afgørelse og beregning gælder altid. Fandt du en fejl? Skriv til <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.' if lang == "da" else
             f'This guide is for information, not advice. The authorities\' own decision and calculation always apply. Found a mistake? Email <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.')
     body = f"""<div class="wrap"><article class="article">
@@ -425,7 +427,7 @@ def guide_page(g, lang):
 <p class="note">{note}</p>
 </article></div>"""
     art = {"@context": "https://schema.org", "@type": "Article", "headline": x["title"], "description": x["desc"], "inLanguage": lang,
-           "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Nyfjord"},
+           "dateModified": day, "author": {"@type": "Organization", "name": "Nyfjord"},
            "publisher": {"@type": "Organization", "name": "Nyfjord", "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}},
            "mainEntityOfPage": SITE + url(path)}
     crumbs = crumbs_ld([("Nyfjord", p_home(lang)), (t["guides"], p_guides(lang)), (x["title"], path)])

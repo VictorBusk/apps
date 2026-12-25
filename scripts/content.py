@@ -460,48 +460,92 @@ GUIDE_TEXT = {
          ("Can you opt out of SU to earn more?", "Yes. A month with SU opted out has a limit of DKK 24,282 in 2027, and you save the month's grant.")]),
 },
 "ferie": {
-  "da": dict(title="Feriepenge og ferietillæg: sådan virker det",
-    desc="Feriepenge forklaret: 2,08 feriedage om måneden, 12,5 % i feriepenge eller 1 % i ferietillæg, og hvornår ferien skal holdes.",
-    lead="Hvor mange feriedage optjener du, hvad får du i feriepenge – og hvornår skal ferien holdes? Her er ferieloven forklaret enkelt.",
+  "da": dict(title="Feriepenge og ferietillæg 2027: regler og eksempler",
+    desc="Hvor mange feriedage optjener du pr. måned, hvad får du i feriepenge eller ferietillæg – og hvad sker der med ferie, du ikke når at holde? Med eksempler.",
+    lead="Du optjener 2,08 feriedage om måneden. Enten får du løn under ferien plus 1 % i ferietillæg, eller også får du 12,5 % i feriepenge. Her er reglerne med eksempler.",
     callout=("Beregn dine feriepenge", "Feriedage, feriepenge og ferietillæg – gratis og uden login.", "Beregn ferie"),
-    body="""<h2>Hvor mange feriedage optjener man?</h2>
-<p>Du optjener <b>2,08 feriedage pr. måned</b> – <b>25 dage (5 uger)</b> på et helt år – uanset om du arbejder fuld tid eller deltid. Ferien optjenes og holdes samtidig (samtidighedsferie).</p>
-<h2>Feriepenge eller løn under ferie?</h2>
-<table><tr><th></th><th>Hvem</th><th class="n">Beløb</th></tr>
-<tr><td><b>Løn under ferie</b> + ferietillæg</td><td>Typisk funktionærer og månedslønnede</td><td class="n">1 % af årslønnen</td></tr>
-<tr><td><b>Feriepenge</b></td><td>Typisk timelønnede</td><td class="n">12,5 % af lønnen</td></tr></table>
-<p>Feriepenge på 12,5 % regnes af din løn før AM-bidrag og skat – inklusive faste tillæg, overarbejde og dit eget pensionsbidrag. Ferietillægget på 1 % udbetales typisk i maj og august. Din overenskomst kan give mere, fx 1,5 % eller en 6. ferieuge.</p>
+    body="""<h2>Feriedage pr. måned</h2>
+<p>Du optjener <b>2,08 feriedage pr. måned</b>, uanset om du arbejder fuld tid eller deltid. Et helt ferieår giver <b>25 dage (5 uger)</b>. Du kan holde ferien, så snart den er optjent.</p>
+<table><tr><th>Måneder ansat</th><th class="n">Optjente feriedage</th></tr>
+<tr><td>1 måned</td><td class="n">2,08</td></tr>
+<tr><td>3 måneder</td><td class="n">6,24</td></tr>
+<tr><td>6 måneder</td><td class="n">12,48</td></tr>
+<tr><td>9 måneder</td><td class="n">18,72</td></tr>
+<tr><td>12 måneder</td><td class="n">25</td></tr></table>
+<p>Vil du holde ferie, før du har optjent den, kan du aftale <b>ferie på forskud</b> med din arbejdsgiver.</p>
 {callout}
+<h2>Ferietillæg eller feriepenge?</h2>
+<table><tr><th></th><th>Løn under ferie</th><th>Feriepenge</th></tr>
+<tr><td>Hvem</td><td>Typisk månedslønnede</td><td>Typisk timelønnede</td></tr>
+<tr><td>Du får</td><td>Normal løn + 1 % i ferietillæg</td><td>12,5 % af lønnen</td></tr></table>
+<ul><li><b>Ferietillæg:</b> 35.000 kr. om måneden giver <b>4.200 kr.</b> på et år.</li>
+<li><b>Feriepenge:</b> 25.000 kr. om måneden giver <b>37.500 kr.</b> på et år, eller 1.500 kr. pr. feriedag.</li></ul>
+<p>Beløbene er før skat. Din overenskomst kan give mere, fx et højere ferietillæg eller en 6. ferieuge.</p>
+<h2>Hvornår får du ferietillægget?</h2>
+<p>Ferietillægget er 1 % af din løn fra 1. september til 31. august. Det kommer enten sammen med ferien eller i to dele: med lønnen i <b>maj</b> for de første 9 måneder og i <b>august</b> for de sidste 3. I eksemplet ovenfor er det 3.150 kr. i maj og 1.050 kr. i august.</p>
+<h2>Ferieberettiget løn på lønsedlen</h2>
+<p>Den ferieberettigede løn er det beløb, dine 12,5 % regnes af. Den opgøres <b>før AM-bidrag og skat</b> og er derfor ofte højere end det, du får udbetalt.</p>
+<ul><li><b>Tæller med:</b> løn, tillæg, overarbejde, værdien af fx firmabil og telefon og dit eget pensionsbidrag.</li>
+<li><b>Tæller ikke med:</b> diæter, feriepenge, løn under ferie og ferietillæg.</li></ul>
+<h2>Lav dit eget ferieregnskab</h2>
+<p>Gang antallet af måneder siden 1. september med 2,08, og træk de dage fra, du har holdt. Har du været ansat fra 1. september til 31. december, har du optjent 8,32 dage. Har du holdt 5 af dem, har du <b>3,32 dage</b> tilbage. Husk også dage, du har med fra året før.</p>
 <h2>Hvornår skal ferien holdes?</h2>
-<p>Ferie optjent fra <b>1. september til 31. august</b> skal holdes fra 1. september til <b>31. december året efter</b>. Hovedferien – 3 uger i træk – kan holdes fra 1. maj til 30. september.</p>
-<p>Op til 1 uge ud over 4 uger kan overføres til næste periode, hvis I aftaler det skriftligt inden 31. december.</p>
+<p>Ferie, du optjener fra <b>1. september til 31. august</b>, skal holdes inden <b>31. december</b> efter ferieårets slutning. Du har altså 16 måneder til det. Hovedferien på 3 uger i træk ligger mellem 1. maj og 30. september.</p>
+<h2>Hvad sker der med ferie, du ikke når?</h2>
+<p>Det gælder den del af ferien, der ligger <b>ud over 4 uger</b> – altså den 5. ferieuge:</p>
+<ul><li><b>Overfør den.</b> Op til 1 uge kan flyttes til næste år, hvis du og din arbejdsgiver aftaler det skriftligt senest 31. december.</li>
+<li><b>Få den udbetalt.</b> Efter 31. december kan du selv bestille pengene. Har du været ansat på fuld tid samme sted i hele perioden, bliver de udbetalt automatisk senest 31. marts.</li></ul>
+<p>Bliver du syg, før ferien begynder, kan du udskyde den. Bliver du syg undervejs, kan du have ret til erstatningsferie, men normalt først efter 5 sygedage. Meld dig syg med det samme, og få en lægeerklæring.</p>
 <h2>Når du skifter job</h2>
-<p>Feriepenge fra en tidligere arbejdsplads bestiller du i "Se og bestil feriepenge" på borger.dk, når du holder ferien.</p>""",
-    faq=[("Hvor mange feriedage optjener man om måneden?", "2,08 dage – 25 dage på et helt år."),
-         ("Hvor meget er feriepenge?", "12,5 % af lønnen før AM-bidrag og skat, hvis du ikke har løn under ferie."),
-         ("Hvad er ferietillæg?", "1 % af årslønnen til dig, der har løn under ferie. Overenskomsten kan give mere."),
-         ("Hvornår skal ferien holdes?", "Ferie optjent 1. september – 31. august skal holdes inden 31. december året efter.")]),
-  "en": dict(title="Holiday pay in Denmark: how it works",
-    desc="Danish holiday pay explained: 2.08 holiday days a month, 12.5 % holiday pay or a 1 % holiday supplement, and when the holiday must be taken.",
-    lead="How many holiday days do you earn in Denmark, what do you get in holiday pay – and when must the holiday be taken? Here's the Danish Holiday Act explained simply.",
+<p>Feriepenge fra et tidligere job bestiller du i "Se og bestil feriepenge" på borger.dk, når du holder ferien.</p>
+<p><small>Kilde: <a href="https://www.borger.dk/arbejde-dagpenge-ferie/Oversigt-ferie/loenmodtager-og-ferie">borger.dk om ferie</a> og <a href="https://www.borger.dk/arbejde-dagpenge-ferie/Oversigt-ferie/loenmodtager-og-ferie/ferie-du-ikke-har-holdt">ferie, du ikke har holdt</a>, læst 25. december 2026. Din overenskomst kan have andre regler.</small></p>""",
+    faq=[("Hvor mange feriedage optjener man pr. måned?", "2,08 dage. Det giver 25 dage på et helt ferieår, også på deltid."),
+         ("Hvor meget er feriepenge?", "12,5 % af din løn før AM-bidrag og skat, hvis du ikke får løn under ferie."),
+         ("Hvad er ferietillæg?", "Mindst 1 % af din løn i ferieåret oven i den normale løn under ferien, medmindre din overenskomst siger noget andet. Med 35.000 kr. om måneden er det 4.200 kr. om året før skat."),
+         ("Hvornår skal ferien holdes?", "Ferie optjent fra 1. september til 31. august skal holdes inden 31. december samme år, som ferieåret slutter."),
+         ("Kan jeg få den 5. ferieuge udbetalt?", "Ja. Efter 31. december kan du bestille pengene for ferie ud over 4 uger, som du ikke har holdt eller overført.")]),
+  "en": dict(title="Holiday pay in Denmark 2027: rules and examples",
+    desc="How many holiday days you earn a month in Denmark, what you get in holiday pay or holiday supplement, and what happens to days you don't take. With examples.",
+    lead="You earn 2.08 holiday days a month in Denmark. You either get your normal pay during holidays plus a 1 % supplement, or 12.5 % in holiday pay. Here are the rules, with examples.",
     callout=("Calculate your holiday pay", "Holiday days, holiday pay and supplement – free and without login.", "Calculate"),
-    body="""<h2>How many holiday days do you earn?</h2>
-<p>You earn <b>2.08 holiday days per month</b> – <b>25 days (5 weeks)</b> in a full year – whether you work full time or part time. Holiday is earned and taken in the same period (concurrent holiday).</p>
-<h2>Holiday pay or paid holiday?</h2>
-<table><tr><th></th><th>Who</th><th class="n">Amount</th></tr>
-<tr><td><b>Paid holiday</b> + holiday supplement</td><td>Typically salaried employees</td><td class="n">1 % of yearly pay</td></tr>
-<tr><td><b>Holiday pay</b> (feriepenge)</td><td>Typically hourly workers</td><td class="n">12.5 % of pay</td></tr></table>
-<p>Holiday pay of 12.5 % is calculated on your pay before the labour market contribution and tax – including fixed supplements, overtime and your own pension contribution. The 1 % holiday supplement is usually paid in May and August. Your collective agreement may give more, e.g. 1.5 % or a 6th holiday week.</p>
+    body="""<h2>Holiday days per month</h2>
+<p>You earn <b>2.08 holiday days per month</b>, whether you work full time or part time. A full holiday year gives <b>25 days (5 weeks)</b>. You can take the days as soon as you've earned them.</p>
+<table><tr><th>Months employed</th><th class="n">Days earned</th></tr>
+<tr><td>1 month</td><td class="n">2.08</td></tr>
+<tr><td>3 months</td><td class="n">6.24</td></tr>
+<tr><td>6 months</td><td class="n">12.48</td></tr>
+<tr><td>9 months</td><td class="n">18.72</td></tr>
+<tr><td>12 months</td><td class="n">25</td></tr></table>
+<p>New in the job? You can agree with your employer to take <b>holiday in advance</b>, before you've earned it.</p>
 {callout}
+<h2>Holiday supplement or holiday pay?</h2>
+<table><tr><th></th><th>Paid holiday</th><th>Holiday pay (feriepenge)</th></tr>
+<tr><td>Who</td><td>Typically monthly paid</td><td>Typically hourly paid</td></tr>
+<tr><td>You get</td><td>Normal pay + a 1 % supplement (ferietillæg)</td><td>12.5 % of your pay</td></tr></table>
+<ul><li><b>Supplement:</b> DKK 35,000 a month gives <b>DKK 4,200</b> for a year.</li>
+<li><b>Holiday pay:</b> DKK 25,000 a month gives <b>DKK 37,500</b> for a year, or DKK 1,500 per holiday day.</li></ul>
+<p>The amounts are before tax. Your collective agreement may give more, such as a higher supplement or a 6th holiday week.</p>
+<h2>When is the supplement paid?</h2>
+<p>The supplement is 1 % of your pay from 1 September to 31 August. It comes either with your holiday or in two parts: with your <b>May</b> pay for the first 9 months and your <b>August</b> pay for the last 3. In the example above that's DKK 3,150 in May and DKK 1,050 in August.</p>
+<h2>"Ferieberettiget løn" on your payslip</h2>
+<p>This is the pay your 12.5 % is calculated from. It's <b>before labour market contribution and tax</b>, so it's often higher than what you're paid out.</p>
+<ul><li><b>Included:</b> pay, supplements, overtime, the value of benefits such as a company car or phone, and your own pension contribution.</li>
+<li><b>Not included:</b> travel allowances, holiday pay, pay during holidays and the holiday supplement.</li></ul>
 <h2>When must the holiday be taken?</h2>
-<p>Holiday earned from <b>1 September to 31 August</b> must be taken from 1 September to <b>31 December the following year</b>. The main holiday – 3 weeks in a row – can be taken from 1 May to 30 September.</p>
-<p>Up to 1 week beyond 4 weeks can be carried over to the next period if you agree in writing before 31 December.</p>
-<h2>When you change jobs</h2>
-<p>You request holiday pay from a previous employer in "Se og bestil feriepenge" on borger.dk when you take the holiday.</p>""",
-    faq=[("How many holiday days do you earn per month in Denmark?", "2.08 days – 25 days in a full year."),
-         ("How much is holiday pay?", "12.5 % of your pay before the labour market contribution and tax, if you're not paid during holidays."),
-         ("What is the holiday supplement?", "1 % of your yearly pay if you're paid during holidays. Your collective agreement may give more."),
-         ("When must the holiday be taken?", "Holiday earned 1 September – 31 August must be taken by 31 December the following year.")]),
+<p>Holiday earned from <b>1 September to 31 August</b> must be taken by <b>31 December</b> after the holiday year ends, so you have 16 months in all. The main holiday of 3 weeks in a row falls between 1 May and 30 September.</p>
+<h2>What happens to days you don't take?</h2>
+<p>This is about the part of your holiday <b>beyond 4 weeks</b>, the 5th week:</p>
+<ul><li><b>Carry it over.</b> Up to 1 week can move to the next year if you and your employer agree in writing by 31 December.</li>
+<li><b>Have it paid out.</b> After 31 December you can request the money yourself. If you worked full time for the same employer for the whole period, it's paid automatically by 31 March.</li></ul>
+<p>If you fall ill before your holiday starts, you can postpone it. If you fall ill during it, you may be entitled to replacement days, but normally only after 5 sick days. Report it straight away and get a doctor's certificate.</p>
+<h2>When you change jobs or leave Denmark</h2>
+<p>You request holiday pay from a previous job in "Se og bestil feriepenge" on borger.dk when you take the holiday. If you stop working in Denmark and move abroad, there are special rules for having it paid out. Check <a href="https://www.borger.dk/arbejde-dagpenge-ferie/Oversigt-ferie/udland-og-ferie">borger.dk (in Danish)</a> before you go.</p>
+<p><small>Source: <a href="https://www.borger.dk/arbejde-dagpenge-ferie/Oversigt-ferie/loenmodtager-og-ferie">borger.dk on holiday</a> (in Danish), read 25 December 2026. Your collective agreement may have other rules.</small></p>""",
+    faq=[("How many holiday days do you earn per month in Denmark?", "2.08 days. That's 25 days in a full holiday year, also if you work part time."),
+         ("How much is holiday pay in Denmark?", "12.5 % of your pay before labour market contribution and tax, if you're not paid during holidays."),
+         ("What is the holiday supplement?", "At least 1 % of your pay for the holiday year on top of normal pay during holidays, unless your collective agreement says otherwise. At DKK 35,000 a month that's DKK 4,200 a year before tax."),
+         ("When must the holiday be taken?", "Holiday earned from 1 September to 31 August must be taken by 31 December in the year the holiday year ends."),
+         ("Can the 5th holiday week be paid out?", "Yes. After 31 December you can request the money for holiday beyond 4 weeks that you haven't taken or carried over.")]),
 },
 }
 
