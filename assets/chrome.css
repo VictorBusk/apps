@@ -109,3 +109,19 @@ main .card label>input[type=date]{width:var(--nf-sel)!important;min-height:40px;
 }
 /* The header is in the page from the start (empty until site.js fills it), so the calculator never jumps down on load. */
 .nf-top:empty{min-height:var(--nf-top-h,57px)}
+
+/* Embed mode (?embed=1, see assets/embed.js): the calculator alone. On every calculator the tool comes before the app card,
+   so everything from that card on is hidden. Light by default, because most host pages are. */
+.nf-embed body{background:transparent}
+.nf-embed .nf-top,.nf-embed main>h1,.nf-embed main>.lead,.nf-embed [data-partner],.nf-embed .nf-app,.nf-embed .nf-app~*:not(.nf-credit){display:none!important}
+.nf-embed main{max-width:none;margin:0;padding:2px}
+.nf-embed main>:first-child,.nf-embed .net{margin-top:0}
+.nf-embed .net,.nf-embed .net *{color:var(--nf-on,#fff)}
+.nf-credit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:10px 4px 4px;font-size:13px;color:var(--muted)}
+.nf-credit a{color:inherit;font-weight:700}
+.nf-embed[data-theme=light]{--bg:#f5f7f9;--card:#fff;--text:#16212c;--muted:#5a6875;--line:#e1e7ec}
+.nf-embed[data-theme=dark]{--bg:#0d1319;--card:#17202a;--text:#eaf0f5;--muted:#9aa9b6;--line:#273341}
+.nf-embed[data-theme=light] .warn{background:#fff3e6;color:#8a4b00}
+.nf-embed[data-theme=dark] .warn{background:#3a2a12;color:#ffcf8a}
+/* Long labels keep their distance from the amount on phones ("Labour market contribution"). */
+main .row{gap:12px}main .row>b{white-space:nowrap}

@@ -25,6 +25,7 @@ def p_guide(g, l): return ("guide/" if l == "en" else "da/guide/") + GUIDE_META[
 def p_guides(l): return "guide/index.html" if l == "en" else "da/guide/index.html"
 def p_press(l): return "press/index.html" if l == "en" else "da/press/index.html"
 def p_calcs(l): return "calculators/index.html" if l == "en" else "beregnere/index.html"
+def p_embed(l): return "calculators/for-websites/index.html" if l == "en" else "beregnere/til-hjemmesider/index.html"
 def p_privacy(k, l): return f"{k}/privacy.html" if l == "en" else f"da/{k}/privacy.html"
 def url(path): return path[:-len("index.html")] if path.endswith("index.html") else path
 
@@ -52,7 +53,7 @@ def p_pack(k, l): return f"{PACK_UI[l]['hub_slug']}/{PACK[k][l]['slug']}/index.h
 def p_packs(l): return f"{PACK_UI[l]['hub_slug']}/index.html"
 PAIRS += [(p_pack(k, "en"), p_pack(k, "da")) for k in PACK_ORDER] + [(p_packs("en"), p_packs("da"))]
 def p_about(l): return "about/index.html" if l == "en" else "da/om/index.html"
-PAIRS += [(p_about("en"), p_about("da"))]
+PAIRS += [(p_about("en"), p_about("da")), (p_embed("en"), p_embed("da"))]
 LIVE_COUNT = sum(a["live"] for a in APPS.values())  # apps on the App Store, shown on the homepage, About and press pages
 COUNTER = {a: b for a, b in PAIRS} | {b: a for a, b in PAIRS}
 LANG_OF = {a: "en" for a, _ in PAIRS} | {b: "da" for _, b in PAIRS}
@@ -470,6 +471,7 @@ def calc_hub(lang):
 <section style="padding-top:30px"><div class="wrap">
   <div class="head"><div class="kicker">{t['calcs']}</div><h1>{h}</h1><p>{p}</p></div>
   <div class="tools">{tool_cards(lang, r)}</div>
+  <p style="margin-top:18px"><a href="{r}{url(p_embed(lang))}">{"Sæt en beregner på jeres egen hjemmeside →" if lang == "da" else "Put a calculator on your own website →"}</a></p>
 </div></section>
 <section class="alt"><div class="wrap">
   <div class="head"><div class="kicker">{t['guides']}</div><h2>{"Forstå reglerne" if lang == "da" else "Understand the rules"}</h2></div>
@@ -480,6 +482,77 @@ def calc_hub(lang):
     desc = "Gratis danske beregnere uden login: løn efter skat 2027, feriepenge, SU-fribeløb, barselsplan og pakkeliste. Officielle satser, ingen sporing." if lang == "da" else \
            "Free Danish calculators without login: salary after tax 2027, holiday pay, SU income limit, parental leave and a packing list. Official rates, no tracking."
     return path, shell(path, title, desc, body)
+
+# --- Calculators for other people's websites (assets/embed.js) ---
+EMBEDS = [("salary", 0), ("holiday", 1), ("su", 2), ("leave", 3)]  # data-nyfjord value, position in TOOLS
+def embed_page(lang):
+    path = p_embed(lang); r = "../" * path.count("/"); da = lang == "da"; t = T[lang]; home = r + url(p_home(lang))
+    if da:
+        title, h1 = "Beregnere til din hjemmeside – løn, feriepenge, SU og barsel | Nyfjord", "Beregnere til din hjemmeside"
+        desc = "Sæt en dansk lønberegner, feriepengeberegner, SU-beregner eller barselsberegner på jeres egen side. Gratis, to linjer kode, ingen cookies, nye satser hvert år."
+        lead = "Sæt vores beregnere på jeres egen side med to linjer kode. Gratis, uden cookies – og satserne opdateres, når reglerne ændres."
+        pick, lng, theme, prev, code, copy, copied = "Beregner", "Sprog", "Udseende", "Sådan ser den ud", "Kopiér koden ind på siden", "Kopiér", "Kopieret"
+        themes = [("light", "Lys"), ("dark", "Mørk"), ("auto", "Følger besøgendes enhed")]
+        plans = [("Gratis", "0 kr.", ["Alle fire beregnere", "Dansk og engelsk", "Nye satser hvert år", "En lille linje med »Beregner fra Nyfjord«"]),
+                 ("Jeres eget udtryk", "399 kr./md. ekskl. moms", ["Alt i Gratis", "Jeres egen farve", "Ingen Nyfjord-linje", "Hjælp til opsætningen", "Ingen binding"])]
+        ask, subj = "Skriv til os", "Beregner til vores hjemmeside"
+        qs = [("Sætter beregneren cookies?", "Nej. Den regner i den besøgendes browser, og de indtastede tal sendes ikke til os. Selve beregneren hentes fra nyfjord.com, så vores webhost ser besøgets IP-adresse, som ved al anden indlejring."),
+              ("Hvor kommer satserne fra?", "Fra Skatteministeriet, Danmarks Statistik, su.dk og borger.dk. Når satserne ændres, opdaterer vi dem hos os, og jeres side følger automatisk med."),
+              ("Virker det i WordPress?", "Ja, i en blok af typen »Brugerdefineret HTML«. Det samme gælder andre systemer, hvor man kan indsætte sin egen HTML og et script."),
+              ("Kan I lave en beregner til os?", "Skriv, hvad den skal regne på, så svarer vi med, om vi kan, og hvad det koster.")]
+    else:
+        title, h1 = "Danish calculators for your website – salary, holiday pay, leave | Nyfjord", "Calculators for your website"
+        desc = "Put a Danish salary after tax, holiday pay, SU or parental leave calculator on your own site. Free, two lines of code, no cookies, new rates every year."
+        lead = "Put our Danish calculators on your own site with two lines of code. Free, no cookies – and the rates are updated when the rules change. Useful for relocation, recruiting and HR pages."
+        pick, lng, theme, prev, code, copy, copied = "Calculator", "Language", "Appearance", "How it looks", "Copy the code into your page", "Copy", "Copied"
+        themes = [("light", "Light"), ("dark", "Dark"), ("auto", "Follows the visitor's device")]
+        plans = [("Free", "DKK 0", ["All four calculators", "English and Danish", "New rates every year", "A small “Calculator by Nyfjord” line"]),
+                 ("Your own look", "DKK 399/month excl. VAT", ["Everything in Free", "Your own colour", "No Nyfjord line", "Help with the setup", "Cancel any time"])]
+        ask, subj = "Write to us", "Calculator for our website"
+        qs = [("Does the calculator set cookies?", "No. It calculates in the visitor's browser, and the numbers they type aren't sent to us. The calculator itself is loaded from nyfjord.com, so our web host sees the visit's IP address, as with any embedded content."),
+              ("Where do the rates come from?", "The Danish Ministry of Taxation, Statistics Denmark, su.dk and borger.dk. When rates change, we update them on our side and your page follows automatically."),
+              ("Does it work in WordPress?", "Yes, in a “Custom HTML” block. The same goes for other systems that let you insert your own HTML and a script."),
+              ("Can you make a calculator for us?", "Tell us what it should work out, and we'll answer whether we can and what it costs.")]
+    names = [TOOLS[lang][i][3] for _, i in EMBEDS]
+    opts = "".join(f'<option value="{k}">{n}</option>' for (k, _), n in zip(EMBEDS, names))
+    cards = "".join(f'<div class="eplan"><h3>{n}</h3><p class="eprice">{pr}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul>'
+                    + (f'<a class="ebtn" href="mailto:{COMPANY["email"]}?subject={subj.replace(" ", "%20")}">{ask}</a>' if i else "") + "</div>" for i, (n, pr, xs) in enumerate(plans))
+    body = f"""<style>
+.epick{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}}.epick label{{display:grid;gap:6px;font-weight:600;font-size:14px}}
+.epick select{{font:inherit;font-weight:400;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);width:100%}}
+.ecode{{position:relative;background:#0c1d30;color:#eaf1f8;border-radius:16px;padding:16px;margin:0 0 26px}}.ecode pre{{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace}}
+.ecode button{{margin-top:12px;font:inherit;font-weight:700;border:0;border-radius:99px;padding:9px 18px;background:#fff;color:#0c1d30;cursor:pointer}}
+.eprev{{border:1px solid var(--line);border-radius:20px;padding:14px;background:#fff;margin:0 0 30px}}.eprev.dark{{background:#0a0f14}}
+.eplans{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0 30px}}.eplan{{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}}
+.eplan h3{{margin:0}}.eprice{{font-size:21px;font-weight:800;margin:4px 0 10px}}.eplan ul{{margin:0 0 14px;padding-left:18px}}.ebtn{{display:inline-block;background:#1f5fa6;color:#fff;padding:11px 20px;border-radius:99px;font-weight:700;text-decoration:none}}
+</style>
+<div class="wrap"><article class="article">
+<p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_calcs(lang))}">{t['calcs']}</a> › {h1}</p>
+<h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="epick"><label>{pick}<select id="e-calc">{opts}</select></label>
+<label>{lng}<select id="e-lang"><option value="da"{" selected" if da else ""}>Dansk</option><option value="en"{"" if da else " selected"}>English</option></select></label>
+<label>{theme}<select id="e-theme">{"".join(f'<option value="{k}">{n}</option>' for k, n in themes)}</select></label></div>
+<h2>{code}</h2><div class="ecode"><pre id="e-code"></pre><button type="button" id="e-copy">{copy}</button></div>
+<h2>{prev}</h2><div class="eprev" id="e-prev"></div>
+<h2>{"Priser" if da else "Prices"}</h2><div class="eplans">{cards}</div>
+{faq_html(qs)}
+</article></div>
+<script>
+(() => {{
+  const $ = i => document.getElementById(i), load = () => {{ const s = document.createElement('script'); s.src = '{r}assets/embed.js'; document.body.append(s); s.onload = () => s.remove(); }};
+  const show = () => {{
+    const c = $('e-calc').value, l = $('e-lang').value, t = $('e-theme').value, extra = t === 'light' ? '' : ` data-theme="${{t}}"`;
+    $('e-code').textContent = `<div data-nyfjord="${{c}}" data-lang="${{l}}"${{extra}}></div>\n<script src="{SITE}assets/embed.js" async><\\/script>`;
+    $('e-prev').innerHTML = `<div data-nyfjord="${{c}}" data-lang="${{l}}" data-theme="${{t}}"></div>`;
+    $('e-prev').classList.toggle('dark', t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches));
+    load();
+  }};
+  ['e-calc', 'e-lang', 'e-theme'].forEach(i => $(i).addEventListener('change', show));
+  $('e-copy').addEventListener('click', async () => {{ await navigator.clipboard.writeText($('e-code').textContent); $('e-copy').textContent = '{copied}'; setTimeout(() => $('e-copy').textContent = '{copy}', 1800); }});
+  show();
+}})();
+</script>"""
+    return path, shell(path, title, desc, body, jsonld=[faq_ld(qs), crumbs_ld([("Nyfjord", p_home(lang)), (t["calcs"], p_calcs(lang)), (h1, path)])])
 
 # --- Press ---
 def press(lang):
@@ -860,6 +933,9 @@ def patch_calculator(path):
         add.append(f'<link rel="alternate" hreflang="{lang}" href="{SITE + url(path)}"><link rel="alternate" hreflang="{LANG_OF[other]}" href="{SITE + url(other)}">'
                    f'<link rel="alternate" hreflang="x-default" href="{SITE + url(en)}">')
     if "apple-itunes-app" not in s: add.append(app_banner(path))
+    # Embed mode is switched on before the first paint, so the header and text never flash inside someone else's page.
+    # It also turns browser storage off: on other people's sites we promise no cookies, and storage counts the same.
+    add.append("<script>{const q=new URLSearchParams(location.search),h=document.documentElement,t=q.get('theme');if(q.has('embed')){h.classList.add('nf-embed');h.dataset.theme=t==='dark'||t==='auto'?t:'light';Storage.prototype.setItem=()=>{};Storage.prototype.getItem=()=>null}}</script>")
     # Header stylesheet in <head> and an empty header placeholder, so the page doesn't jump when site.js adds the header.
     add.append('<link rel="stylesheet" href="/assets/chrome.css">')
     s = s.replace("</head>", "<!--nf-meta-->" + "".join(add) + "<!--/nf-meta--></head>", 1)
@@ -911,7 +987,7 @@ def main():
     pages = [home(l) for l in LANGS] + [app_page(k, l) for k in ORDER for l in LANGS] + [guide_page(g, l) for g in GUIDES for l in LANGS]
     pages += [muni_page(k, l) for k in KOMMUNER for l in LANGS] + [munis_page(l) for l in LANGS] + [amount_page(a, l) for a in AMOUNTS for l in LANGS]
     pages += [packing_page(k, l) for k in PACK_ORDER for l in PACK_LANGS] + [packing_hub(l) for l in PACK_LANGS]
-    pages += [about(l) for l in LANGS] + [expat_page(l) for l in LANGS] + [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
+    pages += [about(l) for l in LANGS] + [expat_page(l) for l in LANGS] + [guide_index(l) for l in LANGS] + [calc_hub(l) for l in LANGS] + [embed_page(l) for l in LANGS] + [press(l) for l in LANGS] + [privacy(k, l) for k in ORDER for l in LANGS]
     for path, text in pages:
         write(path, text)
     for path, k in LEGACY.items():
