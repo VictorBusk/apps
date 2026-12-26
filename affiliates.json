@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-26",
   "amazon": {
     "de": "",
     "co.uk": "",
@@ -9,9 +9,9 @@
     "it": ""
   },
   "templates": {
-    "trippilot.esim": "",
+    "trippilot.esim": "https://airalo.tpk.ro/4egWz4dk",
     "trippilot.activities": "",
-    "trippilot.cars": "",
+    "trippilot.cars": "https://economybookings.tpk.ro/gUxLcCzG",
     "trippilot.insurance": ""
   },
   "links": {

@@ -874,7 +874,7 @@ def about(lang):
                    f'<b>{APPS[k]["name"]}</b><span>{e(TEXT[k][lang]["tag"])}</span><em>{t["more"]} →</em></a>' for k in ORDER)
     if da:
         title, h1 = "Om Nyfjord – små, ærlige apps fra Danmark", "Om Nyfjord"
-        desc = "Nyfjord er et dansk app-studie, der laver små, fokuserede apps og gratis beregnere til hverdagens spørgsmål – uden konto, sporing eller reklamer."
+        desc = "Nyfjord er et dansk app-studie, der laver små, fokuserede apps og gratis beregnere til hverdagens spørgsmål – uden konto og sporing."
         lead = "Vi laver små, fokuserede apps og gratis beregnere til de spørgsmål, alle har: Hvad får jeg udbetalt? Hvordan deler vi barslen? Hvad skal med i kufferten?"
         why = ("Hvorfor Nyfjord findes", "De officielle regler for løn, SU og barsel er gode – men svære at gennemskue. De fleste værktøjer på nettet er enten tunge, fulde af reklamer eller beder om en konto. Vi laver den ærlige version: hurtig, præcis og til at stole på.")
         facts_h = "Fakta om virksomheden"
@@ -883,7 +883,7 @@ def about(lang):
         made, press_l = "Det har vi lavet", "Presse og partnere: logo, ikoner og fakta i vores pressekit →"
     else:
         title, h1 = "About Nyfjord – small, honest apps from Denmark", "About Nyfjord"
-        desc = "Nyfjord is a Danish app studio making small, focused apps and free calculators for everyday questions – no account, no tracking, no ads."
+        desc = "Nyfjord is a Danish app studio making small, focused apps and free calculators for everyday questions – no account and no tracking."
         lead = "We make small, focused apps and free calculators for the questions everyone has: What will I actually be paid? How do we share parental leave? What should go in the suitcase?"
         why = ("Why Nyfjord exists", "The official rules for pay, student grants and parental leave are fair – but hard to see through. Most tools online are slow, full of ads or ask for an account. We build the honest version: fast, accurate and trustworthy.")
         facts_h = "Company facts"
