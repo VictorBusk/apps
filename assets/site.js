@@ -79,7 +79,8 @@
       if (!items.length) return;
       el.className = 'nf-partners';
       el.innerHTML = `<div class="nf-partners-h">${L('Partnere', 'Partners')} <span>${L('Reklame', 'Ad')}</span></div>` + items.map(l =>
-        `<a class="nf-partner" href="${esc(l.url)}" rel="sponsored noopener" target="_blank"><b>${esc(l.name)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ''}</a>`).join('');
+        `<a class="nf-partner" href="${esc(l.url)}" rel="sponsored noopener" target="_blank"><b>${esc(l.name)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ''}</a>`).join('') +
+        `<small class="nf-partners-note">${L('Vi får provision, hvis du køber. Butikken og partnernetværket sætter cookies, når du trykker.', 'We earn a commission if you buy. The shop and the partner network set cookies when you tap.')}</small>`;
       el.hidden = false;
     });
   }).catch(() => {});

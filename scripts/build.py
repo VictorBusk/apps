@@ -790,6 +790,15 @@ def pack_cards(lang, r, skip=None):
                    f'<b>{e(PACK[k][lang]["title"])}</b><span>{sum(len(g[2]) for g in PACKING[k][lang])} {u["items"]} · {PACKING[k]["nights"]} {u["nights"]}</span>'
                    f'<em>{T[lang]["more"]} →</em></a>' for k in PACK_ORDER if k != skip)
 
+def partner_box(placement):
+    """Marked partner links on the generated Danish pages, from affiliates.json (the hand-written pages use assets/site.js).
+    Web-only placements end in .web or .web.da: Partner-ads doesn't say whether links in apps are allowed."""
+    links = json.load(open(os.path.join(ROOT, "affiliates.json"), encoding="utf-8"))["links"].get(placement) or []
+    if not links: return ""
+    return ('<h2>Partnere <small style="font-size:14px;font-weight:600;color:var(--muted)">Reklame</small></h2><div class="guides">' + "".join(
+        f'<a class="guide" href="{e(l["url"])}" rel="sponsored noopener" target="_blank"><b>{e(l["name"])}</b><span>{e(l["note"])}</span></a>' for l in links)
+        + '</div><p style="font-size:14px;color:var(--muted)">Vi får provision, hvis du køber. Butikken og partnernetværket sætter cookies, når du trykker.</p>')
+
 def packing_page(k, lang):
     x = PACK[k][lang]; u = PACK_UI[lang]; d = PACKING[k]; path = p_pack(k, lang); r = "../" * path.count("/")
     home = r + url(p_home(site_lang(lang))); groups = d[lang]; n = sum(len(g[2]) for g in groups)
@@ -817,6 +826,7 @@ def packing_page(k, lang):
 <h2>{T[lang]['faq']}</h2>
 {faq_html(x['faq'])}
 <div class="callout"><img src="{r}assets/icons/packed.webp" alt="" width="56" height="56"><div><b>{u['app']}</b><p>{u['app_p']}</p></div>{store_button(APPS["packed"], lang)}</div>
+{partner_box("packed.web.da") if lang == "da" else ""}
 <h2>{u['other']}</h2>
 <div class="guides">{pack_cards(lang, r, skip=k)}</div>
 {other_langs(path, lang, r)}

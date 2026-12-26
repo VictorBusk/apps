@@ -20,7 +20,21 @@
     "fribeloeb.student": [],
     "barsel.family": [],
     "feriepenge.web": [],
-    "packed.web": []
+    "packed.web": [],
+    "barsel.web": [
+      {
+        "name": "BabyMart",
+        "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58462&bannerid=114447",
+        "note": "Elektriske, håndfri brystpumper og andet udstyr til babyen"
+      }
+    ],
+    "packed.web.da": [
+      {
+        "name": "Journeylife",
+        "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58462&bannerid=103679",
+        "note": "Kufferter, nakkepuder og rejseudstyr"
+      }
+    ]
   },
   "params": {
     "Booking.com": {},

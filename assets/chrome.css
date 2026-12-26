@@ -125,3 +125,6 @@ main .card label>input[type=date]{width:var(--nf-sel)!important;min-height:40px;
 .nf-embed[data-theme=dark] .warn{background:#3a2a12;color:#ffcf8a}
 /* Long labels keep their distance from the amount on phones ("Labour market contribution"). */
 main .row{gap:12px}main .row>b{white-space:nowrap}
+.nf-partners-note{display:block;font-size:12.5px;color:var(--muted,var(--nf-muted));margin:2px 2px 0}
+/* Packing list: the switch comes first, then the item, both at the left edge. */
+main #list label{grid-template-columns:auto minmax(0,1fr)}main #list label>input[type=checkbox]{justify-self:start}
