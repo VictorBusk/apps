@@ -634,7 +634,7 @@ PRIVACY = {
 }
 
 # --- More guides (13 Dec 2026). Figures from fribeloeb/su.json, nettoloen/rates.json and barsel/barsel.json. ---
-GUIDES += ["su_rates", "toptax", "far"]
+GUIDES += ["su_rates", "toptax", "far", "drive"]
 GUIDE_META.update({
     "su_rates": dict(grad="g-fri", icon="su", app="fribeloeb",
         slug={"en": "su-rates-2027", "da": "su-satser-2027"},
@@ -771,3 +771,6 @@ GUIDE_TEXT.update({
          ("When must the father tell his employer?", "At least 4 weeks before the due date, about leave in the first 10 weeks.")]),
 },
 })
+
+from driving import META as _DRIVE_META, text as _drive_text
+GUIDE_META.update(_DRIVE_META); GUIDE_TEXT.update(_drive_text())

@@ -415,17 +415,18 @@ def app_page(k, lang):
 # --- Guides ---
 def callout(g, lang, r):
     m = GUIDE_META[g]; c = GUIDE_TEXT[g][lang]["callout"]
-    target = APPS[m["app"]]["web"][lang] if m["app"] else ("calculators/holiday-pay/" if lang == "en" else "feriepenge/")
+    target = (APPS[m["app"]]["web"] or {lang: url(p_app(m["app"], lang))})[lang] if m["app"] else ("calculators/holiday-pay/" if lang == "en" else "feriepenge/")
     if m["app"]: icon = f'<img src="{r}assets/icons/{m["app"]}.webp" alt="" width="56" height="56">'
     else: icon = f'<span class="ic {m["grad"]}" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none">{ic(m["icon"])}</span>'
     return f'<div class="callout">{icon}<div><b>{c[0]}</b><p>{c[1]}</p></div><a class="btn primary" href="{r}{target}">{c[2]}</a></div>'
 
-GUIDE_UPDATED = {"ferie": "2026-12-25"}  # real content changes only; add the month to the byline when the first 2027 date comes
+GUIDE_UPDATED = {"ferie": "2026-12-25", "drive": "2026-12-26"}  # real content changes only; add the month to the byline when the first 2027 date comes
 def guide_page(g, lang):
     x = GUIDE_TEXT[g][lang]; path = p_guide(g, lang); r = "../" * path.count("/"); t = T[lang]
     home = r + url(p_home(lang))
     day = GUIDE_UPDATED.get(g, "2026-12-12"); d = int(day[-2:])
     byline = f"Opdateret {d}. december 2026 · Kilder: de officielle danske myndigheder" if lang == "da" else f"Updated {d} December 2026 · Sources: the official Danish authorities"
+    if g == "drive": byline = (f"Opdateret {d}. december 2026 · Priser fra de officielle vignetbutikker, se links i tabellen" if lang == "da" else f"Updated {d} December 2026 · Prices from the official vignette shops, linked in the table")
     note = (f'Guiden er vejledende og ikke rådgivning. Myndighedernes egen afgørelse og beregning gælder altid. Fandt du en fejl? Skriv til <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.' if lang == "da" else
             f'This guide is for information, not advice. The authorities\' own decision and calculation always apply. Found a mistake? Email <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.')
     body = f"""<div class="wrap"><article class="article">
@@ -447,8 +448,8 @@ def guide_page(g, lang):
 
 def guide_index(lang):
     path = p_guides(lang); r = "../" * path.count("/"); t = T[lang]; home = r + url(p_home(lang))
-    h, p = (("Reglerne forklaret enkelt", "Korte guider med de officielle tal for 2026 og 2027 – og en gratis beregner til hver.") if lang == "da" else
-            ("The Danish rules, explained simply", "Short guides with the official figures for 2026 and 2027 – and a free calculator for each."))
+    h, p = (("Reglerne forklaret enkelt", "Korte guider med de officielle tal for 2026 og 2027 – fra løn og barsel til bilferien i Europa.") if lang == "da" else
+            ("The rules, explained simply", "Short guides with the official figures for 2026 and 2027 – from salary and leave to driving in Europe."))
     body = f"""<div class="wrap"><p class="crumb"><a href="{home}">Nyfjord</a> › {t['guides']}</p></div>
 <section style="padding-top:30px"><div class="wrap">
   <div class="head"><div class="kicker">{t['guides']}</div><h1>{h}</h1><p>{p}</p></div>
