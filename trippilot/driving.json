@@ -1,0 +1,1267 @@
+{
+ "countries": {
+  "AD": {
+   "bac": 0.5,
+   "kit": [
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    []
+   ],
+   "toll": "free",
+   "winter": [
+    "11-01",
+    "05-15"
+   ]
+  },
+  "AL": {
+   "bac": 0.1,
+   "kit": [
+    "triangle",
+    "firstAid"
+   ],
+   "speed": [
+    [
+     40
+    ],
+    [
+     80
+    ],
+    [
+     110
+    ]
+   ],
+   "toll": "some"
+  },
+  "AT": {
+   "bac": 0.5,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     100
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://shop.asfinag.at/en/",
+   "winter": [
+    "11-01",
+    "04-15"
+   ]
+  },
+  "AU": {
+   "kit": [],
+   "left": true,
+   "toll": "some"
+  },
+  "BA": {
+   "bac": 0.3,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "distance",
+   "url": "https://www.jpautoceste.ba/",
+   "winter": [
+    "11-15",
+    "04-15"
+   ]
+  },
+  "BE": {
+   "bac": 0.5,
+   "change": {
+    "date": "2027-05-01",
+    "planned": true,
+    "toll": "vignette"
+   },
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     70,
+     90
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "free",
+   "zone": "register",
+   "zoneName": "LEZ",
+   "zoneURL": "https://www.lez.brussels/lez/en"
+  },
+  "BG": {
+   "bac": 0.5,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     140
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://web.bgtoll.bg/",
+   "winter": [
+    "11-15",
+    "03-01"
+   ],
+   "zone": "cities",
+   "zoneName": "LEZ",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147"
+  },
+  "CA": {
+   "kit": [],
+   "toll": "some"
+  },
+  "CH": {
+   "annual": true,
+   "bac": 0.5,
+   "digital": true,
+   "kit": [
+    "triangle"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://via.admin.ch/shop/dashboard"
+  },
+  "CY": {
+   "bac": 0.5,
+   "kit": [
+    "triangle"
+   ],
+   "left": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     100
+    ]
+   ],
+   "toll": "free"
+  },
+  "CZ": {
+   "bac": 0,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://edalnice.gov.cz/en",
+   "winter": [
+    "11-01",
+    "03-31"
+   ]
+  },
+  "DE": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     100
+    ],
+    [
+     0
+    ]
+   ],
+   "toll": "free",
+   "winter": [
+    "11-01",
+    "03-31"
+   ],
+   "zone": "sticker",
+   "zoneName": "Umweltplakette",
+   "zoneURL": "https://www.umweltbundesamt.de/en/topics/air/particulate-matter-pm10/low-emission-zones-in-germany"
+  },
+  "DK": {
+   "bac": 0.5,
+   "kit": [
+    "triangle"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "free",
+   "zone": "cities",
+   "zoneName": "Miljøzone",
+   "zoneURL": "https://miljoezoner.dk/"
+  },
+  "EE": {
+   "bac": 0.2,
+   "kit": [
+    "triangle",
+    "vest",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     110
+    ]
+   ],
+   "toll": "free",
+   "winter": [
+    "12-01",
+    "03-01"
+   ]
+  },
+  "ES": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "some",
+   "zone": "cities",
+   "zoneName": "ZBE",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147/spain"
+  },
+  "FI": {
+   "bac": 0.5,
+   "kit": [
+    "triangle"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "free",
+   "winter": [
+    "11-01",
+    "03-31"
+   ]
+  },
+  "FR": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     80,
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "distance",
+   "winter": [
+    "11-01",
+    "03-31"
+   ],
+   "zone": "sticker",
+   "zoneName": "Crit'Air",
+   "zoneURL": "https://www.certificat-air.gouv.fr/en"
+  },
+  "GB": {
+   "bac": 0.8,
+   "kit": [],
+   "left": true,
+   "mph": true,
+   "speed": [
+    [
+     30
+    ],
+    [
+     60
+    ],
+    [
+     70
+    ]
+   ],
+   "toll": "some",
+   "zone": "pay",
+   "zoneName": "ULEZ / CAZ",
+   "zoneURL": "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone"
+  },
+  "GR": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "firstAid",
+    "extinguisher"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "distance",
+   "zone": "cities",
+   "zoneName": "LEZ",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147"
+  },
+  "HR": {
+   "bac": 0.5,
+   "change": {
+    "date": "2027-03-01",
+    "toll": "plate",
+    "url": "https://crolibertas.hr/en/"
+   },
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "distance",
+   "url": "https://www.hac.hr/en",
+   "winter": [
+    "11-15",
+    "04-15"
+   ]
+  },
+  "HU": {
+   "bac": 0,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://nemzetiutdij.hu/en"
+  },
+  "IE": {
+   "bac": 0.5,
+   "kit": [],
+   "left": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     60,
+     100
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "some",
+   "url": "https://www.eflow.ie/"
+  },
+  "IS": {
+   "bac": 0.2,
+   "kit": [],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80,
+     90
+    ],
+    []
+   ],
+   "toll": "free",
+   "winter": [
+    "11-01",
+    "04-14"
+   ]
+  },
+  "IT": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "distance",
+   "url": "https://www.autostrade.it/en/home",
+   "winter": [
+    "11-15",
+    "04-15"
+   ],
+   "zone": "camera",
+   "zoneName": "ZTL",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147/italy-mainmenu-81"
+  },
+  "LI": {
+   "bac": 0.8,
+   "kit": [
+    "triangle"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    []
+   ],
+   "toll": "free"
+  },
+  "LT": {
+   "bac": 0.4,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "free",
+   "winter": [
+    "11-10",
+    "03-31"
+   ]
+  },
+  "LU": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "free",
+   "winter": [
+    "11-01",
+    "03-31"
+   ]
+  },
+  "LV": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "firstAid",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    []
+   ],
+   "toll": "free",
+   "winter": [
+    "12-01",
+    "03-01"
+   ]
+  },
+  "MC": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [],
+    []
+   ],
+   "toll": "free"
+  },
+  "MD": {
+   "bac": 0.3,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    []
+   ],
+   "toll": "vignette",
+   "url": "https://evinieta.gov.md/",
+   "winter": [
+    "12-01",
+    "02-28"
+   ]
+  },
+  "ME": {
+   "bac": 0.3,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "some",
+   "url": "https://monteput.me/",
+   "winter": [
+    "11-15",
+    "03-31"
+   ]
+  },
+  "MK": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "distance",
+   "url": "https://roads.org.mk/",
+   "winter": [
+    "11-15",
+    "03-15"
+   ]
+  },
+  "MT": {
+   "bac": 0.5,
+   "kit": [
+    "triangle"
+   ],
+   "left": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    []
+   ],
+   "toll": "free"
+  },
+  "NL": {
+   "bac": 0.5,
+   "kit": [
+    "triangle"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     100,
+     130
+    ]
+   ],
+   "toll": "free",
+   "zone": "cities",
+   "zoneName": "Milieuzone",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147"
+  },
+  "NO": {
+   "bac": 0.2,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     110
+    ]
+   ],
+   "toll": "plate",
+   "url": "https://www.epass24.com/",
+   "winter": [
+    "11-01",
+    "04-15"
+   ]
+  },
+  "NZ": {
+   "kit": [],
+   "left": true,
+   "toll": "some"
+  },
+  "PL": {
+   "bac": 0.2,
+   "kit": [
+    "triangle",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     140
+    ]
+   ],
+   "toll": "some",
+   "zone": "cities",
+   "zoneName": "SCT",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147"
+  },
+  "PT": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "vest"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     120
+    ]
+   ],
+   "toll": "plate",
+   "url": "https://www.pttolls.com/en",
+   "zone": "cities",
+   "zoneName": "ZER",
+   "zoneURL": "https://www.urbanaccessregulations.eu/countries-mainmenu-147"
+  },
+  "RO": {
+   "bac": 0,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid",
+    "extinguisher"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://www.erovinieta.ro/",
+   "winter": [
+    "11-01",
+    "03-31"
+   ]
+  },
+  "RS": {
+   "bac": 0.2,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     80
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "distance",
+   "url": "https://www.putevi-srbije.rs/",
+   "winter": [
+    "11-01",
+    "04-01"
+   ]
+  },
+  "SE": {
+   "bac": 0.2,
+   "congestion": true,
+   "kit": [
+    "triangle"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     70,
+     90
+    ],
+    [
+     110,
+     120
+    ]
+   ],
+   "toll": "free",
+   "url": "https://www.transportstyrelsen.se/en/ro/",
+   "winter": [
+    "12-01",
+    "03-31"
+   ]
+  },
+  "SI": {
+   "bac": 0.5,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://evinjeta.dars.si/en",
+   "winter": [
+    "11-15",
+    "03-15"
+   ]
+  },
+  "SK": {
+   "bac": 0,
+   "digital": true,
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "lights": true,
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     130
+    ]
+   ],
+   "toll": "vignette",
+   "url": "https://eznamka.sk/en",
+   "winter": [
+    "11-15",
+    "03-31"
+   ]
+  },
+  "SM": {
+   "bac": 0.5,
+   "kit": [
+    "triangle"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     70
+    ],
+    []
+   ],
+   "toll": "free"
+  },
+  "TR": {
+   "bac": 0.5,
+   "kit": [
+    "triangle",
+    "firstAid",
+    "extinguisher"
+   ],
+   "speed": [
+    [
+     50
+    ],
+    [
+     90
+    ],
+    [
+     120,
+     140
+    ]
+   ],
+   "toll": "plate"
+  },
+  "US": {
+   "kit": [],
+   "mph": true,
+   "toll": "some"
+  },
+  "XK": {
+   "kit": [
+    "triangle",
+    "vest",
+    "firstAid"
+   ],
+   "toll": "free"
+  }
+ },
+ "crossings": [
+  {
+   "country": "DK",
+   "km": 3,
+   "lat": 55.5706,
+   "lon": 12.8494,
+   "name": "Øresund",
+   "url": "https://www.oresundsbron.com/en/private"
+  },
+  {
+   "country": "DK",
+   "km": 3,
+   "lat": 55.3333,
+   "lon": 10.9667,
+   "name": "Storebælt",
+   "url": "https://storebaelt.dk/en"
+  },
+  {
+   "country": "AT",
+   "km": 1.6,
+   "lat": 47.1975,
+   "lon": 11.392,
+   "name": "Brenner A13",
+   "url": "https://shop.asfinag.at/en/"
+  },
+  {
+   "country": "AT",
+   "km": 2.5,
+   "lat": 47.2032,
+   "lon": 13.428,
+   "name": "Tauern A10",
+   "url": "https://shop.asfinag.at/en/"
+  },
+  {
+   "country": "AT",
+   "km": 2.5,
+   "lat": 46.5192,
+   "lon": 14.0228,
+   "name": "Karawanken A11",
+   "url": "https://shop.asfinag.at/en/"
+  },
+  {
+   "country": "AT",
+   "km": 3,
+   "lat": 47.1412,
+   "lon": 10.26,
+   "name": "Arlberg S16",
+   "url": "https://shop.asfinag.at/en/"
+  },
+  {
+   "country": "AT",
+   "km": 3,
+   "lat": 47.63,
+   "lon": 14.33,
+   "name": "Pyhrn A9",
+   "url": "https://shop.asfinag.at/en/"
+  },
+  {
+   "country": "AT",
+   "km": 3,
+   "lat": 47.2944,
+   "lon": 15.0779,
+   "name": "Gleinalm A9",
+   "url": "https://shop.asfinag.at/en/"
+  },
+  {
+   "country": "AT",
+   "km": 3,
+   "lat": 47.1605,
+   "lon": 12.536,
+   "name": "Felbertauern"
+  },
+  {
+   "country": "AT",
+   "km": 2,
+   "lat": 47.0833,
+   "lon": 12.8428,
+   "name": "Grossglockner"
+  },
+  {
+   "country": "AT",
+   "km": 2,
+   "lat": 46.9053,
+   "lon": 11.0967,
+   "name": "Timmelsjoch"
+  },
+  {
+   "country": "CH",
+   "km": 2.5,
+   "lat": 45.8645,
+   "lon": 7.1727,
+   "name": "Gran San Bernardo"
+  },
+  {
+   "country": "CH",
+   "km": 2.5,
+   "lat": 46.635,
+   "lon": 10.1986,
+   "name": "Munt la Schera"
+  },
+  {
+   "country": "FR",
+   "km": 3,
+   "lat": 45.854,
+   "lon": 6.914,
+   "name": "Mont Blanc"
+  },
+  {
+   "country": "FR",
+   "km": 3,
+   "lat": 45.1408,
+   "lon": 6.6889,
+   "name": "Fréjus"
+  },
+  {
+   "country": "FR",
+   "km": 2,
+   "lat": 49.4356,
+   "lon": 0.2742,
+   "name": "Pont de Normandie"
+  },
+  {
+   "country": "FR",
+   "km": 2,
+   "lat": 44.0794,
+   "lon": 3.0222,
+   "name": "Millau"
+  },
+  {
+   "country": "ES",
+   "km": 3,
+   "lat": 42.3014,
+   "lon": 1.8564,
+   "name": "Cadí"
+  },
+  {
+   "country": "GB",
+   "km": 2,
+   "lat": 51.4647,
+   "lon": 0.2586,
+   "name": "Dartford Crossing",
+   "url": "https://www.gov.uk/pay-dartford-crossing-charge"
+  },
+  {
+   "country": "GB",
+   "km": 2,
+   "lat": 53.3528,
+   "lon": -2.713,
+   "name": "Mersey Gateway"
+  },
+  {
+   "country": "GB",
+   "km": 1.5,
+   "lat": 54.9878,
+   "lon": -1.4856,
+   "name": "Tyne Tunnel"
+  },
+  {
+   "country": "GB",
+   "km": 2,
+   "lat": 53.7064,
+   "lon": -0.45,
+   "name": "Humber Bridge"
+  },
+  {
+   "country": "IE",
+   "km": 1.2,
+   "lat": 53.37,
+   "lon": -6.23,
+   "name": "Dublin Port Tunnel"
+  },
+  {
+   "country": "DE",
+   "km": 0.5,
+   "lat": 54.135,
+   "lon": 12.0936,
+   "name": "Warnowtunnel"
+  },
+  {
+   "country": "DE",
+   "km": 0.5,
+   "lat": 53.9006,
+   "lon": 10.7736,
+   "name": "Herrentunnel"
+  },
+  {
+   "country": "NO",
+   "km": 3,
+   "lat": 59.0945,
+   "lon": 11.265,
+   "name": "Svinesund",
+   "url": "https://www.epass24.com/"
+  },
+  {
+   "country": "BE",
+   "km": 0.8,
+   "lat": 51.296,
+   "lon": 4.297,
+   "name": "Liefkenshoektunnel"
+  },
+  {
+   "country": "GR",
+   "km": 2,
+   "lat": 38.3214,
+   "lon": 21.7728,
+   "name": "Rio–Antirrio"
+  },
+  {
+   "country": "PT",
+   "km": 2,
+   "lat": 38.6892,
+   "lon": -9.1769,
+   "name": "Ponte 25 de Abril"
+  },
+  {
+   "country": "PT",
+   "km": 3,
+   "lat": 38.762,
+   "lon": -9.043,
+   "name": "Ponte Vasco da Gama"
+  },
+  {
+   "country": "IS",
+   "km": 3,
+   "lat": 65.6931,
+   "lon": -18.02,
+   "name": "Vaðlaheiðargöng",
+   "url": "https://www.veggjald.is/"
+  },
+  {
+   "country": "GB",
+   "km": 6,
+   "lat": 51.0125,
+   "lon": 1.5041,
+   "name": "Eurotunnel",
+   "url": "https://www.leshuttle.com/uk-en"
+  },
+  {
+   "country": "TR",
+   "km": 3,
+   "lat": 40.7552,
+   "lon": 29.5157,
+   "name": "Osmangazi"
+  }
+ ],
+ "updated": "2026-12-25"
+}

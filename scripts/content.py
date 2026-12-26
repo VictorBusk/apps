@@ -580,25 +580,27 @@ PRIVACY = {
 <h2>Køb</h2><p>Packed Pro sælges via Apples App Store og Google Play. De håndterer betalingen; appen får kun besked om, at købet er aktivt.</p>"""),
 },
 "trippilot": {
-  "en": dict(updated="5 December 2026", body="""<p>TripPilot is a travel planner made by Nyfjord, Denmark. In short: <strong>your trips stay on your iPhone. We don't collect, sell or see your data, and there are no ads, analytics or tracking.</strong></p>
+  "en": dict(updated="26 December 2026", body="""<p>TripPilot is a travel planner made by Nyfjord, Denmark. In short: <strong>your trips stay on your iPhone. We don't collect, sell or see your data, and there are no ads, analytics or tracking.</strong></p>
 <h2>Data stored on your device</h2><p>Trips, plans, bookings, expenses, packing lists, notes, documents and your traveller profile are stored only on your iPhone (and in backups you choose to make, e.g. to iCloud Drive). We have no server and no account system.</p>
 <h2>Services the app contacts</h2><p>To show certain information, the app sends the minimum needed directly from your phone to these services. None of them receive your name or contact details from TripPilot:</p>
-<ul><li><strong>Apple Maps (MapKit)</strong> – place search, maps and satellite images.</li>
+<ul><li><strong>Apple Maps (MapKit)</strong> – place search, maps, satellite images, and driving routes and places to stop on road trips (the places on your route).</li>
 <li><strong>Open-Meteo</strong> – weather for your stops (place coordinates and dates).</li>
 <li><strong>Frankfurter (ECB exchange rates)</strong> – currency conversion (currency codes only).</li>
-<li><strong>Wikipedia</strong> – destination photos (place names).</li>
+<li><strong>Wikipedia, Wikimedia Commons and Wikidata</strong> – photos of destinations and road trip sights, and texts about sights you open (only the names or ids of the places).</li>
+<li><strong>nyfjord.com</strong> – the app downloads a public file with road rules (vignettes, tolls, speed limits). No data about you or your trip is sent.</li>
 <li><strong>Booking and travel sites</strong> (e.g. Google Flights, Booking.com, Skyscanner) – only when you tap a link; the site opens in your browser with your search filled in. Some links may contain an affiliate ID, marked "Ad"; the app downloads a public settings file for these links (no data about you is sent).</li>
 <li><strong>Anthropic (Claude), optional</strong> – only if you add your own Claude API key and tap an AI button. The request (your trip details and profile text) goes from your phone directly to Anthropic under your own Anthropic account and their privacy policy. TripPilot never sees your key or the requests.</li></ul>
 <h2>Permissions</h2><p>Photos (show photos from your trips – read on the device only), Camera (scan receipts), Calendar (add your plan – write only), Location (show what's near you), Face ID (lock your documents), Notifications (trip reminders). Each is optional and asked for only when you use the feature.</p>
 <h2>Purchases</h2><p>TripPilot Pro is sold through Apple's App Store. Apple handles payment; we only receive anonymous confirmation that a purchase is active.</p>
 <h2>Children</h2><p>TripPilot is not directed at children under 13 and collects no data from anyone.</p>"""),
-  "da": dict(updated="5. december 2026", body="""<p>TripPilot er en rejseplanlægger lavet af Nyfjord, Danmark. Kort sagt: <strong>dine rejser bliver på din iPhone. Vi indsamler, sælger eller ser ikke dine data, og der er ingen reklamer, statistik eller sporing.</strong></p>
+  "da": dict(updated="26. december 2026", body="""<p>TripPilot er en rejseplanlægger lavet af Nyfjord, Danmark. Kort sagt: <strong>dine rejser bliver på din iPhone. Vi indsamler, sælger eller ser ikke dine data, og der er ingen reklamer, statistik eller sporing.</strong></p>
 <h2>Data gemt på din enhed</h2><p>Rejser, planer, bookinger, udgifter, pakkelister, noter, dokumenter og din rejseprofil gemmes kun på din iPhone (og i sikkerhedskopier, du selv vælger at lave, fx i iCloud Drive). Vi har ingen server og intet kontosystem.</p>
 <h2>Tjenester appen kontakter</h2><p>For at vise visse oplysninger sender appen det mindst mulige direkte fra din telefon til disse tjenester. Ingen af dem får dit navn eller dine kontaktoplysninger fra TripPilot:</p>
-<ul><li><strong>Apple Kort (MapKit)</strong> – stedsøgning, kort og satellitbilleder.</li>
+<ul><li><strong>Apple Kort (MapKit)</strong> – stedsøgning, kort, satellitbilleder samt køreruter og steder at stoppe på bilferier (stederne på din rute).</li>
 <li><strong>Open-Meteo</strong> – vejret for dine stop (koordinater og datoer).</li>
 <li><strong>Frankfurter (ECB-valutakurser)</strong> – omregning af valuta (kun valutakoder).</li>
-<li><strong>Wikipedia</strong> – billeder af destinationer (stednavne).</li>
+<li><strong>Wikipedia, Wikimedia Commons og Wikidata</strong> – billeder af destinationer og seværdigheder langs ruten samt tekster om seværdigheder, du åbner (kun stedernes navne eller id-numre).</li>
+<li><strong>nyfjord.com</strong> – appen henter en offentlig fil med vejregler (vignetter, vejafgifter, fartgrænser). Der sendes ingen data om dig eller din rejse.</li>
 <li><strong>Booking- og rejsesider</strong> (fx Google Flights, Booking.com, Skyscanner) – kun når du trykker på et link; siden åbner i din browser med din søgning udfyldt. Nogle links kan indeholde et partner-id, markeret "Reklame"; appen henter en offentlig indstillingsfil til disse links (der sendes ingen data om dig).</li>
 <li><strong>Anthropic (Claude), valgfrit</strong> – kun hvis du tilføjer din egen Claude-nøgle og trykker på en AI-knap. Forespørgslen (dine rejsedetaljer og profiltekst) går direkte fra din telefon til Anthropic under din egen Anthropic-konto og deres privatlivspolitik. TripPilot ser aldrig din nøgle eller forespørgslerne.</li></ul>
 <h2>Tilladelser</h2><p>Billeder (vis billeder fra dine rejser – læses kun på enheden), Kamera (scan kvitteringer), Kalender (tilføj din plan – kun skrivning), Lokalitet (vis hvad der er i nærheden), Face ID (lås dine dokumenter), Notifikationer (påmindelser om rejsen). Alle er valgfrie og spørges kun om, når du bruger funktionen.</p>
