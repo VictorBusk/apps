@@ -128,3 +128,9 @@ main .row{gap:12px}main .row>b{white-space:nowrap}
 .nf-partners-note{display:block;font-size:12.5px;color:var(--muted,var(--nf-muted));margin:2px 2px 0}
 /* Packing list: the switch comes first, then the item, both at the left edge. */
 main #list label{grid-template-columns:auto minmax(0,1fr)}main #list label>input[type=checkbox]{justify-self:start}
+/* Parental leave calculator: continue in the app (assets/plan-app.js) */
+.nf-cont{margin:12px 0;padding:16px;border-radius:18px;border:1.5px solid var(--accent,var(--nf-accent));background:color-mix(in srgb,var(--accent,var(--nf-accent)) 9%,var(--card,var(--nf-card)))}
+.nf-cont small{display:block;margin:2px 0 12px;color:var(--muted,var(--nf-muted));font-size:14px}
+.nf-cont div{display:flex;flex-wrap:wrap;gap:8px}
+.nf-cont a{flex:1 1 140px;text-align:center;padding:11px 16px;border-radius:99px;border:1.5px solid var(--accent,var(--nf-accent));color:var(--accent,var(--nf-accent));font-weight:700;text-decoration:none}
+.nf-cont a.on{background:var(--accent,var(--nf-accent));color:#fff}

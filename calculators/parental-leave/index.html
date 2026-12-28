@@ -102,5 +102,5 @@ $('share').addEventListener('click',async()=>{const q=new URLSearchParams();PLAN
   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({url:u});else{await navigator.clipboard.writeText(u);$('share').textContent="Link copied"}}catch(e){if(e.name!=='AbortError'){location.hash=q;$('share').textContent="Copy the link from the address bar"}}});
 fetch('../../barsel/barsel.json').then(r=>r.json()).then(r=>{R=r;const d=new Date();d.setDate(d.getDate()+120);$('due').value=d.toISOString().slice(0,10);
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{update();marks()}));readPlan()});
-</script><script src="../../assets/site.js" defer></script>
+</script><script src="../../assets/site.js" defer></script><script src="../../assets/plan-app.js" defer></script>
 </body></html>
