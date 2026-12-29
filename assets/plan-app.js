@@ -1,8 +1,8 @@
 // "Continue in the app" on the parental leave calculators (barsel/ and calculators/parental-leave/).
-// APP_OPENS_PLANS: set to true when Barselsplan 1.2 is live in the App Store. Until then the button only leads to the App Store,
-// because version 1.1 doesn't know barselsplan:// links and Safari would show an error.
+// APP_OPENS_PLANS: on since 29 Dec 2026, when Barselsplan 1.2 went live. Set to false and the button only leads to the App Store:
+// version 1.1 and older don't know barselsplan:// links and Safari would show an error.
 (function () {
-  const APP_OPENS_PLANS = false;
+  const APP_OPENS_PLANS = true;
   const STORE = 'https://apps.apple.com/app/id6846415458', APP_ID = '6846415458';
   if (document.documentElement.classList.contains('nf-embed') || /android/i.test(navigator.userAgent)) return;
   const da = document.documentElement.lang === 'da', L = (d, e) => (da ? d : e), $ = id => document.getElementById(id);
