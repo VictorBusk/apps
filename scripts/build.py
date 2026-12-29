@@ -679,6 +679,33 @@ def muni_page(k, lang):
 <p class="note">{note}</p></article></div>"""
     return path, shell(path, title + " | Nyfjord", desc, body, jsonld=[faq_ld(faq)])
 
+def year_change(k, monthly):  # yearly take-home 2027 minus 2026 with the same salary (4 % pension, ATP, no church tax)
+    return salary.calc(monthly * 12, "2027", k)["net"] - salary.calc(monthly * 12, "2026", k)["net"]
+
+TIGHT = "<style>.tight td.n{white-space:nowrap}@media(max-width:600px){.tight td,.tight th{padding:10px 7px;font-size:13.5px}}</style>"
+def changes_html(lang, r):
+    """What the 2027 rules mean per municipality, most negative first. Used by the press (January 2027); link: #aendringer / #changes."""
+    da = lang == "da"; sg = lambda v: ("+" if round(v) > 0 else "−" if round(v) < 0 else "") + f"{round(abs(v)):,}".replace(",", "." if da else ",")
+    moved = sorted((k for k in KOMMUNER if k["kommune2026"] != k["kommune2027"]), key=lambda k: year_change(k, 35000))
+    rest = [k for k in KOMMUNER if k["kommune2026"] == k["kommune2027"]]
+    less = [k["name"] for k in moved if all(round(year_change(k, g)) < 0 for g in range(30000, 60001, 1000))]
+    rng = lambda g: "+" + "–<br>".join(f"{round(f(year_change(k, g) for k in rest)):,}".replace(",", "." if da else ",") for f in (min, max))
+    rows = "".join(f'<tr><td><a href="{r}{url(p_muni(k, lang))}">{k["name"]}</a></td><td class="n">{pct(k["kommune2026"], lang)[:-2]} → {pct(k["kommune2027"], lang)[:-2]}</td><td class="n">{sg(year_change(k, 35000))}</td><td class="n">{sg(year_change(k, 50000))}</td></tr>' for k in moved)
+    names = ", ".join(less[:-1]) + (" og " if da else " and ") + less[-1]
+    if da:
+        return f"""<h2 id="aendringer">Her får du mindre udbetalt i 2027</h2>
+<p>Højere fradrag giver de fleste lidt mere udbetalt i 2027. Men i {["nul", "en", "to", "tre", "fire", "fem", "seks", "syv"][len(less)]} kommuner stiger kommuneskatten så meget, at man får <strong>mindre</strong> end i 2026 med samme løn: {names}. Det gælder ved lønninger fra 30.000 til 60.000 kr. om måneden.</p>
+<p><strong>Forskel i udbetalt løn pr. år, i kr.:</strong></p>
+{TIGHT}<table class="tight"><tr><th>Kommune</th><th class="n">Skat i %</th><th class="n">35.000 kr./md.</th><th class="n">50.000 kr./md.</th></tr>{rows}<tr><td>De øvrige {len(rest)}</td><td class="n">uændret</td><td class="n">{rng(35000)}</td><td class="n">{rng(50000)}</td></tr></table>
+<p class="note">Forskel i udbetalt løn 2027 mod 2026 med samme bruttoløn, 4 % egen pension og ATP, uden kirkeskat og andre fradrag. Boligskat er ikke med.</p>
+<h2>Alle 98 kommuner</h2>"""
+    return f"""<h2 id="changes">Where take-home pay falls in 2027</h2>
+<p>Higher deductions give most people slightly more in 2027. But in {["no", "one", "two", "three", "four", "five", "six", "seven"][len(less)]} municipalities the municipal tax rises so much that the same salary pays out <strong>less</strong> than in 2026: {names}. This holds for salaries from DKK 30,000 to 60,000 a month.</p>
+<p><strong>Change in take-home pay per year, in DKK:</strong></p>
+{TIGHT}<table class="tight"><tr><th>Municipality</th><th class="n">Tax in %</th><th class="n">35,000 a month</th><th class="n">50,000 a month</th></tr>{rows}<tr><td>The other {len(rest)}</td><td class="n">unchanged</td><td class="n">{rng(35000)}</td><td class="n">{rng(50000)}</td></tr></table>
+<p class="note">Change in take-home pay 2027 against 2026 with the same gross salary, a 4 % own pension and ATP, without church tax and other deductions. Property tax isn't included.</p>
+<h2>All 98 municipalities</h2>"""
+
 def munis_page(lang):
     path = p_munis(lang); r = "../" * path.count("/"); da = lang == "da"; home = r + url(p_home(lang))
     order = sorted(KOMMUNER, key=lambda k: (k["kommune" + Y], k["name"]))
@@ -693,6 +720,7 @@ def munis_page(lang):
         head = '<tr><th class="n">#</th><th>Municipality</th><th class="n">Municipal tax</th><th class="n">Church tax</th><th class="n">Take-home at DKK 40,000</th></tr>'
     body = f"""<div class="wrap"><article class="article"><p class="crumb"><a href="{home}">Nyfjord</a> › <a href="{r}{url(p_calcs(lang))}">{T[lang]['calcs']}</a></p>
 <h1>{e(title)}</h1><p class="lead">{lead}</p>
+{changes_html(lang, r)}
 <table>{head}{rows}</table>
 <p class="note">{"Udbetalt pr. måned med 4 % egen pension og ATP, uden kirkeskat. Satser: Danmarks Statistik (PSKAT) og Skatteministeriet." if da else "Take-home per month with a 4 % own pension and ATP, without church tax. Rates: Statistics Denmark (PSKAT) and the Ministry of Taxation."}</p>
 </article></div>"""
