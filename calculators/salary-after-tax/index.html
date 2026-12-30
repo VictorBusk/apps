@@ -40,6 +40,11 @@ small,.muted{color:var(--muted)}h2{font-size:19px;margin:22px 0 6px}
 </div>
 <div class="card" id="breakdown"></div>
 <div class="card nf-app"><img src="../../assets/icons/nettoloen.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div class="nf-app-text"><b>Nettoløn for iPhone</b><br><span class="muted">Share tax, share savings account (ASK), salary negotiation and your pay in all 98 municipalities.</span></div><a class="nf-app-btn" id="store" href="../../apps/nettoloen/">See the app</a></div>
+<h2 id="january">Why your pay changes in January 2027</h2>
+<div class="card" id="jan"></div>
+<p class="muted">The figures follow the salary and municipality you chose above. Two things can change them:</p>
+<details class="card"><summary><b>Do you travel far to work?</b></summary><p class="muted">Then you may be paid less. The commuting deduction (kørselsfradrag) falls from DKK 3.17 to DKK 2.44 per km (25–120 km a day). At 60 km a day for 216 days, the deduction is DKK 5,676 smaller. That costs about DKK 120 a month. Other rates apply in outlying municipalities and on low incomes. <a href="https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag" rel="noopener">See the rates on skat.dk (in Danish)</a></p></details>
+<details class="card"><summary><b>Is your 2027 preliminary income assessment right?</b></summary><p class="muted">Your tax in January follows your preliminary income assessment (forskudsopgørelse) for 2027. It doesn't update itself when your pay or deductions change. If the figures are wrong, your take-home pay will be too. When you correct it, the Danish Tax Agency automatically sends a new tax card to your employer. <a href="https://skat.dk/borger/forskudsopgoerelse/forskudsopgoerelsen" rel="noopener">Read more on skat.dk (in Danish)</a></p></details>
 <p class="muted"><small>See also: <a href="municipalities/">salary after tax in all 98 municipalities</a> · <a href="40000-dkk-after-tax/">DKK 40,000 after tax</a></small></p>
 <h2>How it is calculated</h2>
 <p class="muted">Labour market contribution (AM-bidrag, 8 %) on pay after your own pension and ATP. The employment and job deductions are subtracted before municipal and church tax. Bottom tax on personal income above the personal allowance. Middle, top and top-top tax above each year's thresholds – middle tax is reduced by the tax ceiling (44.57 %) in high-tax municipalities. Rates: Danish Ministry of Taxation and Statistics Denmark (PSKAT). <span id="note"></span></p>
@@ -63,6 +68,9 @@ x.kom=Math.max(0,T-r.personfradrag)*kom/100;x.kirke=i.church?Math.max(0,T-r.pers
 const mr=Math.max(0,Math.min(r.mellemskat,r.skatteloft-kom-r.bundskat));x.mellem=Math.max(0,P-r.mellemskatGraense)*mr/100;
 x.top=Math.max(0,P-r.topskatGraense)*r.topskat/100;x.toptop=Math.max(0,P-r.toptopskatGraense)*r.toptopskat/100;
 x.tax=x.am+x.kom+x.kirke+x.bund+x.mellem+x.top+x.toptop;x.net=G-x.pension-x.atp-x.tax;return x}
+function january(i,k,G){const ys=Object.keys(R.years).sort(),b=ys.pop(),a=ys.pop(),A=calc(G,i,R.years[a],k,a).net/12,B=calc(G,i,R.years[b],k,b).net/12;
+const M=calc(G,i,R.years[b],{...k,['kommune'+b]:k['kommune'+a],['kirke'+b]:k['kirke'+a]},b).net/12,s=v=>(Math.round(v)>0?'+':Math.round(v)<0?'−':'')+kr(Math.abs(v)),row=(t,v)=>`<div class="row"><span>${t}</span><b>${v}</b></div>`;
+$('jan').innerHTML=`<b>Same salary before tax, per month</b>`+row('Paid out in '+a,kr(A))+row('Paid out in '+b,kr(B))+row('Difference',s(Math.round(B)-Math.round(A)))+`<p class="muted" style="margin:8px 0 0"><small>Higher deductions and thresholds: ${s(M-A)}. ${Math.round(B-M)?`New tax rate in ${k.name}: ${s(B-M)}.`:`The tax rate in ${k.name} makes no difference.`}</small></p>`}
 function update(){const y=$('year').value,r=R.years[y],k=K.find(k=>k.name===$('kommune').value),m=$('period').value==='m',per=m?12:1;
 const i={pension:+$('pension').value||0,atp:$('atp').checked,church:$('church').checked,union:+$('union').value||0,other:+$('other').value||0};
 const G=(+$('gross').value||0)*per,x=calc(G,i,r,k,y),n=calc(G+100,i,r,k,y);
@@ -71,6 +79,7 @@ $('eff').textContent='Tax '+pct(G?x.tax/G*100:0);$('marg').textContent='Next DKK
 const rows=[['Paid out',x.net,'#11896f'],['Municipal tax',x.kom,'#f39c12'],['Labour market contribution',x.am,'#e74c3c'],['Bottom tax',x.bund,'#e84393'],['Middle tax',x.mellem,'#8e44ad'],['Top tax',x.top,'#5352ed'],['Top-top tax',x.toptop,'#3742fa'],['Church tax',x.kirke,'#a0522d'],['Pension',x.pension,'#16a085'],['ATP',x.atp,'#7f8c8d']];
 $('breakdown').innerHTML='<b>Where the money goes</b>'+rows.filter(r=>r[1]>0).map(r=>`<div class="row"><span>${r[0]}</span><b>${kr(r[1]/per)}</b></div><div class="bar" style="width:${Math.max(1,r[1]/Math.max(G,1)*100)}%;background:${r[2]}"></div>`).join('');
 $('note').textContent=r.final?'':`The ${y} rules can still change with the Finance Act.`;
+january(i,k,G);
 try{localStorage.setItem('nl',JSON.stringify({g:$('gross').value,k:$('kommune').value,c:i.church,p:i.pension}))}catch(e){}}
 Promise.all([fetch('../../nettoloen/rates.json').then(r=>r.json()),fetch('../../nettoloen/kommuner.json').then(r=>r.json())]).then(([r,k])=>{R=r;K=k;
 const ys=Object.keys(r.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
