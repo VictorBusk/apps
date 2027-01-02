@@ -304,11 +304,20 @@ GUIDE_TEXT = {
 <li><b>Far/medmor:</b> senest 4 uger før termin – om orlov i de første 10 uger.</li>
 <li><b>Begge:</b> senest 6 uger efter fødslen – om hvordan resten af orloven holdes.</li></ul>
 <p>Barselsdagpenge søges på borger.dk (Min barsel) senest 8 uger efter, at lønnen stopper.</p>
+<h2>Børne- og ungeydelse i 2027</h2>
+<p>Når barnet er født, får I også børneydelse ("børnepenge"). Bor I sammen og har fælles forældremyndighed, får I som udgangspunkt halvdelen hver.</p>
+<table><tr><th>Barnets alder</th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>0-2 år, pr. kvartal</td><td class="n">5.370 kr.</td><td class="n">5.478 kr.</td></tr>
+<tr><td>3-6 år, pr. kvartal</td><td class="n">4.248 kr.</td><td class="n">4.332 kr.</td></tr>
+<tr><td>7-14 år, pr. kvartal</td><td class="n">3.342 kr.</td><td class="n">3.408 kr.</td></tr>
+<tr><td>15-17 år, pr. måned</td><td class="n">1.114 kr.</td><td class="n">1.136 kr.</td></tr></table>
+<p>Børneydelsen udbetales den <b>20. januar, 20. april, 20. juli og 20. oktober</b> – eller hverdagen før, hvis dagen er en weekend eller helligdag. Den sættes ned med 2 % af det, du selv tjener over 989.100 kr. i 2027.</p>
 <h2>Soloforælder?</h2>
 <p>Soloforældre kan søge <b>22 ekstra uger</b>, inden barnet fylder 1 år.</p>""",
     faq=[("Hvor mange ugers barsel får man i 2027?", "Hver forælder har 24 uger efter fødslen, og mor har desuden 4 uger før termin."),
          ("Hvor meget er barselsdagpenge i 2027?", "Højst 5.195 kr. om ugen før skat ved 37 timer om ugen og en månedsløn over ca. 22.512 kr."),
          ("Kan far overdrage barsel til mor?", "Ja, op til 13 uger. 11 uger er øremærket og kan ikke overdrages."),
+         ("Hvornår udbetales børnepenge i 2027?", "Børneydelse udbetales 20. januar, 20. april, 20. juli og 20. oktober. Ungeydelse for 15-17-årige udbetales den 20. i hver måned."),
          ("Hvad sker der med øremærkede uger, man ikke holder?", "De går tabt. De 9 øremærkede uger skal holdes, inden barnet fylder 1 år.")]),
   "en": dict(title="Parental leave in Denmark 2027: how the rules work",
     desc="Danish parental leave (barsel) 2027 explained: 24 weeks for each parent, 11 earmarked weeks, parental benefit of up to DKK 5,195 a week and all the deadlines.",
@@ -336,6 +345,14 @@ GUIDE_TEXT = {
 <li><b>Father/co-mother:</b> at least 4 weeks before the due date – about leave in the first 10 weeks.</li>
 <li><b>Both:</b> within 6 weeks of the birth – about how the rest of the leave will be taken.</li></ul>
 <p>Parental benefit is applied for on borger.dk (Min barsel) no later than 8 weeks after your pay stops.</p>
+<h2>Child benefit in 2027</h2>
+<p>Once the child is born, you also get child benefit (børneydelse, or "børnepenge"). If you live together and share custody, each parent normally gets half.</p>
+<table><tr><th>Child's age</th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>0–2 years, per quarter</td><td class="n">DKK 5,370</td><td class="n">DKK 5,478</td></tr>
+<tr><td>3–6 years, per quarter</td><td class="n">DKK 4,248</td><td class="n">DKK 4,332</td></tr>
+<tr><td>7–14 years, per quarter</td><td class="n">DKK 3,342</td><td class="n">DKK 3,408</td></tr>
+<tr><td>15–17 years, per month</td><td class="n">DKK 1,114</td><td class="n">DKK 1,136</td></tr></table>
+<p>It's paid on <b>20 January, 20 April, 20 July and 20 October</b> – or the weekday before if that's a weekend or public holiday. It's reduced by 2 % of what you yourself earn above DKK 989,100 in 2027.</p>
 <h2>Single parent?</h2>
 <p>Single parents can apply for <b>22 extra weeks</b> before the child turns 1.</p>""",
     faq=[("How much parental leave do you get in Denmark in 2027?", "Each parent has 24 weeks after the birth, and the mother also has 4 weeks before the due date."),
@@ -363,7 +380,16 @@ GUIDE_TEXT = {
 <tr><td>Topskat (7,5 %) over</td><td class="n">777.900 kr.</td><td class="n">800.500 kr.</td></tr>
 <tr><td>Toptopskat (5 %) over</td><td class="n">2.592.700 kr.</td><td class="n">2.668.200 kr.</td></tr>
 <tr><td>Beskæftigelsesfradrag, maks.</td><td class="n">63.300 kr.</td><td class="n">65.200 kr.</td></tr></table>
-<p>Grænserne gælder den personlige indkomst efter AM-bidrag pr. år. 2027-satserne kan stadig ændres med finansloven.</p>
+<p>Grænserne gælder den personlige indkomst efter AM-bidrag pr. år. 2027-satserne kan stadig blive ændret ved ny lov.</p>
+<h2>Pension og fradrag: grænserne for 2027</h2>
+<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Ratepension, højst pr. år</td><td class="n">68.700 kr.</td><td class="n">70.700 kr.</td></tr>
+<tr><td>Aldersopsparing, højst pr. år</td><td class="n">9.900 kr.</td><td class="n">10.200 kr.</td></tr>
+<tr><td>Aldersopsparing de sidste 7 år før folkepension</td><td class="n">64.200 kr.</td><td class="n">66.000 kr.</td></tr>
+<tr><td>Jobfradrag, maks.</td><td class="n">3.100 kr.</td><td class="n">3.200 kr.</td></tr>
+<tr><td>Ekstra beskæftigelsesfradrag til enlige forsørgere, maks.</td><td class="n">50.600 kr.</td><td class="n">52.000 kr.</td></tr>
+<tr><td>Fagforening, maks.</td><td class="n">7.000 kr.</td><td class="n">7.000 kr.</td></tr>
+<tr><td>Servicefradrag (BoligJob), maks.</td><td class="n">18.300 kr.</td><td class="n">18.800 kr.</td></tr></table>
 <h2>Hvad er mellemskat?</h2>
 <p>Mellemskat er en ny skat fra 2026 på <b>7,5 %</b> af indkomsten over <b>659.900 kr.</b> i 2027. Topskatten på yderligere 7,5 % gælder over <b>800.500 kr.</b> I kommuner med høj skat nedsættes mellemskatten af skatteloftet på 44,57 %.</p>
 <h2>Eksempel</h2>
@@ -374,6 +400,7 @@ GUIDE_TEXT = {
     faq=[("Hvad er personfradraget i 2027?", "55.700 kr. (54.100 kr. i 2026)."),
          ("Hvornår betaler man mellemskat i 2027?", "Af indkomst efter AM-bidrag over 659.900 kr. om året. Satsen er 7,5 %."),
          ("Hvornår betaler man topskat i 2027?", "Af indkomst over 800.500 kr. om året – 7,5 % oveni mellemskatten."),
+         ("Hvad er maks. for ratepension i 2027?", "70.700 kr. om året (68.700 kr. i 2026)."),
          ("Hvor meget er AM-bidraget?", "8 % af lønnen, trukket før alle andre skatter.")]),
   "en": dict(title="Salary after tax in Denmark 2027: how it's calculated",
     desc="Danish salary after tax 2027: labour market contribution, a personal allowance of DKK 55,700, bottom tax, middle tax and top tax – explained with an example.",
@@ -394,7 +421,16 @@ GUIDE_TEXT = {
 <tr><td>Top tax (7.5 %) above</td><td class="n">DKK 777,900</td><td class="n">DKK 800,500</td></tr>
 <tr><td>Top-top tax (5 %) above</td><td class="n">DKK 2,592,700</td><td class="n">DKK 2,668,200</td></tr>
 <tr><td>Employment deduction, max.</td><td class="n">DKK 63,300</td><td class="n">DKK 65,200</td></tr></table>
-<p>The thresholds apply to personal income after the labour market contribution per year. The 2027 rates can still change with the Finance Act.</p>
+<p>The thresholds apply to personal income after the labour market contribution per year. The 2027 rates can still be changed by new legislation.</p>
+<h2>Pension and deductions: the 2027 limits</h2>
+<table><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Instalment pension (ratepension), max. per year</td><td class="n">DKK 68,700</td><td class="n">DKK 70,700</td></tr>
+<tr><td>Old-age savings (aldersopsparing), max. per year</td><td class="n">DKK 9,900</td><td class="n">DKK 10,200</td></tr>
+<tr><td>Old-age savings in the last 7 years before state pension</td><td class="n">DKK 64,200</td><td class="n">DKK 66,000</td></tr>
+<tr><td>Job deduction, max.</td><td class="n">DKK 3,100</td><td class="n">DKK 3,200</td></tr>
+<tr><td>Extra employment deduction for single parents, max.</td><td class="n">DKK 50,600</td><td class="n">DKK 52,000</td></tr>
+<tr><td>Union fees, max.</td><td class="n">DKK 7,000</td><td class="n">DKK 7,000</td></tr>
+<tr><td>Home services (BoligJob), max.</td><td class="n">DKK 18,300</td><td class="n">DKK 18,800</td></tr></table>
 <h2>What is the middle tax?</h2>
 <p>Middle tax (mellemskat) is a new tax from 2026 of <b>7.5 %</b> on income above <b>DKK 659,900</b> in 2027. Top tax of a further 7.5 % applies above <b>DKK 800,500</b>. In high-tax municipalities the middle tax is reduced by the tax ceiling of 44.57 %.</p>
 <h2>Example</h2>
@@ -405,10 +441,11 @@ GUIDE_TEXT = {
     faq=[("What is the personal allowance in Denmark in 2027?", "DKK 55,700 (DKK 54,100 in 2026)."),
          ("When do you pay middle tax in 2027?", "On income after the labour market contribution above DKK 659,900 a year. The rate is 7.5 %."),
          ("When do you pay top tax in 2027?", "On income above DKK 800,500 a year – 7.5 % on top of the middle tax."),
+         ("What is the maximum for a Danish ratepension in 2027?", "DKK 70,700 a year (DKK 68,700 in 2026)."),
          ("How much is the labour market contribution?", "8 % of your pay, deducted before all other taxes.")]),
 },
 "su": {
-  "da": dict(title="SU-fribeløb 2027 forklaret",
+  "da": dict(title="Fribeløb SU 2027: så meget må du tjene",
     desc="SU-fribeløb 2027: 21.351 kr. om måneden med SU, 24.282 kr. ved fravalg – og hvad der sker, hvis du tjener for meget.",
     lead="Hvor meget må du tjene ved siden af SU i 2027? Her er fribeløbene, hvordan de regnes, og hvad du kan gøre, hvis du er ved at tjene for meget.",
     callout=("Beregn dit fribeløb", "Se hvor meget du stadig må tjene i 2026 og 2027 – gratis og uden login.", "Beregn fribeløb"),
@@ -419,21 +456,34 @@ GUIDE_TEXT = {
 <tr><td>Måned hvor SU er fravalgt</td><td class="n">23.598 kr.</td><td class="n">24.282 kr.</td></tr>
 <tr><td>Måned uden ret til SU</td><td class="n">45.420 kr.</td><td class="n">46.737 kr.</td></tr>
 <tr><td>Tillæg pr. barn under 18 (pr. år)</td><td class="n">34.129 kr.</td><td class="n">35.119 kr.</td></tr></table>
-<p>Med SU alle 12 måneder i 2027 er dit årsfribeløb altså <b>256.212 kr.</b> efter AM-bidrag.</p>
+<p>Tallene gælder videregående uddannelser. På en ungdomsuddannelse er fribeløbet i måneder med SU <b>16.926 kr.</b> i 2027.</p>
+<h2>Hvad svarer det til i løn?</h2>
+<p>21.351 kr. efter AM-bidrag svarer til en løn på ca. <b>23.200 kr. om måneden</b> før AM-bidrag og skat. Med SU alle 12 måneder i 2027 er dit årsfribeløb <b>256.212 kr.</b> – ca. 278.500 kr. i løn. Det er hele årets indkomst, der tæller, så en god sommer kan udlignes af stille måneder.</p>
+<h2>Hvad tæller med?</h2>
+<ul><li><b>Tæller med:</b> løn, feriepenge, dagpenge, honorarer, legater og renter.</li>
+<li><b>Tæller ikke med:</b> selve din SU, SU-lån, ATP og din kærestes eller ægtefælles indkomst.</li></ul>
+<p>Almindelige skattefradrag, fx for befordring, sænker ikke den indkomst, SU regner med.</p>
 <h2>Hvad sker der, hvis du tjener for meget?</h2>
-<p>Du skal betale SU tilbage <b>krone for krone</b> for det, du har tjent over fribeløbet – dog højst den SU, du har fået i året – plus et <b>tillæg på 7 %</b>. SU regner det ud efter året ud fra dine skatteoplysninger.</p>
+<p>Du skal betale SU tilbage <b>krone for krone</b> for det, du har tjent over fribeløbet – dog højst den SU og det SU-lån, du har fået i året. Skal du betale mere end én måneds SU for udeboende plus én måneds SU-lån tilbage (<b>11.500 kr.</b> i 2027), kommer der et <b>tillæg på 7 %</b> oveni.</p>
+<table><tr><th>Du tjener for meget</th><th class="n">Du betaler tilbage</th></tr>
+<tr><td>5.000 kr.</td><td class="n">5.000 kr.</td></tr>
+<tr><td>10.000 kr.</td><td class="n">10.000 kr.</td></tr>
+<tr><td>20.000 kr.</td><td class="n">21.400 kr.</td></tr></table>
+<p>SU regner det ud fra dine skatteoplysninger. Du får normalt besked mellem april og august året efter.</p>
 {callout}
 <h2>Fravælg SU og tjen mere</h2>
-<p>Fravælger du SU i en måned i minSU, regnes måneden med det højere fribeløb (24.282 kr. i 2027), og du gemmer månedens klip til senere. Det kan betale sig i måneder med sommerjob eller meget arbejde. Fravalget skal ske i tide – tjek fristerne på su.dk.</p>
+<p>Fravælger du SU i en måned i minSU, regnes måneden med det højere fribeløb (24.282 kr. i 2027), og du gemmer månedens klip til senere. Det kan betale sig i måneder med sommerjob eller meget arbejde. </p>
+<p><b>Fristen er den 15. i måneden før.</b> Vil du fravælge SU for juli, skal du altså gøre det senest den 15. juni. Du kan aldrig fravælge SU bagud i tid, heller ikke hvis du opdager, at du har tjent for meget. Et fravalg stopper også SU-lånet den måned.</p>
 <h2>Gode råd</h2>
 <ul><li>Hold øje med din indkomst hen over året – ikke kun måned for måned.</li>
 <li>Har du børn, hæves fribeløbet med 35.119 kr. pr. barn i 2027.</li>
 <li>Er du i tvivl, så tjek din indkomst og dine muligheder på su.dk og i minSU.</li></ul>""",
     faq=[("Hvor meget må man tjene på SU i 2027?", "21.351 kr. om måneden efter AM-bidrag med SU – 256.212 kr. for et helt år med SU."),
          ("Er fribeløbet før eller efter skat?", "Det regnes af indkomsten efter AM-bidrag, men før skat."),
-         ("Hvad koster det at tjene for meget?", "Du betaler SU tilbage krone for krone for beløbet over fribeløbet, højst den SU du har fået, plus 7 % i tillæg."),
-         ("Kan man fravælge SU for at tjene mere?", "Ja. En måned med fravalgt SU har et fribeløb på 24.282 kr. i 2027, og du gemmer klippet.")]),
-  "en": dict(title="SU income limit 2027 explained",
+         ("Hvad koster det at tjene for meget?", "Du betaler SU tilbage krone for krone for beløbet over fribeløbet, højst den SU og det SU-lån du har fået. Er det over 11.500 kr. i 2027, kommer der 7 % i tillæg."),
+         ("Kan man fravælge SU for at tjene mere?", "Ja. En måned med fravalgt SU har et fribeløb på 24.282 kr. i 2027, og du gemmer klippet. Fristen er den 15. i måneden før."),
+         ("Tæller feriepenge med i fribeløbet?", "Ja. Feriepenge, der beskattes i året, tæller med ligesom løn.")]),
+  "en": dict(title="SU income limit 2027: how much can you earn?",
     desc="The SU income limit (fribeløb) 2027: DKK 21,351 a month with SU, DKK 24,282 when opted out – and what happens if you earn too much.",
     lead="How much can you earn next to the Danish student grant (SU) in 2027? Here are the income limits, how they're counted, and what you can do if you're about to earn too much.",
     callout=("Calculate your income limit", "See how much more you can earn in 2026 and 2027 – free and without login.", "Calculate"),
@@ -444,20 +494,33 @@ GUIDE_TEXT = {
 <tr><td>Month with SU opted out</td><td class="n">DKK 23,598</td><td class="n">DKK 24,282</td></tr>
 <tr><td>Month without SU entitlement</td><td class="n">DKK 45,420</td><td class="n">DKK 46,737</td></tr>
 <tr><td>Extra per child under 18 (per year)</td><td class="n">DKK 34,129</td><td class="n">DKK 35,119</td></tr></table>
-<p>With SU all 12 months in 2027, your yearly limit is therefore <b>DKK 256,212</b> after the labour market contribution.</p>
+<p>The figures are for higher education. In upper secondary and vocational education the limit in months with SU is <b>DKK 16,926</b> in 2027.</p>
+<h2>What is that in salary?</h2>
+<p>DKK 21,351 after the labour market contribution equals a salary of about <b>DKK 23,200 a month</b> before contribution and tax. With SU all 12 months in 2027, your yearly limit is <b>DKK 256,212</b> – about DKK 278,500 in salary. The whole year's income counts, so a good summer can be evened out by quiet months.</p>
+<h2>What counts?</h2>
+<ul><li><b>Counts:</b> salary, holiday pay, unemployment benefit, fees, grants and interest.</li>
+<li><b>Doesn't count:</b> your SU itself, SU loans, ATP and your partner's income.</li></ul>
+<p>Ordinary tax deductions, such as commuting, don't lower the income SU looks at.</p>
 <h2>What happens if you earn too much?</h2>
-<p>You pay SU back <b>krone for krone</b> for what you earned above the limit – at most the SU you received that year – plus a <b>7 % surcharge</b>. SU works this out after the year from your tax information.</p>
+<p>You pay SU back <b>krone for krone</b> for what you earned above the limit – at most the SU and SU loans you received that year. If you owe more than one month's SU for living away from home plus one month's SU loan (<b>DKK 11,500</b> in 2027), a <b>7 % surcharge</b> is added.</p>
+<table><tr><th>You earn too much</th><th class="n">You pay back</th></tr>
+<tr><td>DKK 5,000</td><td class="n">DKK 5,000</td></tr>
+<tr><td>DKK 10,000</td><td class="n">DKK 10,000</td></tr>
+<tr><td>DKK 20,000</td><td class="n">DKK 21,400</td></tr></table>
+<p>SU works it out from your tax information. You normally hear between April and August the year after.</p>
 {callout}
 <h2>Opt out of SU and earn more</h2>
-<p>If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later. That can pay off in months with a summer job or a lot of work. Opt out in time – check the deadlines on su.dk.</p>
+<p>If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later. That can pay off in months with a summer job or a lot of work. </p>
+<p><b>The deadline is the 15th of the month before.</b> To opt out for July, do it by 15 June. You can never opt out backwards in time, even if you find out you earned too much. Opting out also stops your SU loan that month.</p>
 <h2>Good advice</h2>
 <ul><li>Keep an eye on your income across the year – not just month by month.</li>
 <li>If you have children, the limit rises by DKK 35,119 per child in 2027.</li>
 <li>If in doubt, check your income and options on su.dk and in minSU.</li></ul>""",
     faq=[("How much can you earn on SU in 2027?", "DKK 21,351 a month after the labour market contribution with SU – DKK 256,212 for a full year with SU."),
          ("Is the income limit before or after tax?", "It's counted on income after the labour market contribution, but before tax."),
-         ("What does it cost to earn too much?", "You pay SU back krone for krone for the amount above the limit, at most the SU you received, plus a 7 % surcharge."),
-         ("Can you opt out of SU to earn more?", "Yes. A month with SU opted out has a limit of DKK 24,282 in 2027, and you save the month's grant.")]),
+         ("What does it cost to earn too much?", "You pay SU back krone for krone for the amount above the limit, at most the SU and SU loans you received. If that is more than DKK 11,500 in 2027, a 7 % surcharge is added."),
+         ("Can you opt out of SU to earn more?", "Yes. A month with SU opted out has a limit of DKK 24,282 in 2027, and you save the month's grant. The deadline is the 15th of the month before."),
+         ("Does holiday pay count towards the SU income limit?", "Yes. Holiday pay taxed during the year counts just like salary.")]),
 },
 "ferie": {
   "da": dict(title="Feriepenge og ferietillæg 2027: regler og eksempler",
@@ -651,7 +714,7 @@ GUIDE_META.update({
 })
 GUIDE_TEXT.update({
 "su_rates": {
-  "da": dict(title="SU-satser 2027: så meget får du om måneden",
+  "da": dict(title="SU 2027: satser for ude- og hjemmeboende",
     desc="SU-satser 2027: udeboende 7.608 kr. om måneden før skat, hjemmeboende fra 1.182 kr. – og fribeløbet ved siden af.",
     lead="Hvor meget får du i SU i 2027? Her er satserne for videregående uddannelser – og hvor meget du må tjene ved siden af.",
     callout=("Beregn dit fribeløb", "Se hvor meget du må tjene ved siden af SU i 2026 og 2027.", "Beregn fribeløb"),
@@ -661,6 +724,18 @@ GUIDE_TEXT.update({
 <tr><td>Hjemmeboende, grundbeløb</td><td class="n">1.154 kr.</td><td class="n">1.182 kr.</td></tr>
 <tr><td>Hjemmeboende, højst (afhænger af forældrenes indkomst)</td><td class="n">3.202 kr.</td><td class="n">3.280 kr.</td></tr></table>
 <p>Beløbene er før skat. SU er skattepligtig indkomst, men du betaler ikke AM-bidrag af den. Bor du hjemme, afhænger beløbet over grundbeløbet af dine forældres indkomst.</p>
+<h2>Hvor meget er SU efter skat?</h2>
+<p>Har du kun SU som udeboende, får du ca. <b>6.500 kr. udbetalt om måneden</b> i 2027 med en gennemsnitlig kommuneskat og uden kirkeskat. Dit personfradrag på 55.700 kr. dækker en stor del. Har du job ved siden af, bruger lønnen typisk en del af fradraget, og så bliver der trukket mere i skat af din SU. Som hjemmeboende uden anden indkomst betaler du ingen skat af SU'en.</p>
+<h2>Ungdomsuddannelse, tillæg og lån i 2027</h2>
+<table><tr><th>Pr. måned før skat</th><th class="n">2027</th></tr>
+<tr><td>Ungdomsuddannelse, udeboende fra 20 år</td><td class="n">7.608 kr.</td></tr>
+<tr><td>Ungdomsuddannelse, udeboende 18-19 år med godkendelse, grundsats</td><td class="n">4.881 kr.</td></tr>
+<tr><td>Forsørgertillæg, enlig</td><td class="n">7.608 kr.</td></tr>
+<tr><td>Forsørgertillæg, hvis du bor med en, der også får SU</td><td class="n">3.039 kr.</td></tr>
+<tr><td>Handicaptillæg, videregående uddannelse</td><td class="n">10.821 kr.</td></tr>
+<tr><td>SU-lån, højst</td><td class="n">3.892 kr.</td></tr>
+<tr><td>Ekstra SU-lån til forsørgere, højst</td><td class="n">1.947 kr.</td></tr>
+<tr><td>Slutlån, højst</td><td class="n">10.041 kr.</td></tr></table>
 {callout}
 <h2>Hvor meget må du tjene ved siden af?</h2>
 <p>Med SU alle 12 måneder i 2027 er fribeløbet <b>21.351 kr. om måneden</b> efter AM-bidrag – 256.212 kr. for hele året. Tjener du mere, betaler du SU tilbage. Se <a href="../su-fribeloeb-2027/">guiden til SU-fribeløb 2027</a>.</p>
@@ -668,8 +743,10 @@ GUIDE_TEXT.update({
 <ul><li>Satserne reguleres hvert år og står på su.dk.</li><li>Har du børn, kan du søge forsørgertillæg – og fribeløbet hæves med 35.119 kr. pr. barn i 2027.</li></ul>""",
     faq=[("Hvor meget er SU for udeboende i 2027?", "7.608 kr. om måneden før skat."),
          ("Hvor meget er SU for hjemmeboende i 2027?", "Grundbeløbet er 1.182 kr. om måneden og højst 3.280 kr., afhængigt af forældrenes indkomst."),
+         ("Hvor meget er SU efter skat i 2027?", "Ca. 6.500 kr. om måneden for udeboende, hvis SU er din eneste indkomst."),
+         ("Hvor meget kan man låne i SU-lån i 2027?", "Højst 3.892 kr. om måneden."),
          ("Betaler man skat af SU?", "Ja, SU er skattepligtig, men der betales ikke AM-bidrag.")]),
-  "en": dict(title="SU rates 2027: what Danish students get each month",
+  "en": dict(title="SU 2027: rates for Danish students, before and after tax",
     desc="Danish SU rates 2027: DKK 7,608 a month before tax living away from home, from DKK 1,182 living at home – and the income limit next to it.",
     lead="How much SU (the Danish student grant) do you get in 2027? Here are the rates for higher education – and how much you can earn on the side.",
     callout=("Calculate your income limit", "See how much you can earn next to SU in 2026 and 2027.", "Calculate"),
@@ -679,6 +756,18 @@ GUIDE_TEXT.update({
 <tr><td>Living at home, basic amount</td><td class="n">DKK 1,154</td><td class="n">DKK 1,182</td></tr>
 <tr><td>Living at home, maximum (depends on parents' income)</td><td class="n">DKK 3,202</td><td class="n">DKK 3,280</td></tr></table>
 <p>The amounts are before tax. SU is taxable income, but no labour market contribution is deducted. If you live at home, the amount above the basic rate depends on your parents' income.</p>
+<h2>How much is SU after tax?</h2>
+<p>If SU is your only income and you live away from home, you get about <b>DKK 6,500 a month paid out</b> in 2027, with an average municipal tax and no church tax. Your personal allowance of DKK 55,700 covers a large part. With a job on the side, your salary usually uses some of the allowance, so more tax is taken from your SU. Living at home with no other income, you pay no tax on SU.</p>
+<h2>Upper secondary, supplements and loans in 2027</h2>
+<table><tr><th>Per month before tax</th><th class="n">2027</th></tr>
+<tr><td>Upper secondary, away from home from age 20</td><td class="n">DKK 7,608</td></tr>
+<tr><td>Upper secondary, away from home aged 18–19 with approval, basic rate</td><td class="n">DKK 4,881</td></tr>
+<tr><td>Parent supplement, single parent</td><td class="n">DKK 7,608</td></tr>
+<tr><td>Parent supplement, living with someone who also gets SU</td><td class="n">DKK 3,039</td></tr>
+<tr><td>Disability supplement, higher education</td><td class="n">DKK 10,821</td></tr>
+<tr><td>SU loan, at most</td><td class="n">DKK 3,892</td></tr>
+<tr><td>Extra SU loan for parents, at most</td><td class="n">DKK 1,947</td></tr>
+<tr><td>Final-year loan (slutlån), at most</td><td class="n">DKK 10,041</td></tr></table>
 {callout}
 <h2>How much can you earn on the side?</h2>
 <p>With SU all 12 months in 2027 the income limit is <b>DKK 21,351 a month</b> after the labour market contribution – DKK 256,212 for the year. Earn more and you pay SU back. See the <a href="../su-income-limit-2027/">guide to the SU income limit 2027</a>.</p>
@@ -686,6 +775,8 @@ GUIDE_TEXT.update({
 <ul><li>Rates are adjusted every year and published on su.dk.</li><li>Students with children can apply for a supplement – and the income limit rises by DKK 35,119 per child in 2027.</li></ul>""",
     faq=[("How much is SU living away from home in 2027?", "DKK 7,608 a month before tax."),
          ("How much is SU living at home in 2027?", "The basic amount is DKK 1,182 a month and at most DKK 3,280, depending on your parents' income."),
+         ("How much is SU after tax in 2027?", "About DKK 6,500 a month living away from home, if SU is your only income."),
+         ("How much can you borrow in SU loans in 2027?", "At most DKK 3,892 a month."),
          ("Is SU taxed?", "Yes, SU is taxable, but no labour market contribution is deducted.")]),
 },
 "toptax": {

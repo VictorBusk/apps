@@ -202,3 +202,4 @@ h1,h2,h3,.head p,.lead{text-wrap:balance}
 .facts th{color:var(--muted);font-weight:600;width:42%}.facts tr:first-child th,.facts tr:first-child td{border-top:0}
 .pl-langs{margin:26px 0 0;font-size:14px;color:var(--muted);line-height:1.9}.pl-langs span{font-weight:600;color:var(--text);margin-right:4px}.pl-langs a{color:var(--accent);text-decoration:none;white-space:nowrap}.pl-langs a:hover{text-decoration:underline}
 button.btn.ghost{color:var(--text);font-family:inherit;cursor:pointer}
+.article td.n,.article th.n{white-space:nowrap}

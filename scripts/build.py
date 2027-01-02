@@ -422,13 +422,14 @@ def callout(g, lang, r):
     else: icon = f'<span class="ic {m["grad"]}" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none">{ic(m["icon"])}</span>'
     return f'<div class="callout">{icon}<div><b>{c[0]}</b><p>{c[1]}</p></div><a class="btn primary" href="{r}{target}">{c[2]}</a></div>'
 
-GUIDE_UPDATED = {"ferie": "2026-12-25", "drive": "2026-12-26"}  # real content changes only; add the month to the byline when the first 2027 date comes
+GUIDE_UPDATED = {"ferie": "2026-12-25", "drive": "2026-12-26", "su": "2027-01-02", "su_rates": "2027-01-02", "loen": "2027-01-02", "barsel": "2027-01-02"}  # real content changes only
+MONTHS = {"da": "januar februar marts april maj juni juli august september oktober november december".split(), "en": "January February March April May June July August September October November December".split()}
 def guide_page(g, lang):
     x = GUIDE_TEXT[g][lang]; path = p_guide(g, lang); r = "../" * path.count("/"); t = T[lang]
     home = r + url(p_home(lang))
-    day = GUIDE_UPDATED.get(g, "2026-12-12"); d = int(day[-2:])
-    byline = f"Opdateret {d}. december 2026 · Kilder: de officielle danske myndigheder" if lang == "da" else f"Updated {d} December 2026 · Sources: the official Danish authorities"
-    if g == "drive": byline = (f"Opdateret {d}. december 2026 · Priser fra de officielle vignetbutikker, se links i tabellen" if lang == "da" else f"Updated {d} December 2026 · Prices from the official vignette shops, linked in the table")
+    day = GUIDE_UPDATED.get(g, "2026-12-12"); mon = MONTHS["da" if lang == "da" else "en"][int(day[5:7]) - 1]; d = f"{int(day[-2:])}{'.' if lang == 'da' else ''} {mon} {day[:4]}"
+    byline = f"Opdateret {d} · Kilder: de officielle danske myndigheder" if lang == "da" else f"Updated {d} · Sources: the official Danish authorities"
+    if g == "drive": byline = (f"Opdateret {d} · Priser fra de officielle vignetbutikker, se links i tabellen" if lang == "da" else f"Updated {d} · Prices from the official vignette shops, linked in the table")
     note = (f'Guiden er vejledende og ikke rådgivning. Myndighedernes egen afgørelse og beregning gælder altid. Fandt du en fejl? Skriv til <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.' if lang == "da" else
             f'This guide is for information, not advice. The authorities\' own decision and calculation always apply. Found a mistake? Email <a href="mailto:{COMPANY["email"]}">{COMPANY["email"]}</a>.')
     body = f"""<div class="wrap"><article class="article">

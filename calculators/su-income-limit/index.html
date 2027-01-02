@@ -9,7 +9,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SU income limit calculator","url":"https://nyfjord.com/calculators/su-income-limit/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much can you earn on SU in 2027?","acceptedAnswer":{"@type":"Answer","text":"With SU all 12 months, the income limit is DKK 21,351 per month after the labour market contribution in 2027 – DKK 256,212 for the whole year. It rises by DKK 35,119 per child under 18."}},
-{"@type":"Question","name":"What happens if you earn too much next to SU?","acceptedAnswer":{"@type":"Answer","text":"You pay SU back krone for krone for what you earned above the limit – at most the SU you received – plus a 7 % surcharge. SU works this out after the year from your tax information."}},
+{"@type":"Question","name":"What happens if you earn too much next to SU?","acceptedAnswer":{"@type":"Answer","text":"You pay SU back krone for krone for what you earned above the limit – at most the SU and SU loans you received. Above DKK 11,500 in 2027, a 7 % surcharge is added. SU works this out after the year from your tax information."}},
 {"@type":"Question","name":"Can I opt out of SU to earn more?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later."}},
 {"@type":"Question","name":"Is the income limit before or after tax?","acceptedAnswer":{"@type":"Answer","text":"It is counted on your income after the labour market contribution but before tax. The calculator converts your pay before tax for you."}}
 ]}</script>
@@ -37,14 +37,14 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <label>Children under 18 <input id="kids" type="number" min="0" max="8" value="0" style="max-width:80px"></label>
 <label>Other income this year <input id="other" type="number" value="0"></label>
 </div>
-<p class="muted"><small>The rest of the year counts as months with SU opted out. The limit is after the labour market contribution (8 %), so the calculator converts your pay. If your income is too high, you pay the difference back krone for krone (at most the SU you received) plus a 7 % surcharge – before any discount. SU's own calculation decides.</small></p>
+<p class="muted"><small>The rest of the year counts as months with SU opted out. The limit is after the labour market contribution (8 %), so the calculator converts your pay. If your income is too high, you pay the difference back krone for krone (at most the SU and SU loans you received; the calculator assumes no loan). Above DKK 11,500 in 2027, a 7 % surcharge is added. SU's own calculation decides.</small></p>
 <div class="card nf-app"><img src="../../assets/icons/fribeloeb.webp" alt="" width="64" height="64" style="border-radius:15px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)"><div class="nf-app-text"><b>Fribeløb for iPhone</b><br><span class="muted">Plan month by month around holidays and exams – and get a reminder before the opt-out deadline.</span></div><a class="nf-app-btn" href="../../apps/fribeloeb/">See the app</a></div>
 <h2>Rates</h2><p class="muted" id="rates"></p>
 <p class="muted"><small>Source: su.dk. A guide – not advice. · <a href="../../apps/fribeloeb/">About the app</a> · <a href="../../fribeloeb/privacy.html">Privacy</a></small></p>
 <div data-partner="fribeloeb.student" hidden></div>
 <h2>Questions and answers</h2>
 <details class="card"><summary><b>How much can you earn on SU in 2027?</b></summary><p class="muted">With SU all 12 months, the income limit is DKK 21,351 per month after the labour market contribution in 2027 – DKK 256,212 for the whole year. It rises by DKK 35,119 per child under 18.</p></details>
-<details class="card"><summary><b>What happens if you earn too much next to SU?</b></summary><p class="muted">You pay SU back krone for krone for what you earned above the limit – at most the SU you received – plus a 7 % surcharge. SU works this out after the year from your tax information.</p></details>
+<details class="card"><summary><b>What happens if you earn too much next to SU?</b></summary><p class="muted">You pay SU back krone for krone for what you earned above the limit – at most the SU and SU loans you received. Above DKK 11,500 in 2027, a 7 % surcharge is added. SU works this out after the year from your tax information.</p></details>
 <details class="card"><summary><b>Can I opt out of SU to earn more?</b></summary><p class="muted">Yes. If you opt out of SU for a month in minSU, that month counts with the higher limit (DKK 24,282 in 2027), and you save the month's grant for later.</p></details>
 <details class="card"><summary><b>Is the income limit before or after tax?</b></summary><p class="muted">It is counted on your income after the labour market contribution but before tax. The calculator converts your pay before tax for you.</p></details>
 <nav id="more-tools"></nav>
@@ -52,7 +52,7 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <script>
 const kr=v=>'DKK '+Math.round(v).toLocaleString('en-GB');const $=id=>document.getElementById(id);let S;
 function calc(y,su,pay,months,kids,other){const r=S.years[y];const fb=months*r.laveste+(12-months)*r.mellemste+kids*r.perBarn;
-const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende)rep*=1.07}
+const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende+(r.laanMaaned||0))rep*=1.07}
 return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep}}
 function update(){const y=$('year').value,m=Math.max(0,Math.min(12,+$('months').value||0));
 const x=calc(y,+$('su').value||0,+$('pay').value||0,m,+$('kids').value||0,+$('other').value||0);const over=x.room<0;
