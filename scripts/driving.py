@@ -44,7 +44,8 @@ def facts(c, lang):
     return f, extra, (r.get("url"), r.get("zoneURL"))
 
 # Official shops, read 26 Dec 2026: ASFINAG, edalnice.gov.cz, eznamka.sk, evinjeta.dars.si, ch.ch. Hungary: Budapest Business Journal on the operator's
-# announcement of 4 Nov 2026. Romania and Bulgaria couldn't be read at the source, so they have no price.
+# announcement of 4 Nov 2026. Bulgaria: official list at bgtoll.bg (from 1 Aug 2026), read 2 Jan 2027.
+# SI, SK and CZ checked again 2 Jan 2027: unchanged. Romania shows no prices as text at the source, so it has none here.
 PRICES = [("AT", "9.80 €", "13.00 €", "32.60 €*", "108.90 €", "shop.asfinag.at", "https://shop.asfinag.at/en/"),
           ("CH", "–", "–", "–", "40 CHF", "e-vignette.ch", "https://via.admin.ch/shop/dashboard"),
           ("CZ", "230 CZK", "300 CZK", "480 CZK", "2,570 CZK", "edalnice.gov.cz", "https://edalnice.gov.cz/en"),
@@ -52,7 +53,7 @@ PRICES = [("AT", "9.80 €", "13.00 €", "32.60 €*", "108.90 €", "shop.asfi
           ("SK", "8.10 €", "10.80 €", "17.10 €", "90.00 €", "eznamka.sk", "https://eznamka.sk/en"),
           ("SI", "–", "16.00 €*", "32.00 €", "117.50 €", "evinjeta.dars.si", "https://evinjeta.dars.si/en"),
           ("RO", "", "", "", "", "erovinieta.ro", "https://www.erovinieta.ro/"),
-          ("BG", "", "", "", "", "bgtoll.bg", "https://web.bgtoll.bg/")]
+          ("BG", "5.30 €", "10.00 €*", "19.90 €", "64.50 €", "bgtoll.bg", "https://web.bgtoll.bg/")]
 
 def price_table(lang):
     da = lang == "da"
@@ -105,7 +106,7 @@ def text():
       callout=("Planlæg hele turen i TripPilot", "Rute, overnatninger, fælles udgifter og pakkeliste samlet på din iPhone. To rejser er gratis.", "Se TripPilot"),
       body=CSS + tool("da") + """<h2>Hvad koster en vignet i 2027?</h2>
 <p>Priser for en almindelig personbil. Køb altid i den officielle butik – mange andre sider lægger et gebyr oveni.</p>""" + price_table("da") + """
-<p class="note" style="margin-top:0;border:0;padding-top:0">* Østrig: 2 måneder i stedet for 1. Slovenien: 7 dage i stedet for 10; prisen er den nuværende, da der ikke er meldt en ny ud for 2027. Høje biler (fx mange autocampere) betaler mere i Slovenien. Ungarn: priserne er fra operatørens udmelding i november, som gengivet i pressen.</p>
+<p class="note" style="margin-top:0;border:0;padding-top:0">* Østrig: 2 måneder i stedet for 1. Slovenien og Bulgarien: 7 dage i stedet for 10. Slovenien, Slovakiet, Tjekkiet og Bulgarien er tjekket hos operatørerne 2. januar 2027. Høje biler (fx mange autocampere) betaler mere i Slovenien. Ungarn: priserne er fra operatørens udmelding i november, som gengivet i pressen. Ungarske årsvignetter købt fra 1. juli 2027 gælder i 365 dage.</p>
 <h2>Vignet til Østrig: det skal du vide</h2>
 <ul><li><b>Kun digital.</b> Klistermærket er afskaffet fra 2027. Vignetten følger nummerpladen.</li>
 <li><b>Vent ikke med de lange.</b> Køber du 2-måneders- eller årsvignetten på nettet som privat, gælder den først 18 dage efter købet. 1- og 10-dagesvignetten kan gælde med det samme.</li>
@@ -133,7 +134,7 @@ def text():
       callout=("Plan the whole trip in TripPilot", "Route, stays, shared costs and packing list together on your iPhone. Two trips are free.", "See TripPilot"),
       body=CSS + tool("en") + """<h2>What does a vignette cost in 2027?</h2>
 <p>Prices for an ordinary car. Always buy from the official shop – many other sites add a fee.</p>""" + price_table("en") + """
-<p class="note" style="margin-top:0;border:0;padding-top:0">* Austria: 2 months instead of 1. Slovenia: 7 days instead of 10; this is the current price, as no new one has been announced for 2027. Tall vehicles (many campervans) pay more in Slovenia. Hungary: prices from the operator's November announcement, as reported in the press.</p>
+<p class="note" style="margin-top:0;border:0;padding-top:0">* Austria: 2 months instead of 1. Slovenia and Bulgaria: 7 days instead of 10. Slovenia, Slovakia, Czechia and Bulgaria were checked with the operators on 2 January 2027. Tall vehicles (many campervans) pay more in Slovenia. Hungary: prices from the operator's November announcement, as reported in the press. Hungarian annual vignettes bought from 1 July 2027 are valid for 365 days.</p>
 <h2>Austrian vignette: what to know</h2>
 <ul><li><b>Digital only.</b> The sticker is gone from 2027. The vignette belongs to your number plate.</li>
 <li><b>Buy the long ones early.</b> Bought online as a private person, the 2-month and annual vignettes only start 18 days after purchase. The 1-day and 10-day ones can start right away.</li>

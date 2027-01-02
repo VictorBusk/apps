@@ -422,7 +422,7 @@ def callout(g, lang, r):
     else: icon = f'<span class="ic {m["grad"]}" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none">{ic(m["icon"])}</span>'
     return f'<div class="callout">{icon}<div><b>{c[0]}</b><p>{c[1]}</p></div><a class="btn primary" href="{r}{target}">{c[2]}</a></div>'
 
-GUIDE_UPDATED = {"ferie": "2026-12-25", "drive": "2026-12-26", "su": "2027-01-02", "su_rates": "2027-01-02", "loen": "2027-01-02", "barsel": "2027-01-02"}  # real content changes only
+GUIDE_UPDATED = {"ferie": "2026-12-25", "drive": "2027-01-02", "su": "2027-01-02", "su_rates": "2027-01-02", "loen": "2027-01-02", "barsel": "2027-01-02"}  # real content changes only
 MONTHS = {"da": "januar februar marts april maj juni juli august september oktober november december".split(), "en": "January February March April May June July August September October November December".split()}
 def guide_page(g, lang):
     x = GUIDE_TEXT[g][lang]; path = p_guide(g, lang); r = "../" * path.count("/"); t = T[lang]
