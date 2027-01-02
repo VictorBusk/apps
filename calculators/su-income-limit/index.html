@@ -29,6 +29,7 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <h1>How much can you earn on SU?</h1>
 <p class="lead">Free income limit (fribeløb) calculator for Danish higher education students – with su.dk's rates for 2026 and 2027.</p>
 <div class="big" id="box"><div id="lbl">You can still earn</div><div class="n" id="n">–</div><div id="sub">in pay before tax this year</div><div class="pills"><span id="fb"></span><span id="cnt"></span></div><div id="rep" style="font-weight:700;margin-top:6px"></div></div>
+<div class="card" id="adv" hidden></div>
 <div class="card">
 <label>Year <select id="year"></select></label>
 <label>Your SU per month <input id="su" type="number" inputmode="numeric"></label>
@@ -53,12 +54,16 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 const kr=v=>'DKK '+Math.round(v).toLocaleString('en-GB');const $=id=>document.getElementById(id);let S;
 function calc(y,su,pay,months,kids,other){const r=S.years[y];const fb=months*r.laveste+(12-months)*r.mellemste+kids*r.perBarn;
 const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende+(r.laanMaaned||0))rep*=1.07}
-return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep}}
+return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep,max:Math.max(0,(fb-other)/(1-r.amBidrag/100)/12)}}
+// Months that can still be opted out: by the 15th of the month before (su.dk).
+const openMonths=(y,now=new Date())=>[...Array(12).keys()].filter(m=>now<new Date(y,m-1,16)).length;
+function advice(x,y,su,months){const r=S.years[y],open=Math.min(months,openMonths(+y)),n=Math.ceil(-x.room/(r.mellemste-r.laveste)),li=(a,b)=>`<p style="margin:8px 0"><b>${a}</b><br><span class="muted">${b}</span></p>`;
+$('adv').innerHTML=`<b>What can you do?</b>`+(n<=open?li(`Opt out of SU in ${n} ${n===1?'month':'months'}`,`You stay within your limit. You get ${kr(n*su)} less SU this year, but keep the grants (klip) for later.`):open?li(`Opting out isn’t enough`,`Even if you opt out of every month you still can, your income is over. Lower pay, or income moved to next year, helps.`):li(`Too late to opt out`,`The deadline has passed for every month in ${y}.`))+li(`Or pay back about ${kr(x.rep)}`,`SU asks for it after the year. The klip are used.`)+`<small>You must opt out by the 15th of the month before – never backwards in time.</small>`}
 function update(){const y=$('year').value,m=Math.max(0,Math.min(12,+$('months').value||0));
 const x=calc(y,+$('su').value||0,+$('pay').value||0,m,+$('kids').value||0,+$('other').value||0);const over=x.room<0;
 $('box').className='big'+(over?' over':'');$('lbl').textContent=over?'Over your income limit by':'You can still earn';
 $('n').textContent=kr(Math.abs(x.roomPay));$('sub').textContent=over?'in pay before tax this year':'in pay before tax this year – without paying SU back';
-$('fb').textContent='Limit '+kr(x.fb);$('cnt').textContent='Counted '+kr(x.inc);$('rep').textContent=over?`You'll probably have to pay back about ${kr(x.rep)} of your SU (before any discount).`:'';
+$('fb').textContent='Limit '+kr(x.fb);$('cnt').textContent='Counted '+kr(x.inc);$('rep').textContent=over?`You'll probably have to pay back about ${kr(x.rep)} of your SU (before any discount).`:`Your limit: about ${kr(x.max)} a month`;$('adv').hidden=!over;if(over)advice(x,y,+$('su').value||0,m);
 const r=S.years[y];$('rates').textContent=`${y}: income limit per month with SU ${kr(r.laveste)}, with SU opted out ${kr(r.mellemste)}, without SU entitlement ${kr(r.hoejeste)}. SU living away from home ${kr(r.udeboende)} per month. Per child under 18: +${kr(r.perBarn)} a year.`}
 fetch('../../fribeloeb/su.json').then(r=>r.json()).then(s=>{S=s;const ys=Object.keys(s.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
 const now=new Date();const q=new URLSearchParams(location.search).get('aar')||new URLSearchParams(location.search).get('year');const want=q||String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];const cur=String(now.getFullYear());if(now.getMonth()===11&&ys.includes(cur)&&$('year').value!==cur){const b=document.createElement('button');b.type='button';b.className='nf-yearnote';b.textContent='The year is almost over – check if you earned too much in '+cur+' →';b.onclick=()=>{$('year').value=cur;$('su').value=S.years[cur].udeboende;$('year').dispatchEvent(new Event('input',{bubbles:true}));b.remove()};$('year').closest('.card').before(b)}

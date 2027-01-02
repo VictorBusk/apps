@@ -26,6 +26,7 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 <h1>Hvor meget må du tjene på SU?</h1>
 <p class="lead">Gratis fribeløbsberegner for videregående uddannelser – med su.dk's satser for 2026 og 2027.</p>
 <div class="big" id="box"><div id="lbl">Du kan stadig tjene</div><div class="n" id="n">–</div><div id="sub">i løn før skat i år</div><div class="pills"><span id="fb"></span><span id="cnt"></span></div><div id="rep" style="font-weight:700;margin-top:6px"></div></div>
+<div class="card" id="adv" hidden></div>
 <div class="card">
 <label>År <select id="year"></select></label>
 <label>Din SU pr. måned <input id="su" type="number" inputmode="numeric"></label>
@@ -50,12 +51,16 @@ input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid v
 const kr=v=>Math.round(v).toLocaleString('da-DK')+' kr.';const $=id=>document.getElementById(id);let S;
 function calc(y,su,pay,months,kids,other){const r=S.years[y];const fb=months*r.laveste+(12-months)*r.mellemste+kids*r.perBarn;
 const inc=pay*12*(1-r.amBidrag/100)+other;const room=fb-inc;let rep=0;if(room<0){rep=Math.min(-room,months*su);if(rep>r.udeboende+(r.laanMaaned||0))rep*=1.07}
-return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep}}
+return{fb,inc,room,roomPay:room/(1-r.amBidrag/100),rep,max:Math.max(0,(fb-other)/(1-r.amBidrag/100)/12)}}
+// Months that can still be opted out: by the 15th of the month before (su.dk).
+const openMonths=(y,now=new Date())=>[...Array(12).keys()].filter(m=>now<new Date(y,m-1,16)).length;
+function advice(x,y,su,months){const r=S.years[y],open=Math.min(months,openMonths(+y)),n=Math.ceil(-x.room/(r.mellemste-r.laveste)),li=(a,b)=>`<p style="margin:8px 0"><b>${a}</b><br><span class="muted">${b}</span></p>`;
+$('adv').innerHTML=`<b>Hvad kan du gøre?</b>`+(n<=open?li(`Fravælg SU i ${n} ${n===1?'måned':'måneder'}`,`Så holder du dig under fribeløbet. Du får ${kr(n*su)} mindre i SU i år, men beholder klippene til senere.`):open?li(`Det er ikke nok at fravælge SU`,`Selv hvis du fravælger alle de måneder, du stadig kan, er din indkomst for høj. Lavere løn eller indkomst, der flyttes til næste år, hjælper.`):li(`Det er for sent at fravælge SU`,`Fristen er overskredet for alle måneder i ${y}.`))+li(`Eller betal ca. ${kr(x.rep)} tilbage`,`SU opkræver det efter året. Klippene er brugt.`)+`<small>SU skal fravælges senest den 15. i måneden før – aldrig bagud i tid.</small>`}
 function update(){const y=$('year').value,m=Math.max(0,Math.min(12,+$('months').value||0));
 const x=calc(y,+$('su').value||0,+$('pay').value||0,m,+$('kids').value||0,+$('other').value||0);const over=x.room<0;
 $('box').className='big'+(over?' over':'');$('lbl').textContent=over?'Over dit fribeløb med':'Du kan stadig tjene';
 $('n').textContent=kr(Math.abs(x.roomPay));$('sub').textContent=over?'i løn før skat i år':'i løn før skat i år – uden at betale SU tilbage';
-$('fb').textContent='Fribeløb '+kr(x.fb);$('cnt').textContent='Tæller '+kr(x.inc);$('rep').textContent=over?`Du skal sandsynligvis betale ca. ${kr(x.rep)} af din SU tilbage (før evt. rabat).`:'';
+$('fb').textContent='Fribeløb '+kr(x.fb);$('cnt').textContent='Tæller '+kr(x.inc);$('rep').textContent=over?`Du skal sandsynligvis betale ca. ${kr(x.rep)} af din SU tilbage (før evt. rabat).`:`Din grænse: ca. ${kr(x.max)} om måneden`;$('adv').hidden=!over;if(over)advice(x,y,+$('su').value||0,m);
 const r=S.years[y];$('rates').textContent=`${y}: fribeløb pr. måned med SU ${kr(r.laveste)}, med SU fravalgt ${kr(r.mellemste)}, uden ret til SU ${kr(r.hoejeste)}. Udeboende SU ${kr(r.udeboende)} pr. måned. Pr. barn under 18: +${kr(r.perBarn)} om året.`}
 fetch('su.json').then(r=>r.json()).then(s=>{S=s;const ys=Object.keys(s.years).sort();$('year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
 const now=new Date();const q=new URLSearchParams(location.search).get('aar')||new URLSearchParams(location.search).get('year');const want=q||String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());$('year').value=ys.includes(want)?want:ys[ys.length-1];const cur=String(now.getFullYear());if(now.getMonth()===11&&ys.includes(cur)&&$('year').value!==cur){const b=document.createElement('button');b.type='button';b.className='nf-yearnote';b.textContent='Året er snart slut – tjek om du har tjent for meget i '+cur+' →';b.onclick=()=>{$('year').value=cur;$('su').value=S.years[cur].udeboende;$('year').dispatchEvent(new Event('input',{bubbles:true}));b.remove()};$('year').closest('.card').before(b)}
