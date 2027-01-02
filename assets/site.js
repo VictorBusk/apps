@@ -111,7 +111,7 @@
     ${col(L('Beregnere', 'Calculators'), links.tools.map(t => [t[3], t[0]]))}
     ${col(L('Guider', 'Guides'), links.guideLinks)}
     ${col('Nyfjord', [[L('Sådan arbejder vi', 'How we work'), links.home + '#how'], [L('Presse', 'Press'), links.press]])}
-  </div><div class="nf-wrap nf-legal">© 2026 Nyfjord · ${L('Danmark', 'Denmark')}${CVR ? ' · CVR ' + CVR : ''} · <a href="mailto:hello@nyfjord.com">${L('Kontakt', 'Contact')}</a></div>`;
+  </div><div class="nf-wrap nf-legal">© 2027 Nyfjord · ${L('Danmark', 'Denmark')}${CVR ? ' · CVR ' + CVR : ''} · <a href="mailto:hello@nyfjord.com">${L('Kontakt', 'Contact')}</a></div>`;
   document.body.appendChild(footer);
 
   }

@@ -14,7 +14,7 @@ from packing_content import PACK, PACK_ORDER, PACK_UI, PACK_LANGS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://nyfjord.com/"
 COMPANY = {"email": "hello@nyfjord.com", "cvr": "46996364"}  # set "cvr": "12345678" when it arrives
-YEAR = 2026
+YEAR = 2027
 e = html.escape
 LANGS = ("en", "da")
 
@@ -1007,7 +1007,7 @@ def sitemap(paths):
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + url(group["en"])}"/>'
         if HIDDEN & set(group.values()): alts = ""
         rows.append(f"<url><loc>{SITE + url(p)}</loc><lastmod>{changed(p)}</lastmod>{alts}</url>")
-    extra = ["recipe-index/"]
+    extra = []  # recipe-index/ is data for Steka and noindex, so it stays out (2 Jan 2027)
     rows += [f"<url><loc>{SITE + x}</loc><lastmod>{changed(x + "index.html")}</lastmod></url>" for x in extra]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(rows) + "\n</urlset>\n")
